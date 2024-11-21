@@ -1,0 +1,17 @@
+@extends('layouts.app2')
+@section('title', 'Create Job')
+@section('content')
+<div class="col-12 mb-4">
+     <div class="card">
+          <div class="card-header">
+               <h3 class="mb-0">CREATE JOB</h3>
+          </div>
+          <div class="card-body">
+               <form action="{{ route('job.store') }}" method="POST">
+                    @csrf
+                    @include('job.form')
+               </form>
+          </div>
+     </div>
+</div>
+@endsection
