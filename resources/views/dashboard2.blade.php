@@ -9,6 +9,7 @@
           </div>
           <div class="card-body">
                <p>ini adalah halaman dashboard</p>
+               <p>ini</p>
           </div>
      </div>
 </div>
