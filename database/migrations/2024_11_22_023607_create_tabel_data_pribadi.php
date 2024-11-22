@@ -28,7 +28,6 @@ return new class extends Migration
             $table->text('scan_kk')->nullable();
             $table->text('scan_sertifikat')->nullable();
             $table->text('scan_portofolio')->nullable();
-            $table->text('scan_kontrak_kerja')->nullable();
             $table->text('lainnya')->nullable();
             $table->timestamps();
             $table->softDeletes();
