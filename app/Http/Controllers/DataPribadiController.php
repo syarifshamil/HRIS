@@ -43,7 +43,7 @@ class DataPribadiController extends Controller
 
         $scanDokumen = [
             'scan_ktp', 'scan_ijazah', 'scan_pas_foto', 'scan_cv', 'scan_kk',
-            'scan_sertifikat', 'scan_portofolio', 'scan_kontrak_kerja', 'lainnya'
+            'scan_sertifikat', 'scan_portofolio', 'lainnya'
         ];
 
         foreach ($scanDokumen as $dokumen) {

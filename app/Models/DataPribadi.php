@@ -12,7 +12,7 @@ class DataPribadi extends Model
     use HasFactory, Uuids, SoftDeletes;
 
     protected $table = "data_pribadi";
-    protected $fillable = ['user_id','telepon','nik','no_kk','tempat_lahir','tanggal_lahir','gender','alamat','scan_ktp','scan_ijazah','scan_pas_foto','scan_cv','scan_kk','scan_sertifikat','scan_portofolio','scan_kontrak_kerja','lainnya'];
+    protected $fillable = ['user_id','telepon','nik','no_kk','tempat_lahir','tanggal_lahir','gender','alamat','scan_ktp','scan_ijazah','scan_pas_foto','scan_cv','scan_kk','scan_sertifikat','scan_portofolio','lainnya'];
 
     public function users(){
         return $this->belongsTo(User::class);
