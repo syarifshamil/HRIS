@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Models\User;
 use Illuminate\View\View;
+use App\Models\DataPribadi;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rules;
 use Spatie\Permission\Models\Role;
@@ -52,6 +53,10 @@ class RegisteredUserController extends Controller
         ]);
 
         $user->assignRole('Pelamar');
+
+        DataPribadi::create([
+            'user_id' => $user->id,
+        ]);
 
         event(new Registered($user));
 

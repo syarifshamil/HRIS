@@ -29,6 +29,10 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [App\Http\Controllers\ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    Route::get('/data-pribadi', [App\Http\Controllers\DataPribadiController::class, 'index'])->name('data-pribadi.index');
+    Route::put('/data-pribadi/{data_pribadi}', [App\Http\Controllers\DataPribadiController::class, 'update'])->name('data-pribadi.update');
+
+
     Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'viewDashboard'])->name('dashboard');
     Route::get('/job/export-excel', [App\Http\Controllers\JobController::class, 'export_excel'])->name('job.export_excel');
     Route::resource('/job', App\Http\Controllers\JobController::class);
