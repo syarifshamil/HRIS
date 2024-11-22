@@ -58,7 +58,8 @@ class JobController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $data['job'] = Job::findOrFail($id);
+        return view('job.show', $data);
     }
 
     /**

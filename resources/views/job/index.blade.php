@@ -17,7 +17,6 @@
                                    <th width="10">No</th>
                                    <th>Jabatan</th>
                                    <th>Departemen</th>
-                                   <th>Keterangan</th>
                                    <th>Status</th>
                                    <th width="110">#</th>
                               </tr>
@@ -40,7 +39,6 @@
                     { data: 'DT_RowIndex', orderable: false, searchable: false },
                     { data: 'jabatan', name: 'jabatan' },
                     { data: 'departemen', name: 'departemen' },
-                    { data: 'keterangan', name: 'keterangan' },
                     { data: 'status', name: 'status' },
                     { data: 'action', name: 'action', orderable: false, searchable: false }
                ]
