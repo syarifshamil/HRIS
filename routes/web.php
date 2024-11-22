@@ -30,6 +30,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [App\Http\Controllers\ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'viewDashboard'])->name('dashboard');
+    Route::get('/job/export-excel', [App\Http\Controllers\JobController::class, 'export_excel'])->name('job.export_excel');
     Route::resource('/job', App\Http\Controllers\JobController::class);
 });
 

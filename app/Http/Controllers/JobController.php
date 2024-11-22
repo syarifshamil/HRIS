@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Job;
+use App\Exports\JobExport;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
+use Maatwebsite\Excel\Facades\Excel;
 
 class JobController extends Controller
 {
@@ -95,5 +97,9 @@ class JobController extends Controller
     {
         $job = Job::findOrFail($id);
         return $job->delete();
+    }
+
+    public function export_excel(){
+        return Excel::download(new JobExport(), 'Job '. date("Y-m-d H:i:s") .'.xlsx');
     }
 }
