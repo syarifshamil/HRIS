@@ -23,67 +23,47 @@
      <hr class="sidebar-divider">
 
      <!-- Heading -->
-     <div class="sidebar-heading">Customers</div>
+     <div class="sidebar-heading">Human Resource</div>
 
-     <li class="nav-item {{ request()->is('customers') || request()->is('guest-book') ? 'active' : '' }}">
+     <li class="nav-item {{ request()->is('job') || request()->is('lamaran') ? 'active' : '' }}">
           <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseOne"
                aria-expanded="true" aria-controls="collapseOne">
-               <i class="bi fa-fw bi-people-fill"></i>
-               <span>Guests</span>
+               <i class="bi fa-fw bi-folder-symlink"></i>
+               <span>Recruitment</span>
           </a>
-          <div id="collapseOne" class="collapse {{ request()->is('customers') || request()->is('guest-book') ? 'show' : '' }}" aria-labelledby="headingOne" data-parent="#accordionSidebar">
+          <div id="collapseOne" class="collapse {{ request()->is('job') || request()->is('lamaran') ? 'show' : '' }}" aria-labelledby="headingOne" data-parent="#accordionSidebar">
                <div class="bg-white py-2 collapse-inner rounded">
-                    <h6 class="collapse-header">Guest :</h6>
-                    <a class="collapse-item {{ request()->is('customers') ? 'active' : '' }}" href="/customers">Customers</a>
-                    <a class="collapse-item {{ request()->is('guest-book') ? 'active' : '' }}" href="/guest-book">GuestBooks</a>
+                    <h6 class="collapse-header">Recruitment :</h6>
+                    <a class="collapse-item {{ request()->is('job') ? 'active' : '' }}" href="/job">Job</a>
+                    <a class="collapse-item {{ request()->is('lamaran') ? 'active' : '' }}" href="/lamaran">Lamaran</a>
+               </div>
+          </div>
+     </li>
+     <li class="nav-item {{ request()->is('pelamar') || request()->is('pelamar') ? 'active' : '' }}">
+          <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseHuman"
+               aria-expanded="true" aria-controls="collapseHuman">
+               <i class="bi fa-fw bi-people-fill"></i>
+               <span>Human</span>
+          </a>
+          <div id="collapseHuman" class="collapse {{ request()->is('pelamar') || request()->is('pelamar') ? 'show' : '' }}" aria-labelledby="headingHuman" data-parent="#accordionSidebar">
+               <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Human :</h6>
+                    <a class="collapse-item {{ request()->is('pelamar') ? 'active' : '' }}" href="/pelamar">pelamar</a>
+                    <a class="collapse-item {{ request()->is('karyawan') ? 'active' : '' }}" href="/karyawan">karyawan</a>
                </div>
           </div>
      </li>
 
-     <li class="nav-item {{ request()->is('job') ? 'active' : '' }}">
-          <a class="nav-link" href="/job">
+     <li class="nav-item {{ request()->is('activity') ? 'active' : '' }}">
+          <a class="nav-link" href="/activity">
                <i class="bi bi-tags-fill"></i>
-               <span>Job</span>
-          </a>
-     </li>
-
-     <li class="nav-item {{ request()->is('spk') ? 'active' : '' }}">
-          <a class="nav-link" href="/spk">
-               <i class="bi bi-building-fill-gear"></i>
-               <span>SPK</span>
-          </a>
-     </li>
-
-     <hr class="sidebar-divider">
-
-     <div class="sidebar-heading">Kasir</div>
-
-     <li class="nav-item {{ request()->is('pembayaran') ? 'active' : '' }}">
-          <a class="nav-link" href="/pembayaran">
-               <i class="bi bi-pc-display-horizontal"></i>
-               <span>Pembayaran</span>
+               <span>activity</span>
           </a>
      </li>
 
      <hr class="sidebar-divider">
 
      <div class="sidebar-heading">Master</div>
-
-     <!-- Nav Item - Pages Collapse Menu -->
-     <li class="nav-item {{ request()->is('sparepart') || request()->is('jasa-rekondisi') ? 'active' : '' }}">
-          <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
-               aria-expanded="true" aria-controls="collapseTwo">
-               <i class="fas fa-fw fa-cog"></i>
-               <span>Components</span>
-          </a>
-          <div id="collapseTwo" class="collapse {{ request()->is('sparepart') || request()->is('jasa-rekondisi') ? 'show' : '' }}" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-               <div class="bg-white py-2 collapse-inner rounded">
-                    <h6 class="collapse-header">Atur Komponen :</h6>
-                    <a class="collapse-item {{ request()->is('sparepart') ? 'active' : '' }}" href="/sparepart">Sparepart</a>
-                    <a class="collapse-item {{ request()->is('jasa-rekondisi') ? 'active' : '' }}" href="/jasa-rekondisi">Jasa Rekondisi</a>
-               </div>
-          </div>
-     </li>
 
      <li class="nav-item {{ request()->is('karyawan') ? 'active' : '' }}">
           <a class="nav-link" href="/karyawan">
