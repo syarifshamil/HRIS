@@ -13,8 +13,10 @@ class DataPribadiController extends Controller
      */
     public function index()
     {
-        $data['user'] = auth()->user();
-        return view('profile.data-pribadi', $data);
+        $user = auth()->user();
+        $dataPribadi = $user->dataPribadi;
+        
+        return view('profile.data-pribadi', compact('user', 'dataPribadi'));
     }
 
     public function update(Request $request, string $id)
@@ -35,7 +37,7 @@ class DataPribadiController extends Controller
         ]);
 
         $email = auth()->user()->email;
-        $scanFolder = 'documents/' . $email;
+        $scanFolder = 'dataPribadi/' . $email;
 
         if (!Storage::disk('public')->exists($scanFolder)) {
             Storage::disk('public')->makeDirectory($scanFolder);
@@ -48,8 +50,8 @@ class DataPribadiController extends Controller
 
         foreach ($scanDokumen as $dokumen) {
             if ($request->hasFile($dokumen)) {
-                if ($dataPribadi->$dokumen && Storage::exists($dataPribadi->$dokumen)) {
-                    Storage::delete($dataPribadi->$dokumen);
+                if ($dataPribadi->$dokumen && Storage::disk('public')->exists($dataPribadi->$dokumen)) {
+                    Storage::disk('public')->delete($dataPribadi->$dokumen);
                 }
                 $data[$dokumen] = $request->file($dokumen)->store($scanFolder, 'public');
             }
