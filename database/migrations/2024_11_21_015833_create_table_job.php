@@ -13,9 +13,10 @@ return new class extends Migration
     {
         Schema::create('job', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            // $table->id();
+            $table->string('posisi');
             $table->string('jabatan');
             $table->string('departemen');
+            $table->string('salary_range')->nullable();
             $table->text('keterangan');
             $table->boolean('status');
             $table->timestamps();

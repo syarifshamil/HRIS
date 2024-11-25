@@ -7,7 +7,15 @@
                <h3 class="m-0">DETAIL JOB</h3>
           </div>
           <div class="card-body">
-               <h4>{{ $job->jabatan ." - ". $job->departemen ." - ". $job->status}}</h4>
+               <div class="d-flex">
+                    <h4 class="m-0 mr-2">{{ $job->posisi . ' ' . $job->jabatan . ' - ' . $job->departemen }}</h4>
+                    <p class="badge {{ $job->status ? 'badge-success' : 'badge-danger' }} badge-xs">
+                         {{ $job->status ? 'Aktif' : 'Nonaktif' }}
+                    </p>
+               </div>
+               
+               <h6>{{ $job->salary_range }}</h6>
+               <hr>
                <p>{{ $job->keterangan }}</p>
           </div>
           <div class="card-footer">

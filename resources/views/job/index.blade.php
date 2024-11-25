@@ -21,9 +21,10 @@
                          <thead>
                               <tr>
                                    <th width="10">No</th>
+                                   <th>Posisi</th>
                                    <th>Jabatan</th>
                                    <th>Departemen</th>
-                                   <th>Status</th>
+                                   <th width="50">Status</th>
                                    <th width="110">#</th>
                               </tr>
                          </thead>
@@ -43,9 +44,18 @@
                ajax: "/job",
                columns: [
                     { data: 'DT_RowIndex', orderable: false, searchable: false },
+                    { data: 'posisi', name: 'posisi' },
                     { data: 'jabatan', name: 'jabatan' },
                     { data: 'departemen', name: 'departemen' },
-                    { data: 'status', name: 'status' },
+                    {  data: 'status', name: 'status',
+                         render: function(data, type, row) {
+                              if (data == 1) {
+                                   return '<span class="badge badge-success">Aktif</span>';
+                              } else {
+                                   return '<span class="badge badge-danger">Nonaktif</span>';
+                              }
+                         }
+                    },
                     { data: 'action', name: 'action', orderable: false, searchable: false }
                ]
           });

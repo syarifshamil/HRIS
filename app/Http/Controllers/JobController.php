@@ -45,6 +45,7 @@ class JobController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'posisi' => 'required',
             'jabatan' => 'required',
             'departemen' => 'required',
             'status' => 'required'
@@ -79,6 +80,7 @@ class JobController extends Controller
     public function update(Request $request, string $id)
     {
         $request->validate([
+            'posisi' => 'required',
             'jabatan' => 'required',
             'departemen' => 'required',
             'status' => 'required'
