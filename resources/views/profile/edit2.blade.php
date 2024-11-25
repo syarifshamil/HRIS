@@ -21,7 +21,7 @@
                                         </div>
                                         <div class="mb-3">
                                              <label for="email" class="form-label">Email</label>
-                                             <input type="email" name="email" class="form-control" id="email" value="{{ old('email', isset($user) ? $user->email : '') }}" aria-describedby="emailHelp" readonly required>
+                                             <input type="email" name="email" class="form-control" id="email" value="{{ old('email', isset($user) ? $user->email : '') }}" aria-describedby="emailHelp" required>
                                         </div>
                                         <div class="d-flex align-items-center justify-content-between">
                                              <button type="submit" class="btn btn-primary">Save</button>

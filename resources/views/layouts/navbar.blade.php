@@ -183,7 +183,7 @@
                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i> Profile
                 </a>
                 <a class="dropdown-item" href="/data-pribadi">
-                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i> Data Pribadi
+                    <i class="bi bi-folder-fill fa-sm fa-fw mr-2 text-gray-400"></i> Data Pribadi
                 </a>
                 <a class="dropdown-item" href="#">
                     <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>

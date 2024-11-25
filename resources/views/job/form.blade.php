@@ -8,14 +8,14 @@
 </div>
 <div class="mb-3">
      <label for="keterangan" class="form-label">keterangan</label>
-     <input type="text" name="keterangan" class="form-control" id="keterangan" value="{{ old('keterangan', isset($job) ? $job->keterangan : '') }}" required>
+     <textarea name="keterangan" class="form-control" id="keterangan" rows="10" required>{{ old('keterangan', isset($job) ? $job->keterangan : '') }}</textarea>
 </div>
 <div class="mb-3">
-     <label for="status" class="form-label">status</label>
-     <select name="status" id="status" class="form-control">
-          <option value="" disabled selected>Pilih status</option>
-          <option value="1">Aktif</option>
-          <option value="0">Non Aktif</option>
+     <label for="status" class="form-label">Status</label>
+     <select name="status" id="status" class="form-control" required>
+          <option value="" disabled {{ old('status', isset($job) ? $job->status : '') === '' ? 'selected' : '' }}>Pilih status</option>
+          <option value="1" {{ old('status', isset($job) ? $job->status : '') == '1' ? 'selected' : '' }}>Aktif</option>
+          <option value="0" {{ old('status', isset($job) ? $job->status : '') == '0' ? 'selected' : '' }}>Non Aktif</option>
      </select>
 </div>
 
