@@ -10,7 +10,7 @@
 ## About HRIS
 - Breeze
 - Spatie
-- Yajra DataTables
+- Yajra DataTables & jQuery
 - DomPDF
 - Maatweb/excel
 
@@ -22,9 +22,9 @@
 - php artisan serve
 
 ## Fitur
-- Profile : update profil & password
-- Data Pribadi : biodata & dokumen
-- recruitmen : job, lamaran
+- Profile : update profil & password (done)
+- Data Pribadi : biodata & dokumen (done)
+- recruitmen : job (done), lamaran (progres 70%)
 - kontrak kerja
 - human : karyawan, pelamar
 - activities : activity, review activity
