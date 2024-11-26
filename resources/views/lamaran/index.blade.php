@@ -23,6 +23,7 @@
                                    <th width="10">No</th>
                                    <th>Tanggal</th>
                                    <th>Nama Pelamar</th>
+                                   <th>Posisi</th>
                                    <th>Jabatan</th>
                                    <th>Departemen</th>
                                    <th>Status</th>
@@ -47,9 +48,24 @@
                     { data: 'DT_RowIndex', orderable: false, searchable: false },
                     { data: 'tanggal', name: 'tanggal' },
                     { data: 'user.name', name: 'user.name' },
-                    { data: 'jabatan', name: 'jabatan' },
-                    { data: 'departemen', name: 'departemen' },
-                    { data: 'status', name: 'status' },
+                    { data: 'job.posisi', name: 'job.posisi' },
+                    { data: 'job.jabatan', name: 'job.jabatan' },
+                    { data: 'job.departemen', name: 'job.departemen' },
+                    { data: 'status', name: 'status',
+                         render: function(data, type, row) {
+                              if (data === 'Approved') {
+                                   return '<span class="badge badge-success">'+data+'</span>';
+                              } else if (data === 'Rejected') {
+                                   return '<span class="badge badge-danger">'+data+'</span>';
+                              } else if (data === 'Processed') {
+                                   return '<span class="badge badge-warning">'+data+'</span>';
+                              } else if (data === 'Applied') {
+                                   return '<span class="badge badge-info">'+data+'</span>';
+                              } else {
+                                   return '<span class="badge badge-secondary">'+data+'</span>';
+                              }
+                         }
+                    },
                     { data: 'action', name: 'action', orderable: false, searchable: false }
                ]
           });

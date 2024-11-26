@@ -54,6 +54,13 @@
           </div>
      </li>
 
+     <li class="nav-item {{ request()->is('kontrak-kerja') ? 'active' : '' }}">
+          <a class="nav-link" href="/kontrak-kerja">
+               <i class="bi bi-tags-fill"></i>
+               <span>Kontrak Kerja</span>
+          </a>
+     </li>
+
      <li class="nav-item {{ request()->is('activity') ? 'active' : '' }}">
           <a class="nav-link" href="/activity">
                <i class="bi bi-tags-fill"></i>

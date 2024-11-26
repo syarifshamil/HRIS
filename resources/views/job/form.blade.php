@@ -26,8 +26,8 @@
           <option value="0" {{ old('status', isset($job) ? $job->status : '') == '0' ? 'selected' : '' }}>Non Aktif</option>
      </select>
 </div>
-
-<div class="">
-     <button type="submit" class="btn btn-primary">Simpan</button>
+<hr>
+<div class="d-flex">
+     <button type="submit" class="btn btn-primary mr-2">Simpan</button>
      <a href="/job" class="btn btn-danger">Kembali</a>
 </div>

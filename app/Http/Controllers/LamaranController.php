@@ -15,13 +15,17 @@ class LamaranController extends Controller
      */
     public function index(Request $request)
     {
+        $lamaran = Lamaran::with('user','job');
         if ($request->ajax()) {
-            return DataTables::of(Lamaran::all())
+            return DataTables::of($lamaran->get())
                 ->addColumn('action', function ($row) {
                     $btn = '<a class="btn btn-danger btn-sm" href="/lamaran/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
                     $btn .= '<a href="/lamaran/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';
                     $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
                     return $btn;
+                })
+                ->addColumn('tanggal', function ($row) {
+                    return $row->created_at->format('d M Y') ?? "N/A";
                 })
                 ->rawColumns(['action'])
                 ->addIndexColumn()
@@ -62,7 +66,9 @@ class LamaranController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $data['lamaran'] = Lamaran::findOrFail($id);
+
+        return view('lamaran.show', $data);
     }
 
     /**
@@ -70,7 +76,11 @@ class LamaranController extends Controller
      */
     public function edit(string $id)
     {
-        return view('lamaran.edit');
+        $data['lamaran'] = Lamaran::findOrFail($id);
+        $data['user'] = User::all();
+        $data['job'] = Job::all();
+
+        return view('lamaran.edit', $data);
     }
 
     /**
@@ -81,10 +91,20 @@ class LamaranController extends Controller
         $request->validate([
             'user_id' => 'required',
             'job_id' => 'required',
+            'status' => 'required',
+            'keterangan' => 'required',
         ]);
 
         $lamaran = Lamaran::findOrFail($id);
         $lamaran->update($request->all());
+
+        if ($request->status === 'Approved') {
+            $user = User::findOrFail($lamaran->user_id);
+            $user->role = 'Karyawan';
+            $user->save();
+            $user->syncRoles([]);
+            $user->assignRole('Karyawan');
+        }
 
         return redirect(route('lamaran.index'))->with('message', 'Lamaran berhasil diupdate.');
     }
