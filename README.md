@@ -14,3 +14,23 @@
 - DomPDF
 - Maatweb/excel
 
+## Konfigurasi
+- composer install
+- npm run dev
+- php artisan migrate
+- php artisan db:seed --class=RoleSeeder
+- php artisan serve
+
+## Fitur
+- Profile : update profil & password
+- Data Pribadi : biodata & dokumen
+- recruitmen : job, lamaran
+- kontrak kerja
+- human : karyawan, pelamar
+- activities : activity, review activity
+
+## Role
+- HRD
+- ManagerDivisi
+- Karyawan
+- Pelamar
