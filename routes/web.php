@@ -33,6 +33,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/data-pribadi/{data_pribadi}', [App\Http\Controllers\DataPribadiController::class, 'update'])->name('data-pribadi.update');
 
     Route::resource('/lamaran', App\Http\Controllers\LamaranController::class);
+    Route::resource('/karyawan', App\Http\Controllers\KaryawanController::class);
 
     Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'viewDashboard'])->name('dashboard');
     Route::get('/job/export-excel', [App\Http\Controllers\JobController::class, 'export_excel'])->name('job.export_excel');

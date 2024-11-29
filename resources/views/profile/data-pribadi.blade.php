@@ -70,7 +70,7 @@
 
                     <div class="mb-3">
                          <label for="alamat" class="form-label">Alamat Lengkap<sup class="text-danger">*</sup></label>
-                         <input type="text" name="alamat" class="form-control" id="alamat" value="{{ old('alamat', isset($user) ? $user->dataPribadi->alamat : '') }}" required>
+                         <textarea name="alamat" id="alamat" class="form-control" rows="3" required>{{ old('alamat', isset($user) ? $user->dataPribadi->alamat : '') }}</textarea>
                     </div>
 
                     <hr>
@@ -83,7 +83,6 @@
                                              <a href="{{ asset('storage/' . $dataPribadi->scan_ktp) }}" target="_blank" class="text-primary">Lihat File</a>
                                         @endif
                                    </label>
-                                   {{-- <input type="file" class="form-control" id="scan_ktp" name="scan_ktp" required> --}}
                                    <input type="file" class="form-control" id="scan_ktp" name="scan_ktp" 
                                         @if(!empty($dataPribadi->scan_ktp)) 
                                              @else required 
