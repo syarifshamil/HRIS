@@ -21,7 +21,7 @@ return new class extends Migration
             $table->softDeletes();
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
-            $table->foreign('job_id')->references('id')->on('job');
+            $table->foreign('job_id')->references('id')->on('job')->onDelete('cascade');
         });
     }
 

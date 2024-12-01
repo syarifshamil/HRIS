@@ -8,91 +8,111 @@
           </div>
           <div class="card-body">
                <h4>{{ $lamaran->user->name }} || {{ $lamaran->job->posisi ." - ". $lamaran->job->jabatan ." - ". $lamaran->job->departemen}}</h4>
-               <p>{{ $lamaran->keterangan }}</p>
-               <div class="table-responsive">
-                    <table class="table table-striped">
-                         <tr>
-                              <td>Pas Foto</td>
-                              <td width="2">:</td>
-                              <td>
-                                   @if(!empty($lamaran->user->dataPribadi->scan_pas_foto)) 
-                                        <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_pas_foto) }}" target="_blank" class="text-primary">Lihat File</a>
-                                        @else
-                                        <span>-</span>
-                                   @endif
-                              </td>
-                              <td>KTP</td>
-                              <td width="2">:</td>
-                              <td>
-                                   @if(!empty($lamaran->user->dataPribadi->scan_ktp)) 
-                                        <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_ktp) }}" target="_blank" class="text-primary">Lihat File</a>
-                                        @else
-                                        <span>-</span>
-                                   @endif
-                              </td>
-                         </tr>
-                         <tr>
-                              <td>Ijazah</td>
-                              <td>:</td>
-                              <td>
-                                   @if(!empty($lamaran->user->dataPribadi->scan_ijazah)) 
-                                        <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_ijazah) }}" target="_blank" class="text-primary">Lihat File</a>
-                                        @else
-                                        <span>-</span>
-                                   @endif
-                              </td>
-                              <td>KK</td>
-                              <td>:</td>
-                              <td>
-                                   @if(!empty($lamaran->user->dataPribadi->scan_kk)) 
-                                        <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_kk) }}" target="_blank" class="text-primary">Lihat File</a>
-                                        @else
-                                        <span>-</span>
-                                   @endif
-                              </td>
-                         </tr>
-                         <tr>
-                              <td>CV</td>
-                              <td>:</td>
-                              <td>
-                                   @if(!empty($lamaran->user->dataPribadi->scan_cv)) 
-                                        <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_cv) }}" target="_blank" class="text-primary">Lihat File</a>
-                                        @else
-                                        <span>-</span>
-                                   @endif
-                              </td>
-                              <td>Portofolio</td>
-                              <td>:</td>
-                              <td>
-                                   @if(!empty($lamaran->user->dataPribadi->scan_portofolio)) 
-                                        <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_portofolio) }}" target="_blank" class="text-primary">Lihat File</a>
-                                        @else
-                                        <span>-</span>
-                                   @endif
-                              </td>
-                         </tr>
-                         <tr>
-                              <td>Sertifikat</td>
-                              <td>:</td>
-                              <td>
-                                   @if(!empty($lamaran->user->dataPribadi->scan_sertifikat)) 
-                                        <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_sertifikat) }}" target="_blank" class="text-primary">Lihat File</a>
-                                        @else
-                                        <span>-</span>
-                                   @endif
-                              </td>
-                              <td>Lainnya</td>
-                              <td>:</td>
-                              <td>
-                                   @if(!empty($lamaran->user->dataPribadi->scan_lainnya)) 
-                                        <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_lainnya) }}" target="_blank" class="text-primary">Lihat File</a>
-                                        @else
-                                        <span>-</span>
-                                   @endif
-                              </td>
-                         </tr>
-                    </table>
+               <p>{{ $lamaran->job->keterangan }}</p>
+               <hr>
+               <div class="row">
+                    <div class="col-md-6">
+                         <div class="table-responsive">
+                              <table class="table table-striped">
+                                   <tr>
+                                        <td>Pas Foto</td>
+                                        <td width="2">:</td>
+                                        <td>
+                                             @if(!empty($lamaran->user->dataPribadi->scan_pas_foto)) 
+                                                  <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_pas_foto) }}" target="_blank" class="text-primary">Lihat File</a>
+                                                  @else
+                                                  <span>-</span>
+                                             @endif
+                                        </td>
+                                   </tr>
+                                   <tr>
+                                        <td>KTP</td>
+                                        <td>:</td>
+                                        <td>
+                                             @if(!empty($lamaran->user->dataPribadi->scan_ktp)) 
+                                                  <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_ktp) }}" target="_blank" class="text-primary">Lihat File</a>
+                                                  @else
+                                                  <span>-</span>
+                                             @endif
+                                        </td>
+                                   </tr>
+                                   <tr>
+                                        <td>Ijazah</td>
+                                        <td>:</td>
+                                        <td>
+                                             @if(!empty($lamaran->user->dataPribadi->scan_ijazah)) 
+                                                  <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_ijazah) }}" target="_blank" class="text-primary">Lihat File</a>
+                                                  @else
+                                                  <span>-</span>
+                                             @endif
+                                        </td>
+                                   </tr>
+                                   <tr>
+                                        <td>KK</td>
+                                        <td>:</td>
+                                        <td>
+                                             @if(!empty($lamaran->user->dataPribadi->scan_kk)) 
+                                                  <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_kk) }}" target="_blank" class="text-primary">Lihat File</a>
+                                                  @else
+                                                  <span>-</span>
+                                             @endif
+                                        </td>
+                                   </tr>
+                              </table>
+                         </div>
+                    </div>
+                    <div class="col-md-6">
+                         <div class="table-responsive">
+                              <table class="table table-striped">
+                                   <tr>
+                                        <td>CV</td>
+                                        <td width="2">:</td>
+                                        <td>
+                                             @if(!empty($lamaran->user->dataPribadi->scan_cv)) 
+                                                  <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_cv) }}" target="_blank" class="text-primary">Lihat File</a>
+                                                  @else
+                                                  <span>-</span>
+                                             @endif
+                                        </td>
+                                   </tr>
+                                   <tr>
+                                        <td>Portofolio</td>
+                                        <td>:</td>
+                                        <td>
+                                             @if(!empty($lamaran->user->dataPribadi->scan_portofolio)) 
+                                                  <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_portofolio) }}" target="_blank" class="text-primary">Lihat File</a>
+                                                  @else
+                                                  <span>-</span>
+                                             @endif
+                                        </td>
+                                   </tr>
+                                   <tr>
+                                        <td>Sertifikat</td>
+                                        <td>:</td>
+                                        <td>
+                                             @if(!empty($lamaran->user->dataPribadi->scan_sertifikat)) 
+                                                  <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_sertifikat) }}" target="_blank" class="text-primary">Lihat File</a>
+                                                  @else
+                                                  <span>-</span>
+                                             @endif
+                                        </td>
+                                   </tr>
+                                   <tr>
+                                        <td>Lainnya</td>
+                                        <td>:</td>
+                                        <td>
+                                             @if(!empty($lamaran->user->dataPribadi->scan_lainnya)) 
+                                                  <a href="{{ asset('storage/' . $lamaran->user->dataPribadi->scan_lainnya) }}" target="_blank" class="text-primary">Lihat File</a>
+                                                  @else
+                                                  <span>-</span>
+                                             @endif
+                                        </td>
+                                   </tr>
+                              </table>
+                         </div>
+                    </div>
                </div>
+               
                <hr>
 
                <div class="">

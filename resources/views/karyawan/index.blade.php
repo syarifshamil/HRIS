@@ -26,7 +26,7 @@
                                    <th>Telepon</th>
                                    <th>Email</th>
                                    <th>Role</th>
-                                   <th width="75">#</th>
+                                   <th width="110">#</th>
                               </tr>
                          </thead>
                     </table>

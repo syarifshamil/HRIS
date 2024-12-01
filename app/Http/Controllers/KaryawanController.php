@@ -20,8 +20,8 @@ class KaryawanController extends Controller
             return DataTables::of($karyawan->get())
                 ->addColumn('action', function ($row) {
                     $btn = '<a class="btn btn-danger btn-sm" href="/karyawan/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
-                    $btn .= '<a href="/karyawan/' . $row->id . '/edit" class="btn btn-danger btn-sm"><i class="bi bi-pencil"></i></a>';
-                    // $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
+                    $btn .= '<a href="/karyawan/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';
+                    $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
                     return $btn;
                 })
                 ->rawColumns(['action'])
@@ -129,6 +129,7 @@ class KaryawanController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $karyawan = User::findOrFind($id);
+        return $karyawan->delete();
     }
 }

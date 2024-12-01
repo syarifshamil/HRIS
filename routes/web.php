@@ -34,6 +34,7 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('/lamaran', App\Http\Controllers\LamaranController::class);
     Route::resource('/karyawan', App\Http\Controllers\KaryawanController::class);
+    Route::resource('/pelamar', App\Http\Controllers\PelamarController::class);
 
     Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'viewDashboard'])->name('dashboard');
     Route::get('/job/export-excel', [App\Http\Controllers\JobController::class, 'export_excel'])->name('job.export_excel');

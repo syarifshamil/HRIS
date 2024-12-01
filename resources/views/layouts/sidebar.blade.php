@@ -39,17 +39,17 @@
                </div>
           </div>
      </li>
-     <li class="nav-item {{ request()->is('pelamar') || request()->is('pelamar') ? 'active' : '' }}">
+     <li class="nav-item {{ request()->is('pelamar') || request()->is('karyawan') ? 'active' : '' }}">
           <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseHuman"
                aria-expanded="true" aria-controls="collapseHuman">
                <i class="bi fa-fw bi-people-fill"></i>
                <span>Human</span>
           </a>
-          <div id="collapseHuman" class="collapse {{ request()->is('pelamar') || request()->is('pelamar') ? 'show' : '' }}" aria-labelledby="headingHuman" data-parent="#accordionSidebar">
+          <div id="collapseHuman" class="collapse {{ request()->is('pelamar') || request()->is('karyawan') ? 'show' : '' }}" aria-labelledby="headingHuman" data-parent="#accordionSidebar">
                <div class="bg-white py-2 collapse-inner rounded">
                     <h6 class="collapse-header">Human :</h6>
-                    <a class="collapse-item {{ request()->is('pelamar') ? 'active' : '' }}" href="/pelamar">pelamar</a>
-                    <a class="collapse-item {{ request()->is('karyawan') ? 'active' : '' }}" href="/karyawan">karyawan</a>
+                    <a class="collapse-item {{ request()->is('pelamar') ? 'active' : '' }}" href="/pelamar">Pelamar</a>
+                    <a class="collapse-item {{ request()->is('karyawan') ? 'active' : '' }}" href="/karyawan">Karyawan</a>
                </div>
           </div>
      </li>
