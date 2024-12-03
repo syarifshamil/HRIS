@@ -12,7 +12,9 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-
+Route::get('/login2', function () {
+    return view('auth.login2');
+});
 Route::get('/', function () {
     return view('welcome');
 });
