@@ -43,6 +43,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('/job', App\Http\Controllers\JobController::class);
 
     Route::resource('/kontrak-kerja', App\Http\Controllers\KontrakKerjaController::class);
+    Route::resource('/activity', App\Http\Controllers\ActivityController::class);
 
     Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'viewDashboard'])->name('dashboard');
 });
