@@ -17,7 +17,7 @@
                          </ul>
                     </div>
                @endif
-               <form action="{{ route('kontrak-kerja.store') }}" method="POST">
+               <form action="{{ route('kontrak-kerja.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @include('kontrak-kerja.form')
                </form>
@@ -31,5 +31,4 @@
           $('.select2').select2();
      });
 </script>
-
 @endpush

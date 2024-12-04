@@ -19,8 +19,8 @@ return new class extends Migration
             $table->string('departemen');
             $table->date('tanggal_mulai_kerja')->nullable();
             $table->date('tanggal_selesai_kerja')->nullable();
-            $table->decimal('gaji')->nullable();
-            $table->decimal('tunjangan')->nullable();
+            $table->decimal('gaji',15,2)->nullable();
+            $table->decimal('tunjangan', 15,2)->nullable();
             $table->string('status')->nullable();
             $table->text('file_kontrak_kerja')->nullable();
             $table->timestamps();
