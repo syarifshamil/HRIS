@@ -184,7 +184,8 @@
 
                <hr>
                <div class="d-flex">
-                    <a href="/pelamar" class="btn btn-danger">Kembali</a>
+                    <a href="/pelamar" class="btn btn-danger mr-2">Kembali</a>
+                    <a href="{{ route('pelamar.edit', $pelamar->id) }}" class="btn btn-warning">Edit</a>
                </div>
           </div>
      </div>

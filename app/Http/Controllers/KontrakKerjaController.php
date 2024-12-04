@@ -81,7 +81,8 @@ class KontrakKerjaController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $data['kk'] = KontrakKerja::findOrFail($id);
+        return view('kontrak-kerja.show', $data);
     }
 
     /**

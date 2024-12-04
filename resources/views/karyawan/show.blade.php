@@ -53,7 +53,7 @@
                                         <td>{{ $karyawan->datapribadi->tempat_lahir }}</td>
                                    </tr>
                                    <tr>
-                                        <td>Tempat Lahir</td>
+                                        <td>Tanggal Lahir</td>
                                         <td width="2">:</td>
                                         <td>{{ \Carbon\Carbon::parse($karyawan->datapribadi->tanggal_lahir)->format('d F Y') }}</td>
                                    </tr>
@@ -184,7 +184,8 @@
 
                <hr>
                <div class="d-flex">
-                    <a href="/karyawan" class="btn btn-danger">Kembali</a>
+                    <a href="/karyawan" class="btn btn-danger mr-2">Kembali</a>
+                    <a href="{{ route('karyawan.edit', $karyawan->id) }}" class="btn btn-warning">Edit</a>
                </div>
           </div>
      </div>

@@ -140,6 +140,7 @@
                               <label for="keterangan" class="form-label">Keterangan<sup class="text-danger">*</sup></label>
                               <textarea name="keterangan" class="form-control" id="keterangan" rows="3" required>{{ old('keterangan', isset($lamaran) ? $lamaran->keterangan : '') }}</textarea>
                          </div>
+                         <hr>
                          <div class="d-flex">
                               <button type="submit" class="btn btn-primary mr-2">Simpan</button>
                               <a href="/lamaran" class="btn btn-danger">Kembali</a>

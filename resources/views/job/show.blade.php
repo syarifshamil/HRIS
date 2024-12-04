@@ -17,9 +17,11 @@
                <h6>{{ $job->salary_range }}</h6>
                <hr>
                <p>{{ $job->keterangan }}</p>
-          </div>
-          <div class="card-footer">
-               <a href="/job" class="btn btn-danger">Kembali</a>
+               <hr>
+               <div class="d-flex">
+                    <a href="/job" class="btn btn-danger mr-2">Kembali</a>
+                    <a href="{{ route('job.edit', $job->id) }}" class="btn btn-warning">Edit</a>
+               </div>
           </div>
      </div>
 </div>
