@@ -39,9 +39,12 @@ Route::middleware('auth')->group(function () {
     Route::resource('/karyawan', App\Http\Controllers\KaryawanController::class);
     Route::resource('/pelamar', App\Http\Controllers\PelamarController::class);
 
-    Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'viewDashboard'])->name('dashboard');
     Route::get('/job/export-excel', [App\Http\Controllers\JobController::class, 'export_excel'])->name('job.export_excel');
     Route::resource('/job', App\Http\Controllers\JobController::class);
+
+    Route::resource('/kontrak-kerja', App\Http\Controllers\KontrakKerjaController::class);
+
+    Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'viewDashboard'])->name('dashboard');
 });
 
 require __DIR__.'/auth.php';
