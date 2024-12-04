@@ -26,54 +26,9 @@
          <link href="{{ asset('sbadmin/css/styles.css') }}" rel="stylesheet" />
     </head>
     <body class="antialiased">
-        {{-- <div class="relative sm:flex sm:justify-center sm:items-center min-h-screen bg-dots-darker bg-center bg-gray-100 dark:bg-dots-lighter dark:bg-gray-900 selection:bg-red-500 selection:text-white">
-            @if (Route::has('login'))
-                <div class="sm:fixed sm:top-0 sm:right-0 p-6 text-right">
-                    @auth
-                        <a href="{{ url('/dashboard') }}" class="font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Dashboard</a>
-                    @else
-                        <a href="{{ route('login') }}" class="font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Log in</a>
+            {{-- navbar --}}
+            @include('layouts.navbar2')
 
-                        @if (Route::has('register'))
-                            <a href="{{ route('register') }}" class="ml-4 font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Register</a>
-                        @endif
-                    @endauth
-                </div>
-            @endif --}}
-
-            <nav class="navbar navbar-expand-lg navbar-light fixed-top py-3" id="mainNav">
-                <div class="container px-4 px-lg-5">
-                    <a class="navbar-brand" href="#page-top">Human Resource Information System</a>
-                    <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-                    <div class="collapse navbar-collapse" id="navbarResponsive">
-                        <ul class="navbar-nav ms-auto my-2 my-lg-0">
-                            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#services">Contact</a></li>
-                           
-                            <li class="nav-item">
-                                @if (Route::has('login'))
-                        
-                                    @auth
-                                    <a href="{{ url('/dashboard') }}" class="nav-link">Dashboard</a>
-                            </li>
-                            <li class="nav-item">
-                                @else
-                                <a href="{{ route('login') }}" class="nav-link">Log in</a>
-                                <li class="nav-item">
-                                    @if (Route::has('register'))
-                                    <a href="{{ route('register') }}" class="nav-link">Register</a>
-                                        @endif
-                                    @endauth
-
-                                </li>
-                               
-
-                            </li>
-                        </ul>
-                    </div>
-                    @endif
-                </div>
-            </nav>
             <!-- Masthead-->
             <header class="masthead">
                 <div class="container px-4 px-lg-5 h-100">
