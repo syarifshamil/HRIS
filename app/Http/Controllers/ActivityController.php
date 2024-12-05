@@ -58,10 +58,11 @@ class ActivityController extends Controller
         ]);
 
         $request['status'] = $request->status ?? 'Processed';
-        $activity = Activity::create($request->all());
-        EvaluasiKinerja::create([
-            'activity_id' => $activity->id,
-        ]);
+        Activity::create($request->all());
+        // $activity = Activity::create($request->all());
+        // EvaluasiKinerja::create([
+        //     'activity_id' => $activity->id,
+        // ]);
         
         return redirect()->route('activity.index')->with('message','Activity berhasil disimpan.');
     }
@@ -102,6 +103,11 @@ class ActivityController extends Controller
 
         $activity = Activity::findOrFail($id);
         $activity->update($request->all());
+        if ($request->status === 'Done') {
+            EvaluasiKinerja::updateOrCreate(
+                ['activity_id' => $activity->id],
+            );
+        }
         
         return redirect()->route('activity.index')->with('message','Activity berhasil diupdate.');
     }

@@ -21,7 +21,6 @@ class EvaluasiKinerjaController extends Controller
                 ->addColumn('action', function ($row) {
                     $btn = '<a href="/evaluasi-kinerja/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i> Review</a>';
                     $btn .= '<a class="btn btn-danger btn-sm" href="/evaluasi-kinerja/' . $row->id . '"><i class="bi bi-eye"></i></a>';
-                    // $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
                     return $btn;
                 })
                 ->rawColumns(['action'])
@@ -30,22 +29,6 @@ class EvaluasiKinerjaController extends Controller
         }
         
         return view('evaluasi-kinerja.index');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
     }
 
     /**
@@ -84,11 +67,4 @@ class EvaluasiKinerjaController extends Controller
         return redirect(route('evaluasi-kinerja.index'))->with('message','Berhasil review kinerja.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
 }
