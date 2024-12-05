@@ -14,15 +14,15 @@
 <div class="row">
      <div class="col-md-4 mb-3">
           <label for="tanggal" class="form-label">Tanggal<sup class="text-danger">*</sup></label>
-          <input type="date" name="tanggal" id="tanggal" class="form-control" required>
+          <input type="date" name="tanggal" id="tanggal" class="form-control" value="{{ isset($activity) ? $activity->tanggal : '' }}" required>
      </div>
      <div class="col-md-4 mb-3">
           <label for="waktu_mulai" class="form-label">Waktu Mulai<sup class="text-danger">*</sup></label>
-          <input type="time" name="waktu_mulai" id="waktu_mulai" class="form-control" required>
+          <input type="time" name="waktu_mulai" id="waktu_mulai" class="form-control" value="{{ isset($activity) ? date('H:i', strtotime($activity->waktu_mulai)) : '' }}" required>
      </div>
      <div class="col-md-4 mb-3">
           <label for="waktu_selesai" class="form-label">Waktu Selesai<sup class="text-danger">*</sup></label>
-          <input type="time" name="waktu_selesai" id="waktu_selesai" class="form-control" required>
+          <input type="time" name="waktu_selesai" id="waktu_selesai" class="form-control" value="{{ isset($activity) ? date('H:i', strtotime($activity->waktu_selesai)) : '' }}" required>
      </div>
 </div>
 <div class="mb-3">
@@ -41,9 +41,11 @@
 <div class="mb-3">
      <label for="approved_by" class="form-label">Approved By</label>
      <select name="approved_by" id="approved_by" class="form-control select2">
-          <option value="" disabled {{ old('approved_by', isset($activity) ? $activity->approved_by : '') === '' ? 'selected' : '' }}>Pilih approver</option>
+          <option value="" disabled {{ old('approved_by', $activity->approved_by ?? '') == '' ? 'selected' : '' }}>Pilih approver</option>
           @foreach ($approvedby as $approved)
-               <option value="{{ $approved->id }}" {{ old('approved_by', isset($activity) ? $activity->approved_by : '') == $approved->id ? 'selected' : '' }}>{{ $approved->name }} - {{ $approved->role }} - {{ $approved->datapribadi->nik }}</option>
+               <option value="{{ $approved->id }}" {{ old('approved_by', $activity->approved_by ?? '') == $approved->id ? 'selected' : '' }}>
+                    {{ $approved->name }} - {{ $approved->role }} - {{ $approved->datapribadi->nik }}
+               </option>
           @endforeach
      </select>
 </div>

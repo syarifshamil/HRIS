@@ -59,7 +59,7 @@ class ActivityController extends Controller
         $request['status'] = $request->status ?? 'Processed';
         Activity::create($request->all());
         
-        return redirect()->route('activity.index');
+        return redirect()->route('activity.index')->with('message','Activity berhasil disimpan.');
     }
 
     /**
@@ -67,7 +67,8 @@ class ActivityController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $data['activity'] = Activity::findOrFail($id);
+        return view('activity.show', $data);
     }
 
     /**
@@ -75,7 +76,10 @@ class ActivityController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $data['activity'] = Activity::findOrFail($id);
+        $data['user'] = User::whereNot('role','Pelamar')->get();
+        $data['approvedby'] = User::whereIn('role',['Manager Divisi','HRD'])->get();
+        return view('activity.edit', $data);
     }
 
     /**
@@ -83,7 +87,19 @@ class ActivityController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'user_id' => 'required',
+            'aktivitas' => 'required',
+            'tanggal' => 'required|date',
+            'waktu_mulai' => 'required',
+            'waktu_selesai' => 'nullable',
+            'keterangan' => 'nullable',
+        ]);
+
+        $activity = Activity::findOrFail($id);
+        $activity->update($request->all());
+        
+        return redirect()->route('activity.index')->with('message','Activity berhasil diupdate.');
     }
 
     /**
