@@ -79,10 +79,10 @@
 
      <div class="sidebar-heading">Master</div>
 
-     <li class="nav-item {{ request()->is('karyawan') ? 'active' : '' }}">
-          <a class="nav-link" href="/karyawan">
+     <li class="nav-item {{ request()->is('report') ? 'active' : '' }}">
+          <a class="nav-link" href="/report">
                <i class="bi bi-person-fill-gear"></i>
-               <span>Karyawan</span>
+               <span>Report</span>
           </a>
      </li>
 

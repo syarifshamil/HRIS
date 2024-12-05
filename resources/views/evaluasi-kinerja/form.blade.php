@@ -16,7 +16,7 @@
           <option value="" disabled {{ old('reviewed_by', $evaluasi->reviewed_by ?? '') == '' ? 'selected' : '' }}>Pilih approver</option>
           @foreach ($reviewedby as $reviewer)
                <option value="{{ $reviewer->id }}" {{ old('reviewed_by', $evaluasi->reviewed_by ?? '') == $reviewer->id ? 'selected' : '' }}>
-                    {{ $reviewer->name }} - {{ $reviewer->role }} - {{ $reviewer->datapribadi->nik }}
+                    {{ $reviewer->name }} - {{ $reviewer->role }}
                </option>
           @endforeach
      </select>
