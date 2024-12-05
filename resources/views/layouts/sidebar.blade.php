@@ -67,6 +67,13 @@
                <span>activity</span>
           </a>
      </li>
+     
+     <li class="nav-item {{ request()->is('evaluasi-kinerja') ? 'active' : '' }}">
+          <a class="nav-link" href="/evaluasi-kinerja">
+               <i class="bi bi-tags-fill"></i>
+               <span>Evaluasi Kinerja</span>
+          </a>
+     </li>
 
      <hr class="sidebar-divider">
 

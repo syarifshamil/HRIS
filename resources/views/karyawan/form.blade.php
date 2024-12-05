@@ -1,6 +1,6 @@
 <div class="mb-3">
      <label for="name" class="form-label">Nama Lengkap<sup class="text-danger">*</sup></label>
-     <input type="text" name="name" class="form-control" id="name" value="{{ old('email', isset($karyawan) ? $karyawan->email : '') }}" required>
+     <input type="text" name="name" class="form-control" id="name" value="{{ old('name', isset($karyawan) ? $karyawan->name : '') }}" required>
 </div>
 <div class="mb-3">
      <label for="role" class="form-label">Role<sup class="text-danger">*</sup></label>

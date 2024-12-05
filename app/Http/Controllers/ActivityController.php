@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Activity;
 use Illuminate\Http\Request;
+use App\Models\EvaluasiKinerja;
 use Yajra\DataTables\DataTables;
 
 class ActivityController extends Controller
@@ -57,7 +58,10 @@ class ActivityController extends Controller
         ]);
 
         $request['status'] = $request->status ?? 'Processed';
-        Activity::create($request->all());
+        $activity = Activity::create($request->all());
+        EvaluasiKinerja::create([
+            'activity_id' => $activity->id,
+        ]);
         
         return redirect()->route('activity.index')->with('message','Activity berhasil disimpan.');
     }
@@ -107,6 +111,7 @@ class ActivityController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $activity = Activity::findOrFail($id);
+        return $activity->delete();
     }
 }
