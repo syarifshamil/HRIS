@@ -7,7 +7,7 @@
                <h3 class="m-0">DETAIL LAMARAN</h3>
           </div>
           <div class="card-body">
-               <h4>{{ $lamaran->user->name }} || {{ $lamaran->job->posisi ." - ". $lamaran->job->jabatan ." - ". $lamaran->job->departemen}}</h4>
+               <h4>{{ $lamaran->user->name .' - '. $lamaran->user->datapribadi->telepon}} || {{ $lamaran->job->level ." - ". $lamaran->job->posisi ." - ". $lamaran->job->jenis}}</h4>
                <p>{{ $lamaran->job->keterangan }}</p>
                <hr>
                <div class="row">

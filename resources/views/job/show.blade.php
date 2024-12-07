@@ -8,13 +8,14 @@
           </div>
           <div class="card-body">
                <div class="d-flex">
-                    <h4 class="m-0 mr-2">{{ $job->posisi . ' ' . $job->jabatan . ' - ' . $job->departemen }}</h4>
+                    <h4 class="m-0 mr-2">{{ $job->level . ' ' . $job->posisi . ' - ' . $job->jenis }}</h4>
                     <p class="badge {{ $job->status ? 'badge-success' : 'badge-danger' }} badge-xs">
                          {{ $job->status ? 'Aktif' : 'Nonaktif' }}
                     </p>
                </div>
                
                <h6>{{ $job->salary_range }}</h6>
+               <p>Berlaku sampai: {{ $job->expired_date }}</p>
                <hr>
                <p>{{ $job->keterangan }}</p>
                <hr>

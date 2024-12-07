@@ -14,13 +14,12 @@ return new class extends Migration
         Schema::create('kontrak_kerja', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->uuid('user_id');
+            $table->string('level');
             $table->string('posisi');
-            $table->string('jabatan');
             $table->string('departemen');
             $table->date('tanggal_mulai_kerja')->nullable();
             $table->date('tanggal_selesai_kerja')->nullable();
             $table->decimal('gaji',15,2)->nullable();
-            $table->decimal('tunjangan', 15,2)->nullable();
             $table->string('status')->nullable();
             $table->text('file_kontrak_kerja')->nullable();
             $table->timestamps();

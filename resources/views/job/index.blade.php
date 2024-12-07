@@ -21,9 +21,9 @@
                          <thead>
                               <tr>
                                    <th width="10">No</th>
+                                   <th>Level</th>
                                    <th>Posisi</th>
-                                   <th>Jabatan</th>
-                                   <th>Departemen</th>
+                                   <th>Jenis</th>
                                    <th width="50">Status</th>
                                    <th width="110">#</th>
                               </tr>
@@ -44,15 +44,15 @@
                ajax: "/job",
                columns: [
                     { data: 'DT_RowIndex', orderable: false, searchable: false },
+                    { data: 'level', name: 'level' },
                     { data: 'posisi', name: 'posisi' },
-                    { data: 'jabatan', name: 'jabatan' },
-                    { data: 'departemen', name: 'departemen' },
+                    { data: 'jenis', name: 'jenis' },
                     {  data: 'status', name: 'status',
                          render: function(data, type, row) {
                               if (data == 1) {
-                                   return '<span class="badge badge-success">Aktif</span>';
+                                   return '<span class="badge badge-success">Publish</span>';
                               } else {
-                                   return '<span class="badge badge-danger">Nonaktif</span>';
+                                   return '<span class="badge badge-danger">Draft</span>';
                               }
                          }
                     },

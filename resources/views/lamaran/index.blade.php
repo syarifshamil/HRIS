@@ -23,11 +23,11 @@
                                    <th width="10">No</th>
                                    <th>Tanggal</th>
                                    <th>Nama Pelamar</th>
+                                   <th>Level</th>
                                    <th>Posisi</th>
-                                   <th>Jabatan</th>
-                                   <th>Departemen</th>
+                                   <th>Jenis</th>
                                    <th>Status</th>
-                                   <th width="110">#</th>
+                                   <th width="75">#</th>
                               </tr>
                          </thead>
                     </table>
@@ -48,9 +48,9 @@
                     { data: 'DT_RowIndex', orderable: false, searchable: false },
                     { data: 'tanggal', name: 'tanggal' },
                     { data: 'user.name', name: 'user.name' },
+                    { data: 'job.level', name: 'job.level' },
                     { data: 'job.posisi', name: 'job.posisi' },
-                    { data: 'job.jabatan', name: 'job.jabatan' },
-                    { data: 'job.departemen', name: 'job.departemen' },
+                    { data: 'job.jenis', name: 'job.jenis' },
                     { data: 'status', name: 'status',
                          render: function(data, type, row) {
                               if (data === 'Approved') {

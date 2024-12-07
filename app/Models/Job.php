@@ -12,5 +12,5 @@ class Job extends Model
     use HasFactory, Uuids, SoftDeletes;
 
     protected $table = "job";
-    protected $fillable = ['posisi','jabatan','departemen','keterangan','status', 'salary_range'];
+    protected $fillable = ['posisi','level','jenis','keterangan','status', 'salary_range'];
 }

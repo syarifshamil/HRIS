@@ -5,16 +5,20 @@
 <table>
      <tr>
           <th>No</th>
-          <th>Jabatan</th>
-          <th>Departemen</th>
+          <th>Level</th>
+          <th>Posisi</th>
+          <th>Jenis</th>
+          <th>Salary Range</th>
           <th>Keterangan</th>
           <th>Status</th>
      </tr>
      @foreach($job as $j)
           <tr>
                <td>{{ $loop->iteration }}</td>
-               <td>{{ $j->jabatan }}</td>
-               <td>{{ $j->departemen }}</td>
+               <td>{{ $j->level }}</td>
+               <td>{{ $j->posisi }}</td>
+               <td>{{ $j->jenis }}</td>
+               <td>{{ $j->salary_range }}</td>
                <td>{{ $j->keterangan }}</td>
                <td>{{ $j->status }}</td>
           </tr>

@@ -15,7 +15,7 @@ class Lamaran extends Model
     protected $fillable = ['user_id','job_id','status','keterangan'];
 
     public function user(){
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
     public function job(){
         return $this->belongsTo(Job::class);

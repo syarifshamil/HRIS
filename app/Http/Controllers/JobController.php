@@ -45,12 +45,21 @@ class JobController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'level' => 'required',
             'posisi' => 'required',
-            'jabatan' => 'required',
-            'departemen' => 'required',
-            'status' => 'required'
+            'jenis' => 'required',
+            'keterangan' => 'required',
         ]);
 
+        $exists = Job::where('level', $request->level)
+                ->where('posisi', $request->posisi)
+                ->where('jenis', $request->jenis)
+                ->exists();
+        if ($exists) {
+            return redirect()->back()->withErrors(['error' => 'Kombinasi level, posisi, dan jenis sudah ada.'])->withInput();
+        }
+
+        $request['status'] = $request->status ?? 0;
         Job::create($request->all());
 
         return redirect(route('job.index'))->with('message', 'Data job berhasil ditambahkan.');
@@ -80,11 +89,20 @@ class JobController extends Controller
     public function update(Request $request, string $id)
     {
         $request->validate([
+            'level' => 'required',
             'posisi' => 'required',
-            'jabatan' => 'required',
-            'departemen' => 'required',
-            'status' => 'required'
+            'jenis' => 'required',
+            'keterangan' => 'required',
         ]);
+
+        $exists = Job::where('level', $request->level)
+                ->where('posisi', $request->posisi)
+                ->where('jenis', $request->jenis)
+                ->where('id', '!=', $id)
+                ->exists();
+        if ($exists) {
+            return redirect()->back()->withErrors(['error' => 'Kombinasi level, posisi, dan jenis sudah ada di database.'])->withInput();
+        }
 
         $job = Job::findOrFail($id);
         $job->update($request->all());
