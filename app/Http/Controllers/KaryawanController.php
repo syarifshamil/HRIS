@@ -15,7 +15,7 @@ class KaryawanController extends Controller
      */
     public function index(Request $request)
     {
-        $karyawan = User::with('datapribadi')->whereNot('role', 'Pelamar');
+        $karyawan = User::with('datapribadi')->whereNot('role', 'Pelamar')->whereIn('keterangan', ['Kontrak', 'Tetap']);
         if ($request->ajax()) {
             return DataTables::of($karyawan->get())
                 ->addColumn('action', function ($row) {

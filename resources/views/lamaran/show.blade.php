@@ -124,13 +124,11 @@
                          @if(old('status', isset($lamaran) ? $lamaran->status : '') == 'Approved')
                               <input type="hidden" name="status" value="Approved">
                          @endif
-                         
                          <div class="mb-3">
                               <label for="status" class="form-label">Status<sup class="text-danger">*</sup></label>
                               <select name="status" id="status" class="form-control"
                               {{ old('status', isset($lamaran) ? $lamaran->status : '') == 'Approved' ? 'disabled' : 'required' }}>
                                    <option value="" disabled {{ old('status', isset($lamaran) ? $lamaran->status : '') === '' ? 'selected' : '' }}>Pilih status</option>
-                                   <option value="Applied" {{ old('status', isset($lamaran) ? $lamaran->status : '') == 'Applied' ? 'selected' : '' }}>Applied</option>
                                    <option value="Processed" {{ old('status', isset($lamaran) ? $lamaran->status : '') == 'Processed' ? 'selected' : '' }}>Processed</option>
                                    <option value="Rejected" {{ old('status', isset($lamaran) ? $lamaran->status : '') == 'Rejected' ? 'selected' : '' }}>Rejected</option>
                                    <option value="Approved" {{ old('status', isset($lamaran) ? $lamaran->status : '') == 'Approved' ? 'selected' : '' }}>Approved</option>

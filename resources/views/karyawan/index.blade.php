@@ -8,7 +8,7 @@
           </div>
           <div class="card-body">
                <div class="d-flex justify-content-between">
-                    <a href="{{ route('karyawan.create') }}" class="btn btn-primary">Tambah</a>
+                    {{-- <a href="{{ route('karyawan.create') }}" class="btn btn-primary">Tambah</a> --}}
                     <div>
                          <a href="/karyawan/export-excel" class="btn btn-success mr-1"><i class="fa fa-file-excel" aria-hidden="true"></i></a>
                     </div>
@@ -22,10 +22,10 @@
                               <tr>
                                    <th width="10">No</th>
                                    <th>Nama</th>
-                                   <th>NIK</th>
                                    <th>Telepon</th>
                                    <th>Email</th>
                                    <th>Role</th>
+                                   <th>Keterangan</th>
                                    <th width="110">#</th>
                               </tr>
                          </thead>
@@ -46,10 +46,10 @@
                columns: [
                     { data: 'DT_RowIndex', orderable: false, searchable: false },
                     { data: 'name', name: 'name' },
-                    { data: 'datapribadi.nik', name: 'datapribadi.nik' },
                     { data: 'datapribadi.telepon', name: 'datapribadi.telepon' },
                     { data: 'email', name: 'email' },
                     { data: 'role', name: 'role' },
+                    { data: 'keterangan', name: 'keterangan' },
                     { data: 'action', name: 'action', orderable: false, searchable: false }
                ]
           });

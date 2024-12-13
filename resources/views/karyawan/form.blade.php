@@ -28,11 +28,6 @@
      <label for="nik" class="form-label">NIK<sup class="text-danger">*</sup></label>
      <input type="number" name="nik" class="form-control" id="nik" value="{{ old('nik', isset($karyawan) ? $karyawan->dataPribadi->nik : '') }}" required>
 </div>
-<div class="mb-3">
-     <label for="no_kk" class="form-label">Nomor KK</label>
-     <input type="number" name="no_kk" class="form-control" id="no_kk" value="{{ old('no_kk', isset($karyawan) ? $karyawan->dataPribadi->no_kk : '') }}">
-</div>
-
 <div class="row">
      <div class="col-md-4">
           <div class="mb-3">

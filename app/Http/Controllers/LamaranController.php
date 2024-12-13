@@ -19,10 +19,10 @@ class LamaranController extends Controller
         if ($request->ajax()) {
             return DataTables::of($lamaran->get())
                 ->addColumn('action', function ($row) {
-                    $btn = '<a class="btn btn-danger btn-sm" href="/lamaran/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
+                    return '<a class="btn btn-danger btn-sm" href="/lamaran/' . $row->id . '"><i class="bi bi-eye"></i> Detail</a>';
                     // $btn .= '<a href="/lamaran/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';
-                    $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
-                    return $btn;
+                    // $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
+                    // return $btn;
                 })
                 ->addColumn('tanggal', function ($row) {
                     return $row->created_at->format('d M Y') ?? "N/A";
@@ -108,6 +108,10 @@ class LamaranController extends Controller
 
         $user = User::findOrFail($lamaran->user_id);
         if ($request->status === 'Approved') {
+            Lamaran::where('user_id', $lamaran->user_id)
+            ->where('id', '!=', $lamaran->id)
+            ->update(['status' => 'Rejected']);
+            
             $user->role = 'Karyawan';
             $user->keterangan = 'Approved';
             $user->syncRoles(['Karyawan']);

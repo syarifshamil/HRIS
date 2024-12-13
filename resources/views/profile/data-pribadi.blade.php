@@ -34,8 +34,8 @@
                          <input type="text" name="telepon" class="form-control" id="telepon" value="{{ old('telepon', isset($user) ? $user->dataPribadi->telepon : '') }}" required>
                     </div>
                     <div class="mb-3">
-                         <label for="nik" class="form-label">NIK<sup class="text-danger">*</sup></label>
-                         <input type="text" name="nik" class="form-control" id="nik" value="{{ old('nik', isset($user) ? $user->dataPribadi->nik : '') }}" required>
+                         <label for="nik" class="form-label">NIK</label>
+                         <input type="text" name="nik" class="form-control" id="nik" value="{{ old('nik', isset($user) ? $user->dataPribadi->nik : '') }}">
                     </div>
                     <div class="mb-3">
                          <label for="no_kk" class="form-label">Nomor KK</label>
@@ -45,14 +45,14 @@
                     <div class="row">
                          <div class="col-md-4">
                               <div class="mb-3">
-                                   <label for="tempat_lahir" class="form-label">Tempat Lahir<sup class="text-danger">*</sup></label>
-                                   <input type="text" name="tempat_lahir" class="form-control" id="tempat_lahir" value="{{ old('tempat_lahir', isset($user) ? $user->dataPribadi->tempat_lahir : '') }}" required>
+                                   <label for="tempat_lahir" class="form-label">Tempat Lahir</label>
+                                   <input type="text" name="tempat_lahir" class="form-control" id="tempat_lahir" value="{{ old('tempat_lahir', isset($user) ? $user->dataPribadi->tempat_lahir : '') }}">
                               </div>
                          </div>
                          <div class="col-md-4">
                               <div class="mb-3">
-                                   <label for="tanggal_lahir" class="form-label">Tanggal Lahir<sup class="text-danger">*</sup></label>
-                                   <input type="date" name="tanggal_lahir" class="form-control" id="tanggal_lahir" value="{{ old('tanggal_lahir', isset($user) ? $user->dataPribadi->tanggal_lahir : '') }}" required>
+                                   <label for="tanggal_lahir" class="form-label">Tanggal Lahir</label>
+                                   <input type="date" name="tanggal_lahir" class="form-control" id="tanggal_lahir" value="{{ old('tanggal_lahir', isset($user) ? $user->dataPribadi->tanggal_lahir : '') }}">
                               </div>
                          </div>
                          <div class="col-md-4">
@@ -89,12 +89,12 @@
                                         @endif >
                               </div>
                               <div class="mb-3">
-                                   <label for="scan_kk" class="form-label">Scan Nomor KK
-                                        @if(!empty($dataPribadi->scan_kk)) 
-                                             <a href="{{ asset('storage/' . $dataPribadi->scan_kk) }}" target="_blank" class="text-primary">Lihat File</a>
+                                   <label for="scan_cv" class="form-label">Scan CV<sup class="text-danger">*</sup>
+                                        @if(!empty($dataPribadi->scan_cv)) 
+                                             <a href="{{ asset('storage/' . $dataPribadi->scan_cv) }}" target="_blank" class="text-primary">Lihat File</a>
                                         @endif
                                    </label>
-                                   <input type="file" class="form-control" id="scan_kk" name="scan_kk">
+                                   <input type="file" class="form-control" id="scan_cv" name="scan_cv">
                               </div>
                               <div class="mb-3">
                                    <label for="scan_pas_foto" class="form-label">Scan Pas Foto<sup class="text-danger">*</sup>
@@ -115,12 +115,12 @@
                          </div>
                          <div class="col-md-6">
                               <div class="mb-3">
-                                   <label for="scan_cv" class="form-label">Scan CV<sup class="text-danger">*</sup>
-                                        @if(!empty($dataPribadi->scan_cv)) 
-                                             <a href="{{ asset('storage/' . $dataPribadi->scan_cv) }}" target="_blank" class="text-primary">Lihat File</a>
+                                   <label for="scan_kk" class="form-label">Scan Nomor KK
+                                        @if(!empty($dataPribadi->scan_kk)) 
+                                             <a href="{{ asset('storage/' . $dataPribadi->scan_kk) }}" target="_blank" class="text-primary">Lihat File</a>
                                         @endif
                                    </label>
-                                   <input type="file" class="form-control" id="scan_cv" name="scan_cv">
+                                   <input type="file" class="form-control" id="scan_kk" name="scan_kk">
                               </div>
                               <div class="mb-3">
                                    <label for="scan_sertifikat" class="form-label">Scan Sertifikat

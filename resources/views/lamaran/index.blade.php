@@ -26,7 +26,7 @@
                                    <th>Level</th>
                                    <th>Posisi</th>
                                    <th>Jenis</th>
-                                   <th>Status</th>
+                                   <th width="75">Status</th>
                                    <th width="75">#</th>
                               </tr>
                          </thead>
