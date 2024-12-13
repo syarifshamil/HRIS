@@ -11,9 +11,12 @@ class KontrakKerja extends Model
 {
     use HasFactory, Uuids, SoftDeletes;
     protected $table = "kontrak_kerja";
-    protected $fillable = ['user_id','posisi','jabatan','departemen','tanggal_mulai_kerja','tanggal_selesai_kerja','gaji','tunjangan','status','file_kontrak_kerja'];
+    protected $fillable = ['pihak_pertama','pihak_kedua','posisi','level','jenis','departemen','tanggal_mulai_kerja','tanggal_selesai_kerja','gaji','status'];
 
-    public function user(){
-        return $this->belongsTo(User::class);
+    public function pihakpertama(){
+        return $this->belongsTo(User::class, 'pihak_pertama');
+    }
+    public function pihakkedua(){
+        return $this->belongsTo(User::class, 'pihak_kedua');
     }
 }

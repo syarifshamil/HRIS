@@ -36,11 +36,6 @@
                                         <td>:</td>
                                         <td>{{ $karyawan->datapribadi->nik }}</td>
                                    </tr>
-                                   <tr>
-                                        <td>No KK</td>
-                                        <td>:</td>
-                                        <td>{{ $karyawan->datapribadi->no_kk }}</td>
-                                   </tr>
                               </table>
                          </div>
                     </div>

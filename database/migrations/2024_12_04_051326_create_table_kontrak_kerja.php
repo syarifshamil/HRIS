@@ -13,19 +13,21 @@ return new class extends Migration
     {
         Schema::create('kontrak_kerja', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->uuid('user_id');
+            $table->uuid('pihak_pertama');
+            $table->uuid('pihak_kedua');
             $table->string('level');
             $table->string('posisi');
+            $table->string('jenis');
             $table->string('departemen');
             $table->date('tanggal_mulai_kerja')->nullable();
             $table->date('tanggal_selesai_kerja')->nullable();
             $table->decimal('gaji',15,2)->nullable();
             $table->string('status')->nullable();
-            $table->text('file_kontrak_kerja')->nullable();
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('pihak_pertama')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('pihak_kedua')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

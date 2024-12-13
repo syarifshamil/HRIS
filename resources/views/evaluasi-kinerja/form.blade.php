@@ -8,7 +8,7 @@
 </div>
 <div class="mb-3">
      <label for="nilai_activity" class="form-label">Nilai Activity<sup class="text-danger">* 1-100</sup></label>
-     <input name="nilai_activity" type="number" id="nilai_activity" class="form-control" value="{{ old('nilai_activity', isset($evaluasi) ? $evaluasi->nilai_activity : '') }}" required min="1" oninput="this.value = this.value.replace(/^0+/, '')">
+     <input name="nilai_activity" type="number" id="nilai_activity" class="form-control" value="{{ old('nilai_activity', isset($evaluasi) ? $evaluasi->nilai_activity : '') }}" required min="1" max="100" oninput="this.value = this.value.replace(/^0+/, '')">
 </div>
 <div class="mb-3">
      <label for="reviewed_by" class="form-label">Approved By<sup class="text-danger">*</sup></label>

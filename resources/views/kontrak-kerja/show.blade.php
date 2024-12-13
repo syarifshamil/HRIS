@@ -4,16 +4,20 @@
 <div class="col-12 mb-4">
      <div class="card">
           <div class="card-header">
-               <h3 class="m-0">DETAIL KONTRAK KERJA</h3>
+               <h3 class="m-0">DETAIL KONTRAK KERJA - <small>{{ $kk->id }}</small></h3>
           </div>
           <div class="card-body">
-               <p>File Kontrak Kerja : 
-                    @if (!empty($kk->file_kontrak_kerja) && Storage::exists('public/' . $kk->file_kontrak_kerja))
-                         <a href="{{ asset('storage/' . $kk->file_kontrak_kerja) }}" target="_blank">{{ $kk->file_kontrak_kerja }}</a>
-                    @else
-                         <span>No File</span>
-                    @endif
-               </p>
+               <div class="row">
+                    <div class="col-md-6">
+                         <p>File Kontrak Kerja : 
+                              <a href="{{ url('/file-kontrak/' . $kk->id) }}" target="_blank" rel="noopener noreferrer">Lihat file</a>
+                         </p>
+                    </div>
+                    <div class="col-md-6">
+                         <p class="text-right">Dibuat pada : {{ \Carbon\Carbon::parse($kk->created_at)->format('d F Y') }}</p>
+                    </div>
+               </div>
+               
                <div class="row">
                     <div class="col-md-6">
                          <div class="table-responsive">
@@ -21,42 +25,42 @@
                                    <tr>
                                         <td>Nama</td>
                                         <td width="2">:</td>
-                                        <td>{{ $kk->user->name }}</td>
+                                        <td>{{ $kk->pihakkedua->name }}</td>
                                    </tr>
                                    <tr>
                                         <td>NIK</td>
                                         <td width="2">:</td>
-                                        <td>{{ $kk->user->datapribadi->nik }}</td>
+                                        <td>{{ $kk->pihakkedua->datapribadi->nik }}</td>
                                    </tr>
                                    <tr>
                                         <td>Email</td>
                                         <td>:</td>
-                                        <td>{{ $kk->user->email }}</td>
+                                        <td>{{ $kk->pihakkedua->email }}</td>
                                    </tr>
                                    <tr>
                                         <td>Telepon</td>
                                         <td>:</td>
-                                        <td>{{ $kk->user->datapribadi->telepon }}</td>
+                                        <td>{{ $kk->pihakkedua->datapribadi->telepon }}</td>
                                    </tr>
                                    <tr>
                                         <td>Tempat Lahir</td>
                                         <td>:</td>
-                                        <td>{{ $kk->user->datapribadi->tempat_lahir }}</td>
+                                        <td>{{ $kk->pihakkedua->datapribadi->tempat_lahir }}</td>
                                    </tr>
                                    <tr>
                                         <td>Tanggal Lahir</td>
                                         <td>:</td>
-                                        <td>{{ \Carbon\Carbon::parse($kk->user->datapribadi->tanggal_lahir)->format('d F Y') }}</td>
+                                        <td>{{ \Carbon\Carbon::parse($kk->pihakkedua->datapribadi->tanggal_lahir)->format('d F Y') }}</td>
                                    </tr>
                                    <tr>
                                         <td>Gender</td>
                                         <td>:</td>
-                                        <td>{{ $kk->user->datapribadi->gender }}</td>
+                                        <td>{{ $kk->pihakkedua->datapribadi->gender }}</td>
                                    </tr>
                                    <tr>
                                         <td>Alamat</td>
                                         <td>:</td>
-                                        <td>{{ $kk->user->datapribadi->alamat }}</td>
+                                        <td>{{ $kk->pihakkedua->datapribadi->alamat }}</td>
                                    </tr>
                               </table>
                          </div>
@@ -67,12 +71,12 @@
                                    <tr>
                                         <td>Posisi</td>
                                         <td width="2">:</td>
-                                        <td>{{ $kk->posisi }}</td>
+                                        <td>{{ $kk->level . ' - ' . $kk->posisi}}</td>
                                    </tr>
                                    <tr>
-                                        <td>Jabatan</td>
+                                        <td>Jenis</td>
                                         <td>:</td>
-                                        <td>{{ $kk->jabatan }}</td>
+                                        <td>{{ $kk->jenis }}</td>
                                    </tr>
                                    <tr>
                                         <td>Departemen</td>

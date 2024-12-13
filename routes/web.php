@@ -42,6 +42,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/job/export-excel', [App\Http\Controllers\JobController::class, 'export_excel'])->name('job.export_excel');
     Route::resource('/job', App\Http\Controllers\JobController::class);
 
+    Route::get('/file-kontrak/{id}', [App\Http\Controllers\KontrakKerjaController::class, 'file_kontrak']);
     Route::resource('/kontrak-kerja', App\Http\Controllers\KontrakKerjaController::class);
     Route::resource('/activity', App\Http\Controllers\ActivityController::class);
     Route::resource('/evaluasi-kinerja', App\Http\Controllers\EvaluasiKinerjaController::class);

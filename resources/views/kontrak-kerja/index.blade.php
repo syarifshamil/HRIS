@@ -23,7 +23,7 @@
                                    <th width="10">No</th>
                                    <th>Nama</th>
                                    <th>Posisi</th>
-                                   <th>Jabatan</th>
+                                   <th>Jenis</th>
                                    <th>Departemen</th>
                                    <th>Tanggal Mulai</th>
                                    <th>Tanggal Selesai</th>
@@ -47,9 +47,9 @@
                ajax: "/kontrak-kerja",
                columns: [
                     { data: 'DT_RowIndex', orderable: false, searchable: false },
-                    { data: 'user.name', name: 'user.name' },
+                    { data: 'pihakkedua.name', name: 'pihakkedua.name' },
                     { data: 'posisi', name: 'posisi' },
-                    { data: 'jabatan', name: 'jabatan' },
+                    { data: 'jenis', name: 'jenis' },
                     { data: 'departemen', name: 'departemen' },
                     { data: 'tanggal_mulai_kerja', name: 'tanggal_mulai_kerja' },
                     { data: 'tanggal_selesai_kerja', name: 'tanggal_selesai_kerja' },

@@ -8,6 +8,8 @@ use App\Models\KontrakKerja;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 
 class KontrakKerjaController extends Controller
 {
@@ -16,7 +18,7 @@ class KontrakKerjaController extends Controller
      */
     public function index(Request $request)
     {
-        $kk = KontrakKerja::with('user');
+        $kk = KontrakKerja::with('pihakpertama','pihakkedua');
         if ($request->ajax()) {
             return DataTables::of($kk->get())
                 ->addColumn('action', function ($row) {
@@ -24,6 +26,12 @@ class KontrakKerjaController extends Controller
                     $btn .= '<a href="/kontrak-kerja/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';
                     $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
                     return $btn;
+                })
+                ->addColumn('posisi', function ($row){
+                    if ($row->level && $row->posisi) {
+                        return $row->level . ' - ' . $row->posisi;
+                    }
+                    return 'N/A';
                 })
                 ->rawColumns(['action'])
                 ->addIndexColumn()
@@ -38,7 +46,7 @@ class KontrakKerjaController extends Controller
      */
     public function create()
     {
-        $data['lamaran'] = Lamaran::where('status','Approved')->with('job','user')->get();
+        $data['kandidat'] = User::where('role','Karyawan')->whereIn('keterangan',['Training','Approved'])->get();
         return view('kontrak-kerja.create', $data);
     }
     /**
@@ -46,32 +54,24 @@ class KontrakKerjaController extends Controller
      */
     public function store(Request $request)
     {
-        $validatedData = $request->validate([
-            'user_id' => 'required|exists:users,id',
-            'posisi' => 'required|string|max:255',
-            'jabatan' => 'required|string|max:255',
-            'departemen' => 'required|string|max:255',
+        $request->validate([
+            'pihak_pertama' => 'required|exists:users,id',
+            'pihak_kedua' => 'required|exists:users,id',
+            'level' => 'required',
+            'posisi' => 'required',
+            'jenis' => 'required',
+            'departemen' => 'required',
             'tanggal_mulai_kerja' => 'required|date',
             'tanggal_selesai_kerja' => 'required|date|after:tanggal_mulai_kerja',
             'gaji' => 'required|numeric|min:0',
-            'tunjangan' => 'required|numeric|min:0',
-            'file_kontrak_kerja' => 'nullable|file|mimes:pdf|max:2048',
             'status' => 'required',
         ]);
 
-        $user = User::findOrFail($validatedData['user_id']);
-        if ($request->hasFile('file_kontrak_kerja')) {
-            $file = $request->file('file_kontrak_kerja');
-            $directory = 'kontrak-kerja';
-            $fileName = 'kontrak_kerja_' . $user->email . '.' . $file->getClientOriginalExtension();
-            $filePath = $file->storeAs($directory, $fileName, 'public');
-
-            $validatedData['file_kontrak_kerja'] = $filePath;
-        } else {
-            $validatedData['file_kontrak_kerja'] = null;
-        }
-
-        KontrakKerja::create($validatedData);
+        $kk = KontrakKerja::create($request->all());
+        $user = User::findOrFail($kk->pihak_kedua);
+        $user->update([
+            'keterangan' => 'Kontrak',
+        ]);
 
         return redirect()->route('kontrak-kerja.index')->with('message', 'Kontrak kerja berhasil disimpan.');
     }
@@ -91,7 +91,7 @@ class KontrakKerjaController extends Controller
     public function edit(string $id)
     {
         $data['kk'] = KontrakKerja::findOrFail($id);
-        $data['lamaran'] = Lamaran::where('status','Approved')->with('job','user')->get();
+        $data['kandidat'] = User::where('role','Karyawan')->whereIn('keterangan',['Training','Approved'])->get();
         return view('kontrak-kerja.edit', $data);
     }
 
@@ -100,33 +100,21 @@ class KontrakKerjaController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $validatedData = $request->validate([
-            'user_id' => 'required|exists:users,id',
+        $request->validate([
+            'pihak_pertama' => 'required|exists:users,id',
+            'pihak_kedua' => 'required|exists:users,id',
+            'level' => 'required',
             'posisi' => 'required',
-            'jabatan' => 'required',
+            'jenis' => 'required',
             'departemen' => 'required',
             'tanggal_mulai_kerja' => 'required|date',
             'tanggal_selesai_kerja' => 'required|date|after:tanggal_mulai_kerja',
             'gaji' => 'required|numeric|min:0',
-            'tunjangan' => 'required|numeric|min:0',
-            'file_kontrak_kerja' => 'nullable|file|mimes:pdf|max:2048',
             'status' => 'required',
         ]);
 
         $kontrakKerja = KontrakKerja::findOrFail($id);
-        if ($request->hasFile('file_kontrak_kerja')) {
-            if ($kontrakKerja->file_kontrak_kerja) {
-                Storage::delete('public/' . $kontrakKerja->file_kontrak_kerja);
-            }
-            $file = $request->file('file_kontrak_kerja');
-            $directory = 'kontrak-kerja';
-            $fileName = 'kontrak_kerja_' . $kontrakKerja->user->email . '.' . $file->getClientOriginalExtension();
-            $filePath = $file->storeAs($directory, $fileName, 'public');
-
-            $validatedData['file_kontrak_kerja'] = $filePath;
-        }
-
-        $kontrakKerja->update($validatedData);
+        $kontrakKerja->update($request->all());
 
         return redirect()->route('kontrak-kerja.index')->with('message', 'Kontrak kerja berhasil diperbarui.');
     }
@@ -138,5 +126,13 @@ class KontrakKerjaController extends Controller
     {
         $kk = KontrakKerja::findOrFail($id);
         return $kk->delete();
+    }
+
+    public function file_kontrak($id){
+        $data['kk'] = KontrakKerja::findOrFail($id);
+        $pdf = Pdf::loadView('kontrak-kerja.file-kontrak', $data)
+            ->setPaper('a4', 'potrait');
+
+        return $pdf->stream('Kontrak_Kerja ' . $data['kk']->pihakkedua->name . ' - ' . $data['kk']->level . '_' . $data['kk']->posisi . '_' . $data['kk']->jenis . '.pdf');
     }
 }
