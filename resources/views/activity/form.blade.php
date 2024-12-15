@@ -1,11 +1,13 @@
 <div class="mb-3">
      <label for="user_id" class="form-label">Nama Karyawan<sup class="text-danger">*</sup></label>
-     <select name="user_id" id="user_id" class="form-control select2" required>
-          <option value="" disabled {{ old('user_id', isset($activity) ? $activity->user_id : '') === '' ? 'selected' : '' }}>Pilih karyawan</option>
-          @foreach ($user as $u)
-               <option value="{{ $u->id }}" {{ old('user_id', isset($activity) ? $activity->user_id : '') == $u->id ? 'selected' : '' }}>{{ $u->name }} - {{ $u->role }} - {{ $u->datapribadi->nik }}</option>
-          @endforeach
-     </select>
+     {{-- <input type="hidden" name="user_id" id="user_id" value="{{ auth()->user()->id }}">
+     <div class="form-control">{{ auth()->user()->name }}</div> --}}
+     @if (Route::currentRouteName() == 'activity.create')
+          <input type="hidden" name="user_id" id="user_id" value="{{ auth()->user()->id }}">
+          <div class="form-control">{{ auth()->user()->name }}</div>
+     @elseif (Route::currentRouteName() == 'activity.edit')
+          <div class="form-control">{{ $activity->user->name }}</div>
+     @endif
 </div>
 <div class="mb-3">
      <label for="aktivitas" class="form-label">Aktivitas<sup class="text-danger">*</sup></label>
@@ -25,30 +27,27 @@
           <input type="time" name="waktu_selesai" id="waktu_selesai" class="form-control" value="{{ isset($activity) ? date('H:i', strtotime($activity->waktu_selesai)) : '' }}" required>
      </div>
 </div>
-<div class="mb-3">
-     <label for="status" class="form-label">Status<sup class="text-danger">*</sup></label>
-     <select name="status" id="status" class="form-control" required>
-          <option value="" disabled {{ old('status', isset($activity) ? $activity->status : '') === '' ? 'selected' : '' }}>Pilih status</option>
-          <option value="Processed" {{ old('status', isset($activity) ? $activity->status : '') == 'Processed' ? 'selected' : '' }}>Processed</option>
-          <option value="Revisi" {{ old('status', isset($activity) ? $activity->status : '') == 'Revisi' ? 'selected' : '' }}>Revisi</option>
-          <option value="Done" {{ old('status', isset($activity) ? $activity->status : '') == 'Done' ? 'selected' : '' }}>Done</option>
-     </select>
-</div>
-<div class="mb-3">
-     <label for="keterangan" class="form-label">keterangan</label>
-     <textarea name="keterangan" class="form-control" id="keterangan" rows="2">{{ old('keterangan', isset($activity) ? $activity->keterangan : '') }}</textarea>
-</div>
-<div class="mb-3">
-     <label for="approved_by" class="form-label">Approved By</label>
-     <select name="approved_by" id="approved_by" class="form-control select2">
-          <option value="" disabled {{ old('approved_by', $activity->approved_by ?? '') == '' ? 'selected' : '' }}>Pilih approver</option>
-          @foreach ($approvedby as $approved)
-               <option value="{{ $approved->id }}" {{ old('approved_by', $activity->approved_by ?? '') == $approved->id ? 'selected' : '' }}>
-                    {{ $approved->name }} - {{ $approved->role }} - {{ $approved->datapribadi->nik }}
-               </option>
-          @endforeach
-     </select>
-</div>
+
+@if(auth()->user()->role === 'HRD' || auth()->user()->role === 'Manager Divisi')
+     <div class="mb-3">
+          <label for="status" class="form-label">Status<sup class="text-danger">*</sup></label>
+          <select name="status" id="status" class="form-control" required>
+               <option value="" disabled {{ old('status', isset($activity) ? $activity->status : '') === '' ? 'selected' : '' }}>Pilih status</option>
+               <option value="Processed" {{ old('status', isset($activity) ? $activity->status : '') == 'Processed' ? 'selected' : '' }}>Processed</option>
+               <option value="Revisi" {{ old('status', isset($activity) ? $activity->status : '') == 'Revisi' ? 'selected' : '' }}>Revisi</option>
+               <option value="Done" {{ old('status', isset($activity) ? $activity->status : '') == 'Done' ? 'selected' : '' }}>Done</option>
+          </select>
+     </div>
+     <div class="mb-3">
+          <label for="keterangan" class="form-label">keterangan</label>
+          <textarea name="keterangan" class="form-control" id="keterangan" rows="2">{{ old('keterangan', isset($activity) ? $activity->keterangan : '') }}</textarea>
+     </div>
+     <div class="mb-3">
+          <label for="approved_by" class="form-label">Approved By</label>
+          <input type="hidden" name="approved_by" id="approved_by" value="{{ auth()->user()->id }}">
+          <div class="form-control">{{ auth()->user()->name }}</div>
+     </div>
+@endif
 <hr>
 <div class="d-flex">
      <button type="submit" class="btn btn-primary mr-2">Simpan</button>

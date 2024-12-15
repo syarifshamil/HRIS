@@ -1,6 +1,6 @@
 <div class="mb-3">
-     <label for="review" class="form-label">Review<sup class="text-danger">*</sup></label>
-     <textarea name="review" id="review" rows="2" class="form-control" required>{{ $evaluasi->review ?? ''}}</textarea>
+     <label for="catatan" class="form-label">Catatan<sup class="text-danger">*</sup></label>
+     <textarea name="catatan" id="catatan" rows="2" class="form-control" required>{{ $evaluasi->catatan ?? ''}}</textarea>
 </div>
 <div class="mb-3">
      <label for="keterangan" class="form-label">Keterangan<sup class="text-danger">*</sup></label>
@@ -11,7 +11,7 @@
      <input name="nilai_activity" type="number" id="nilai_activity" class="form-control" value="{{ old('nilai_activity', isset($evaluasi) ? $evaluasi->nilai_activity : '') }}" required min="1" max="100" oninput="this.value = this.value.replace(/^0+/, '')">
 </div>
 <div class="mb-3">
-     <label for="reviewed_by" class="form-label">Approved By<sup class="text-danger">*</sup></label>
+     <label for="reviewed_by" class="form-label">Reviewer By<sup class="text-danger">*</sup></label>
      <select name="reviewed_by" id="reviewed_by" class="form-control select2" required>
           <option value="" disabled {{ old('reviewed_by', $evaluasi->reviewed_by ?? '') == '' ? 'selected' : '' }}>Pilih approver</option>
           @foreach ($reviewedby as $reviewer)

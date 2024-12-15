@@ -21,11 +21,13 @@ return new class extends Migration
             $table->text('keterangan')->nullable();
             $table->string('status');
             $table->uuid('approved_by')->nullable();
+            $table->uuid('evaluasi_kinerja_id');
             $table->timestamps();
             $table->softDeletes();
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('approved_by')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('evaluasi_kinerja_id')->references('id')->on('evaluasi_kinerja')->onDelete('cascade');
         });
     }
 

@@ -53,16 +53,25 @@ class ActivityController extends Controller
             'aktivitas' => 'required',
             'tanggal' => 'required|date',
             'waktu_mulai' => 'required',
-            'waktu_selesai' => 'nullable',
-            'keterangan' => 'nullable',
+            'waktu_selesai' => 'required',
         ]);
 
+        $bulan = date('Y-m', strtotime($request->tanggal));
+        $userId = auth()->user()->id;
+        $evaluasiKinerja = EvaluasiKinerja::where('user_id', $userId)->where('bulan', $bulan)->first();
+
+        if (!$evaluasiKinerja) {
+            $evaluasiKinerja = EvaluasiKinerja::create([
+                'user_id' => $userId,
+                'bulan' => $bulan,
+                'catatan' => null,
+                'keterangan' => null,
+            ]);
+        }
+
+        $request['evaluasi_kinerja_id'] = $evaluasiKinerja->id;
         $request['status'] = $request->status ?? 'Processed';
         Activity::create($request->all());
-        // $activity = Activity::create($request->all());
-        // EvaluasiKinerja::create([
-        //     'activity_id' => $activity->id,
-        // ]);
         
         return redirect()->route('activity.index')->with('message','Activity berhasil disimpan.');
     }
@@ -93,23 +102,28 @@ class ActivityController extends Controller
     public function update(Request $request, string $id)
     {
         $request->validate([
-            'user_id' => 'required',
             'aktivitas' => 'required',
             'tanggal' => 'required|date',
             'waktu_mulai' => 'required',
-            'waktu_selesai' => 'nullable',
-            'keterangan' => 'nullable',
+            'waktu_selesai' => 'required',
         ]);
 
+        $userId = auth()->user()->id;
+        $bulan = date('Y-m', strtotime($request->tanggal));
         $activity = Activity::findOrFail($id);
-        $activity->update($request->all());
-        if ($request->status === 'Done') {
-            EvaluasiKinerja::updateOrCreate(
-                ['activity_id' => $activity->id],
+        $evaluasiKinerja = EvaluasiKinerja::find($activity->evaluasi_kinerja_id);
+
+        if (!$evaluasiKinerja || $evaluasiKinerja->bulan != $bulan) {
+            $evaluasiKinerja = EvaluasiKinerja::firstOrCreate(
+                ['user_id' => $userId, 'bulan' => $bulan],
+                ['catatan' => null, 'keterangan' => null]
             );
         }
-        
-        return redirect()->route('activity.index')->with('message','Activity berhasil diupdate.');
+
+        $request['evaluasi_kinerja_id'] = $evaluasiKinerja->id;
+        $activity->update($request->all());
+
+        return redirect()->route('activity.index')->with('message', 'Activity berhasil diupdate.');
     }
 
     /**

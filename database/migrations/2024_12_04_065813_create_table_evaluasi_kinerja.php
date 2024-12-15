@@ -13,15 +13,16 @@ return new class extends Migration
     {
         Schema::create('evaluasi_kinerja', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->uuid('activity_id');
-            $table->string('review')->nullable();
+            $table->uuid('user_id');
+            $table->string('bulan', 7);
+            $table->string('catatan')->nullable();
             $table->text('keterangan')->nullable();
-            $table->integer('nilai_activity')->default(0);
+            $table->integer('nilai')->default(0);
             $table->uuid('reviewed_by')->nullable();
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('activity_id')->references('id')->on('activity')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('reviewed_by')->references('id')->on('users')->onDelete('cascade');
         });
     }
