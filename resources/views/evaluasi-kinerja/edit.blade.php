@@ -7,25 +7,45 @@
                <h3 class="mb-0">EVALUASI KINERJA - Review</h3>
           </div>
           <div class="card-body">
-               <h5 class="text-center"><b>ACTIVITY KARYAWAN</b></h5>
+               <h5 class="text-center text-uppercase"><b>ACTIVITY {{ $evaluasi->user->name }} - {{ \Carbon\Carbon::parse($evaluasi->bulan)->format('F Y') }}</b></h5>
+               <div class="table-responsive">
+                    <table class="table table-striped table-hover" id="table-activity">
+                         <thead>
+                              <tr>
+                                   <th>Tanggal</th>
+                                   <th>Aktivitas</th>
+                                   <th>Waktu Mulai</th>
+                                   <th>Waktu Selesai</th>
+                                   <th>Status</th>
+                              </tr>
+                         </thead>
+                         <tbody>
+                              @foreach ($activity as $item)
+                                   <tr>
+                                        <td>{{ $item->tanggal }}</td>
+                                        <td>{{ $item->aktivitas }}</td>
+                                        <td>{{ \Carbon\Carbon::parse($item->waktu_mulai)->format('H:i') }} WIB</td>
+                                        <td>{{ \Carbon\Carbon::parse($item->waktu_selesai)->format('H:i') }} WIB</td>
+                                        <td>{{ $item->status }}</td>
+                                   </tr>
+                              @endforeach
+                         </tbody>
+                    </table>
+               </div>
+               <hr class="border border-primary border-1 opacity-50">
                <div class="row">
                     <div class="col-md-6">
                          <div class="table-responsive">
                               <table class="table">
                                    <tr>
-                                        <td>Nama Karyawan</td>
+                                        <th>Nama Karyawan</th>
                                         <td width="2">:</td>
-                                        <td>{{ $evaluasi->activity->user->name }}</td>
+                                        <td>{{ $evaluasi->user->name ?? '-' }}</td>
                                    </tr>
                                    <tr>
-                                        <td>Status Activity</td>
+                                        <th>Bulan</th>
                                         <td>:</td>
-                                        <td>{{ $evaluasi->activity->status }}</td>
-                                   </tr>
-                                   <tr>
-                                        <td>Approved By</td>
-                                        <td>:</td>
-                                        <td>{{ $evaluasi->activity->approvedby->name }}</td>
+                                        <td>{{ \Carbon\Carbon::parse($evaluasi->bulan)->format('F Y') ?? '-'}}</td>
                                    </tr>
                               </table>
                          </div>
@@ -34,34 +54,22 @@
                          <div class="table-responsive">
                               <table class="table">
                                    <tr>
-                                        <td>Tanggal</td>
+                                        <th>Role</th>
                                         <td width="2">:</td>
-                                        <td>{{ $evaluasi->activity->tanggal }}</td>
+                                        <td>{{ $evaluasi->user->role }}</td>
                                    </tr>
                                    <tr>
-                                        <td>Waktu Mulai</td>
+                                        <th>Email</th>
                                         <td>:</td>
-                                        <td>{{ $evaluasi->activity->waktu_mulai }}</td>
-                                   </tr>
-                                   <tr>
-                                        <td>Waktu Selesai</td>
-                                        <td>:</td>
-                                        <td>{{ $evaluasi->activity->waktu_selesai }}</td>
+                                        <td>{{ $evaluasi->user->email }}</td>
                                    </tr>
                               </table>
                          </div>
                     </div>
                </div>
-               <div class="mb-3">
-                    <label for="aktivitas" class="form-label">Aktivitas</label>
-                    <textarea id="aktivitas" rows="2" class="form-control" readonly>{{ $evaluasi->activity->aktivitas ?? '' }}</textarea>
-               </div>
-               <div class="mb-3">
-                    <label for="keterangan" class="form-label">keterangan</label>
-                    <textarea id="keterangan" rows="2" class="form-control" readonly>{{ $evaluasi->activity->keterangan ?? '' }}</textarea>
-               </div>
+               <hr class="border border-primary border-1 opacity-50">
 
-               <h5 class="text-center mt-5"><b>REVIEW ACTIVITY</b></h5>
+               <h5 class="text-center mt-2"><b>REVIEW ACTIVITY</b></h5>
                @if ($errors->any())
                     <div class="alert alert-danger">
                          <strong>Oops!</strong> Ada kesalahan pada inputan:<br><br>
@@ -81,10 +89,3 @@
      </div>
 </div>
 @endsection
-@push('scripts')
-<script>
-     $(document).ready(function() {
-          $('.select2').select2();
-     });
-</script>
-@endpush

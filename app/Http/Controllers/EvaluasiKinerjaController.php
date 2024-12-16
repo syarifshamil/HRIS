@@ -15,17 +15,20 @@ class EvaluasiKinerjaController extends Controller
      */
     public function index(Request $request)
     {
-        $evaluasi = EvaluasiKinerja::with(['activity.user']);
+        $evaluasi = EvaluasiKinerja::with(['user','reviewedby'])->get();
         if ($request->ajax()) {
-            return DataTables::of($evaluasi->get())
-                ->addColumn('action', function ($row) {
-                    $btn = '<a href="/evaluasi-kinerja/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i> Review</a>';
-                    $btn .= '<a class="btn btn-danger btn-sm" href="/evaluasi-kinerja/' . $row->id . '"><i class="bi bi-eye"></i></a>';
-                    return $btn;
-                })
-                ->rawColumns(['action'])
-                ->addIndexColumn()
-                ->make(true);
+            return DataTables::of($evaluasi)
+            ->addIndexColumn()
+            ->editColumn('bulan', function ($row) {
+                return \Carbon\Carbon::createFromFormat('Y-m', $row['bulan'])->format('F Y');
+            })
+            ->addColumn('action', function ($row) {
+                $btn = '<a href="/evaluasi-kinerja/'.$row->id.'"class="btn btn-info btn-sm" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
+                $btn .= '<a href="/evaluasi-kinerja/' . $row->id . '/edit" class="btn btn-warning btn-sm"><i class="bi bi-pencil"> Review</i></a>';
+                return $btn;
+            })
+            ->rawColumns(['action'])
+            ->make(true);
         }
         
         return view('evaluasi-kinerja.index');
@@ -37,6 +40,7 @@ class EvaluasiKinerjaController extends Controller
     public function show(string $id)
     {
         $data['evaluasi'] = EvaluasiKinerja::findOrFail($id);
+        $data['activity'] = Activity::with('evaluasi')->where('evaluasi_kinerja_id', $id)->get();
         return view('evaluasi-kinerja.show', $data);
     }
 
@@ -45,7 +49,8 @@ class EvaluasiKinerjaController extends Controller
      */
     public function edit(string $id)
     {
-        $data['evaluasi'] = EvaluasiKinerja::with('activity.user','reviewedby')->findOrFail($id);
+        $data['evaluasi'] = EvaluasiKinerja::with('user','reviewedby')->findOrFail($id);
+        $data['activity'] = Activity::with('evaluasi')->where('evaluasi_kinerja_id', $id)->orderBy('tanggal','asc')->get();
         $data['reviewedby'] = User::whereIn('role', ['Manager Divisi','HRD'])->get();
         return view('evaluasi-kinerja.edit', $data);
     }
@@ -56,12 +61,12 @@ class EvaluasiKinerjaController extends Controller
     public function update(Request $request, string $id)
     {
         $request->validate([
-            'review' => 'required',
+            'catatan' => 'required',
             'keterangan' => 'required',
-            'nilai_activity' => 'required|integer|min:1|max:100',
-            'reviewed_by' => 'required|exists:users,id',
+            'nilai' => 'required|integer|min:1|max:100',
         ]);
         $evaluasi = EvaluasiKinerja::findOrFail($id);
+        $request['reviewed_by'] = auth()->user()->id;
         $evaluasi->update($request->all());
 
         return redirect(route('evaluasi-kinerja.index'))->with('message','Berhasil review kinerja.');

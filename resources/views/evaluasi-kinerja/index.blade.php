@@ -21,7 +21,7 @@
                               <tr>
                                    <th width="10">No</th>
                                    <th>Nama Karyawan</th>
-                                   <th>Aktivitas</th>
+                                   <th>bulan</th>
                                    <th>Review</th>
                                    <th>Nilai</th>
                                    <th width="120">#</th>
@@ -43,10 +43,10 @@
                ajax: "/evaluasi-kinerja",
                columns: [
                     { data: 'DT_RowIndex', orderable: false, searchable: false },
-                    { data: 'activity.user.name', name: 'activity.user.name' },
-                    { data: 'activity.aktivitas', name: 'activity.aktivitas' },
-                    { data: 'review', name: 'review' },
-                    { data: 'nilai_activity', name: 'nilai_activity' },
+                    { data: 'user.name', name: 'user.name' },
+                    { data: 'bulan', name: 'bulan' },
+                    { data: 'catatan', name: 'catatan' },
+                    { data: 'nilai', name: 'nilai' },
                     { data: 'action', name: 'action', orderable: false, searchable: false }
                ]
           });

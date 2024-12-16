@@ -1,7 +1,5 @@
 <div class="mb-3">
      <label for="user_id" class="form-label">Nama Karyawan<sup class="text-danger">*</sup></label>
-     {{-- <input type="hidden" name="user_id" id="user_id" value="{{ auth()->user()->id }}">
-     <div class="form-control">{{ auth()->user()->name }}</div> --}}
      @if (Route::currentRouteName() == 'activity.create')
           <input type="hidden" name="user_id" id="user_id" value="{{ auth()->user()->id }}">
           <div class="form-control">{{ auth()->user()->name }}</div>
@@ -19,11 +17,11 @@
           <input type="date" name="tanggal" id="tanggal" class="form-control" value="{{ isset($activity) ? $activity->tanggal : '' }}" required>
      </div>
      <div class="col-md-4 mb-3">
-          <label for="waktu_mulai" class="form-label">Waktu Mulai<sup class="text-danger">*</sup></label>
+          <label for="waktu_mulai" class="form-label">Waktu Mulai<sup class="text-danger">* WIB</sup></label>
           <input type="time" name="waktu_mulai" id="waktu_mulai" class="form-control" value="{{ isset($activity) ? date('H:i', strtotime($activity->waktu_mulai)) : '' }}" required>
      </div>
      <div class="col-md-4 mb-3">
-          <label for="waktu_selesai" class="form-label">Waktu Selesai<sup class="text-danger">*</sup></label>
+          <label for="waktu_selesai" class="form-label">Waktu Selesai<sup class="text-danger">* WIB</sup></label>
           <input type="time" name="waktu_selesai" id="waktu_selesai" class="form-control" value="{{ isset($activity) ? date('H:i', strtotime($activity->waktu_selesai)) : '' }}" required>
      </div>
 </div>

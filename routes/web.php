@@ -46,6 +46,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('/kontrak-kerja', App\Http\Controllers\KontrakKerjaController::class);
     Route::resource('/activity', App\Http\Controllers\ActivityController::class);
     Route::resource('/evaluasi-kinerja', App\Http\Controllers\EvaluasiKinerjaController::class);
+    Route::get('/evaluasi-kinerja/{id}/activities', [App\Http\Controllers\EvaluasiKinerjaController::class, 'getActivities'])->name('evaluasi-kinerja.activities');
+
 
     Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'viewDashboard'])->name('dashboard');
 });
