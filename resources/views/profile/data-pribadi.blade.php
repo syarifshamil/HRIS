@@ -1,7 +1,7 @@
 @extends('layouts.app2')
 @section('title', 'Data Pribadi')
 @section('content')
-<div class="col-12">
+<div class="col-12 mb-4">
      <div class="card">
           <div class="card-header">
                <h3 class="m-0">DATA PRIBADI</h3>
@@ -34,8 +34,8 @@
                          <input type="text" name="telepon" class="form-control" id="telepon" value="{{ old('telepon', isset($user) ? $user->dataPribadi->telepon : '') }}" required>
                     </div>
                     <div class="mb-3">
-                         <label for="nik" class="form-label">NIK<sup class="text-danger">*</sup></label>
-                         <input type="text" name="nik" class="form-control" id="nik" value="{{ old('nik', isset($user) ? $user->dataPribadi->nik : '') }}" required>
+                         <label for="nik" class="form-label">NIK</label>
+                         <input type="text" name="nik" class="form-control" id="nik" value="{{ old('nik', isset($user) ? $user->dataPribadi->nik : '') }}">
                     </div>
                     <div class="mb-3">
                          <label for="no_kk" class="form-label">Nomor KK</label>
@@ -45,14 +45,14 @@
                     <div class="row">
                          <div class="col-md-4">
                               <div class="mb-3">
-                                   <label for="tempat_lahir" class="form-label">Tempat Lahir<sup class="text-danger">*</sup></label>
-                                   <input type="text" name="tempat_lahir" class="form-control" id="tempat_lahir" value="{{ old('tempat_lahir', isset($user) ? $user->dataPribadi->tempat_lahir : '') }}" required>
+                                   <label for="tempat_lahir" class="form-label">Tempat Lahir</label>
+                                   <input type="text" name="tempat_lahir" class="form-control" id="tempat_lahir" value="{{ old('tempat_lahir', isset($user) ? $user->dataPribadi->tempat_lahir : '') }}">
                               </div>
                          </div>
                          <div class="col-md-4">
                               <div class="mb-3">
-                                   <label for="tanggal_lahir" class="form-label">Tanggal Lahir<sup class="text-danger">*</sup></label>
-                                   <input type="date" name="tanggal_lahir" class="form-control" id="tanggal_lahir" value="{{ old('tanggal_lahir', isset($user) ? $user->dataPribadi->tanggal_lahir : '') }}" required>
+                                   <label for="tanggal_lahir" class="form-label">Tanggal Lahir</label>
+                                   <input type="date" name="tanggal_lahir" class="form-control" id="tanggal_lahir" value="{{ old('tanggal_lahir', isset($user) ? $user->dataPribadi->tanggal_lahir : '') }}">
                               </div>
                          </div>
                          <div class="col-md-4">
@@ -70,7 +70,7 @@
 
                     <div class="mb-3">
                          <label for="alamat" class="form-label">Alamat Lengkap<sup class="text-danger">*</sup></label>
-                         <input type="text" name="alamat" class="form-control" id="alamat" value="{{ old('alamat', isset($user) ? $user->dataPribadi->alamat : '') }}" required>
+                         <textarea name="alamat" id="alamat" class="form-control" rows="3" required>{{ old('alamat', isset($user) ? $user->dataPribadi->alamat : '') }}</textarea>
                     </div>
 
                     <hr>
@@ -78,37 +78,72 @@
                     <div class="row">
                          <div class="col-md-6">
                               <div class="mb-3">
-                                   <label for="scan_ktp" class="form-label">Scan KTP<sup class="text-danger">*</sup></label>
-                                   <input type="file" class="form-control" id="scan_ktp" name="scan_ktp" required>
+                                   <label for="scan_ktp" class="form-label">Scan KTP<sup class="text-danger">*</sup>
+                                        @if(!empty($dataPribadi->scan_ktp)) 
+                                             <a href="{{ asset('storage/' . $dataPribadi->scan_ktp) }}" target="_blank" class="text-primary">Lihat File</a>
+                                        @endif
+                                   </label>
+                                   <input type="file" class="form-control" id="scan_ktp" name="scan_ktp" 
+                                        @if(!empty($dataPribadi->scan_ktp)) 
+                                             @else required 
+                                        @endif >
                               </div>
                               <div class="mb-3">
-                                   <label for="scan_kk" class="form-label">Scan Nomor KK</label>
-                                   <input type="file" class="form-control" id="scan_kk" name="scan_kk">
+                                   <label for="scan_cv" class="form-label">Scan CV<sup class="text-danger">*</sup>
+                                        @if(!empty($dataPribadi->scan_cv)) 
+                                             <a href="{{ asset('storage/' . $dataPribadi->scan_cv) }}" target="_blank" class="text-primary">Lihat File</a>
+                                        @endif
+                                   </label>
+                                   <input type="file" class="form-control" id="scan_cv" name="scan_cv">
                               </div>
                               <div class="mb-3">
-                                   <label for="scan_pas_foto" class="form-label">Scan Pas Foto<sup class="text-danger">*</sup></label>
+                                   <label for="scan_pas_foto" class="form-label">Scan Pas Foto<sup class="text-danger">*</sup>
+                                        @if(!empty($dataPribadi->scan_pas_foto)) 
+                                             <a href="{{ asset('storage/' . $dataPribadi->scan_pas_foto) }}" target="_blank" class="text-primary">Lihat File</a>
+                                        @endif
+                                   </label>
                                    <input type="file" class="form-control" id="scan_pas_foto" name="scan_pas_foto">
                               </div>
                               <div class="mb-3">
-                                   <label for="scan_ijazah" class="form-label">Scan Ijazah<sup class="text-danger">*</sup></label>
+                                   <label for="scan_ijazah" class="form-label">Scan Ijazah<sup class="text-danger">*</sup>
+                                        @if(!empty($dataPribadi->scan_ijazah)) 
+                                             <a href="{{ asset('storage/' . $dataPribadi->scan_ijazah) }}" target="_blank" class="text-primary">Lihat File</a>
+                                        @endif
+                                   </label>
                                    <input type="file" class="form-control" id="scan_ijazah" name="scan_ijazah">
                               </div>
                          </div>
                          <div class="col-md-6">
                               <div class="mb-3">
-                                   <label for="scan_cv" class="form-label">Scan CV<sup class="text-danger">*</sup></label>
-                                   <input type="file" class="form-control" id="scan_cv" name="scan_cv">
+                                   <label for="scan_kk" class="form-label">Scan Nomor KK
+                                        @if(!empty($dataPribadi->scan_kk)) 
+                                             <a href="{{ asset('storage/' . $dataPribadi->scan_kk) }}" target="_blank" class="text-primary">Lihat File</a>
+                                        @endif
+                                   </label>
+                                   <input type="file" class="form-control" id="scan_kk" name="scan_kk">
                               </div>
                               <div class="mb-3">
-                                   <label for="scan_sertifikat" class="form-label">Scan Sertifikat</label>
+                                   <label for="scan_sertifikat" class="form-label">Scan Sertifikat
+                                        @if(!empty($dataPribadi->scan_sertifikat)) 
+                                             <a href="{{ asset('storage/' . $dataPribadi->scan_sertifikat) }}" target="_blank" class="text-primary">Lihat File</a>
+                                        @endif
+                                   </label>
                                    <input type="file" class="form-control" id="scan_sertifikat" name="scan_sertifikat">
                               </div>
                               <div class="mb-3">
-                                   <label for="scan_portofolio" class="form-label">Scan Portofolio</label>
+                                   <label for="scan_portofolio" class="form-label">Scan Portofolio
+                                        @if(!empty($dataPribadi->scan_portofolio)) 
+                                             <a href="{{ asset('storage/' . $dataPribadi->scan_portofolio) }}" target="_blank" class="text-primary">Lihat File</a>
+                                        @endif
+                                   </label>
                                    <input type="file" class="form-control" id="scan_portofolio" name="scan_portofolio">
                               </div>
                               <div class="mb-3">
-                                   <label for="lainnya" class="form-label">Dokumen lainnya</label>
+                                   <label for="lainnya" class="form-label">Dokumen lainnya
+                                        @if(!empty($dataPribadi->lainnya)) 
+                                             <a href="{{ asset('storage/' . $dataPribadi->lainnya) }}" target="_blank" class="text-primary">Lihat File</a>
+                                        @endif
+                                   </label>
                                    <input type="file" class="form-control" id="lainnya" name="lainnya">
                               </div>
                          </div>

@@ -14,7 +14,7 @@ class DataPribadi extends Model
     protected $table = "data_pribadi";
     protected $fillable = ['user_id','telepon','nik','no_kk','tempat_lahir','tanggal_lahir','gender','alamat','scan_ktp','scan_ijazah','scan_pas_foto','scan_cv','scan_kk','scan_sertifikat','scan_portofolio','lainnya'];
 
-    public function users(){
+    public function user(){
         return $this->belongsTo(User::class);
     }
 }

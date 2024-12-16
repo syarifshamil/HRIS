@@ -27,14 +27,14 @@ class JobExport implements FromView, ShouldAutoSize, WithEvents
         $jmlData = $query->count() + 3;
         return [
             AfterSheet::class    => function (AfterSheet $event) use ($jmlData) {
-                $cellRange = 'A3:E3';
+                $cellRange = 'A3:G3';
                 $event->sheet->getDelegate()->getStyle($cellRange)->getFont()->setSize(10)->setBold(true);
 
                 $event->sheet->getDelegate()->getStyle($cellRange)->getFill()
                     ->setFillType(Fill::FILL_SOLID)
                     ->setStartColor(new \PhpOffice\PhpSpreadsheet\Style\Color('ADFF2F'));
 
-                $event->sheet->getStyle('A3:E' . $jmlData)->applyFromArray([
+                $event->sheet->getStyle('A3:G' . $jmlData)->applyFromArray([
                     'borders' => [
                         'allBorders' => [
                             'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,

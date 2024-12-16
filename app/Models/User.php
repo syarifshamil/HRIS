@@ -27,6 +27,7 @@ class User extends Authenticatable
         'password',
         'role',
         'status',
+        'keterangan',
     ];
 
     /**
@@ -48,7 +49,7 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-    public function dataPribadi()
+    public function datapribadi()
     {
         return $this->hasOne(DataPribadi::class);
     }

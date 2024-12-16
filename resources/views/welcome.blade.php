@@ -26,7 +26,6 @@
          <link href="{{ asset('sbadmin/css/styles.css') }}" rel="stylesheet" />
     </head>
     <body class="antialiased">
-        
             <nav class="navbar navbar-expand-lg navbar-light fixed-top py-3 navbar-custom" id="mainNav">
                 <div class="container px-4 px-lg-5">
                     <a class="navbar-brand" href="#page-top" style="color: black !important">Human Resource Information System</a>
