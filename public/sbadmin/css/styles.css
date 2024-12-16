@@ -11314,8 +11314,8 @@ header.masthead {
     padding-bottom: calc(10rem - 4.5rem);
     background: linear-gradient(
             to bottom,
-            rgba(92, 77, 66, 0.8) 0%,
-            rgba(92, 77, 66, 0.8) 100%
+            rgba(65, 105, 225, 0.8) 0%,
+            rgba(65, 105, 225, 0.8) 100%
         ),
         url("../assets/img/bg-masthead.jpg");
     background-position: center;
@@ -11440,4 +11440,17 @@ header.masthead .h1 {
 #portfolio .container-xl .portfolio-box:hover .portfolio-box-caption,
 #portfolio .container-xxl .portfolio-box:hover .portfolio-box-caption {
     opacity: 1;
+}
+
+.navbar-custom {
+    background-color: white !important;
+    color: black;
+}
+
+.navbar-custom .nav-link {
+    color: black !important;
+}
+
+.navbar-custom .nav-link:hover {
+    color: gray !important;
 }
