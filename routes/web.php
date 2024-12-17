@@ -50,6 +50,10 @@ Route::middleware('auth')->group(function () {
 
 
     Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'viewDashboard'])->name('dashboard');
+    Route::get('/setting/hak-akses', [App\Http\Controllers\SettingController::class, 'hak_akses'])->name('akses.index');
+    Route::get('/setting/hak-akses/{id}/edit', [App\Http\Controllers\SettingController::class, 'edit_akses'])->name('akses.edit');
+    Route::put('/setting/hak-akses/{id}', [App\Http\Controllers\SettingController::class, 'update_akses'])->name('akses.update');
+    Route::get('/setting/hak-akses/{id}', [App\Http\Controllers\SettingController::class, 'show_akses'])->name('akses.show');
 });
 
 require __DIR__.'/auth.php';

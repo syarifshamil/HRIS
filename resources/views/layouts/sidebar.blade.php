@@ -85,6 +85,20 @@
                <span>Report</span>
           </a>
      </li>
+     <li class="nav-item {{ request()->is('setting/hak-akses') || request()->is('setting/perusahaan') ? 'active' : '' }}">
+          <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseSettings"
+               aria-expanded="true" aria-controls="collapseSettings">
+               <i class="bi fa-fw bi-gear-fill"></i>
+               <span>Settings</span>
+          </a>
+          <div id="collapseSettings" class="collapse {{ request()->is('setting/hak-akses') || request()->is('setting/perusahaan') ? 'show' : '' }}" aria-labelledby="headingSettings" data-parent="#accordionSidebar">
+               <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Settings :</h6>
+                    <a class="collapse-item {{ request()->is('setting/hak-akses') ? 'active' : '' }}" href="/setting/hak-akses">Hak Akses</a>
+                    <a class="collapse-item {{ request()->is('setting/perusahaan') ? 'active' : '' }}" href="/setting/perusahaan">Perusahaan</a>
+               </div>
+          </div>
+     </li>
 
      {{-- <hr class="sidebar-divider my-0">
 
