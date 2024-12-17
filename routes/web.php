@@ -54,6 +54,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/setting/hak-akses/{id}/edit', [App\Http\Controllers\SettingController::class, 'edit_akses'])->name('akses.edit');
     Route::put('/setting/hak-akses/{id}', [App\Http\Controllers\SettingController::class, 'update_akses'])->name('akses.update');
     Route::get('/setting/hak-akses/{id}', [App\Http\Controllers\SettingController::class, 'show_akses'])->name('akses.show');
+
+    Route::get('/setting/perusahaan', [App\Http\Controllers\SettingController::class, 'perusahaan'])->name('perusahaan.index');
+    Route::get('/setting/perusahaan/form', [App\Http\Controllers\SettingController::class, 'formPerusahaan'])->name('perusahaan.form');
+    Route::post('/setting/perusahaan', [App\Http\Controllers\SettingController::class, 'storePerusahaan'])->name('perusahaan.store');
+    Route::put('/setting/perusahaan/{id}', [App\Http\Controllers\SettingController::class, 'updatePerusahaan'])->name('perusahaan.update');
 });
 
 require __DIR__.'/auth.php';

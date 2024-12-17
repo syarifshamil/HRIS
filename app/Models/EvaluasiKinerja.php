@@ -11,7 +11,7 @@ class EvaluasiKinerja extends Model
 {
     use HasFactory, Uuids, SoftDeletes;
     protected $table = "evaluasi_kinerja";
-    protected $fillable = ['user_id','bulan','catatan','keterangan','reviewed_by','nilai_activity'];
+    protected $fillable = ['user_id','bulan','catatan','keterangan','reviewed_by','nilai'];
 
     public function user(){
         return $this->belongsTo(User::class, 'user_id');

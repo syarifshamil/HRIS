@@ -4,7 +4,7 @@
 <div class="col-12 mb-4">
      <div class="card">
           <div class="card-header">
-               <h3 class="m-0">DETAIL KONTRAK KERJA - <small>{{ $kk->id }}</small></h3>
+               <h3 class="m-0">DETAIL KONTRAK KERJA</h3>
           </div>
           <div class="card-body">
                <div class="row">

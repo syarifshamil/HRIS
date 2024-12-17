@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Perusahaan;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\Storage;
 
 class SettingController extends Controller
 {
@@ -45,5 +47,60 @@ class SettingController extends Controller
     public function show_akses($id){
         $data['user'] = User::findOrFail($id);
         return view('set.show-akses', $data);
+    }
+
+    public function perusahaan(){
+        $data['perusahaan'] = Perusahaan::first();
+        return view('set.perusahaan', $data);
+    }
+
+    public function formPerusahaan(){
+        $data['perusahaan'] = Perusahaan::first();
+        return view('set.form-perusahaan', $data);
+    }
+    public function storePerusahaan(Request $request)
+    {
+        $validated = $request->validate([
+            'nama' => 'required',
+            'email' => 'required|email|unique:perusahaan,email',
+            'telepon' => 'nullable',
+            'website' => 'nullable|url',
+            'alamat' => 'required',
+            'logo' => 'nullable|image',
+        ]);
+
+        if ($request->hasFile('logo')) {
+            $validated['logo'] = $request->file('logo')->store('logo', 'public');
+        }
+
+        Perusahaan::create($validated);
+
+        return redirect(route('perusahaan.index'))->with('message', 'Data perusahaan berhasil disimpan.');
+    }
+
+    public function updatePerusahaan(Request $request, $id)
+    {
+        $perusahaan = Perusahaan::findOrFail($id);
+
+        $validated = $request->validate([
+            'nama' => 'required|string|max:255',
+            'email' => 'required|email|unique:perusahaan,email,' . $perusahaan->id,
+            'telepon' => 'nullable',
+            'website' => 'nullable|url',
+            'logo' => 'nullable|image',
+            'alamat' => 'nullable',
+        ]);
+
+        if ($request->hasFile('logo')) {
+            if ($perusahaan->logo) {
+                Storage::disk('public')->delete($perusahaan->logo);
+            }
+    
+            $validated['logo'] = $request->file('logo')->store('logo', 'public');
+        }
+
+        $perusahaan->update($validated);
+    
+        return redirect(route('perusahaan.index'))->with('message', 'Data perusahaan berhasil diperbarui.');
     }
 }

@@ -15,7 +15,7 @@ class EvaluasiKinerjaController extends Controller
      */
     public function index(Request $request)
     {
-        $evaluasi = EvaluasiKinerja::with(['user','reviewedby'])->get();
+        $evaluasi = EvaluasiKinerja::with(['user','reviewedby'])->orderBy('created_at','asc')->get();
         if ($request->ajax()) {
             return DataTables::of($evaluasi)
             ->addIndexColumn()

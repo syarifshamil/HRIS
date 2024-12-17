@@ -79,12 +79,12 @@
 
      <div class="sidebar-heading">Master</div>
 
-     <li class="nav-item {{ request()->is('report') ? 'active' : '' }}">
+     {{-- <li class="nav-item {{ request()->is('report') ? 'active' : '' }}">
           <a class="nav-link" href="/report">
                <i class="bi bi-person-fill-gear"></i>
                <span>Report</span>
           </a>
-     </li>
+     </li> --}}
      <li class="nav-item {{ request()->is('setting/hak-akses') || request()->is('setting/perusahaan') ? 'active' : '' }}">
           <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseSettings"
                aria-expanded="true" aria-controls="collapseSettings">

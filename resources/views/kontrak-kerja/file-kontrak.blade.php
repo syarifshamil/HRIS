@@ -23,12 +23,13 @@
      <table>
           <tr>
                <td>
-                    <img src="img/logo_cgs.jpg" alt="logo CGS" height="90">
+                    {{-- <img src="img/logo_cgs.jpg" alt="logo CGS" height="90"> --}}
+                    <img src="{{ public_path('storage/' . $perusahaan->logo) }}" alt="logo CGS" height="90">
                </td>
                <td  style="padding-left: 10px">
-                    <h1>PT CITRA GAMA SAKTI</h1>
-                    <small>Jl. Gejayan No.76, Kel. Deresan, Kec. Depok, Karang Gayam, Caturtunggal, Kabupaten Sleman,<br>Daerah Istimewa Yogyakarta 55281</small><br>
-                    <small>Telp. (0274) 4531432</small>
+                    <h1>{{ strtoupper($perusahaan->nama) }}</h1>
+                    <small>{{ $perusahaan->alamat }}</small><br>
+                    <small>Telp: {{ $perusahaan->telepon }} / Email: {{ $perusahaan->email }} / Website: {{ $perusahaan->website }}</small>
                </td>
           </tr>
      </table>
@@ -50,7 +51,7 @@
           <tr>
                <td>Instansi</td>
                <td>:</td>
-               <td>PT Citra Gama Sakti</td>
+               <td>{{ $perusahaan->nama }}</td>
           </tr>
      </table>
      <p>Dalam hal ini bertindak dan atas nama PT. Citra Gama Sakti yang mana disebut sebagai pihak pertama.</p><br>
@@ -99,7 +100,8 @@
           <li>Pihak kedua wajib untuk memenuhi waktu kerja selama 8 (delapan) jam dalam sehari dan 6 (enam) hari selama seminggu.</li>
           <li>Pihak kedua juga akan menerima gaji sebesar Rp {{ number_format($kk->gaji,0,',','.') }}.</li>
      </ol>
-     <br>
-     <p style="text-align: right;">Sleman, {{ \Carbon\Carbon::parse($kk->tanggal_selesai_kerja)->format('d F Y') }}</p>
+     <br><br><br>
+     <p style="text-align: right;">Sleman, {{ \Carbon\Carbon::parse($kk->created_at)->format('d F Y') }}</p>
+     <p style="text-align: right;">{{ $perusahaan->nama }}</p>
 </body>
 </html>

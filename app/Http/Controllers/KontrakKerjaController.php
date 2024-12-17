@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Lamaran;
 use App\Models\KontrakKerja;
+use App\Models\Perusahaan;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Storage;
@@ -130,6 +131,7 @@ class KontrakKerjaController extends Controller
 
     public function file_kontrak($id){
         $data['kk'] = KontrakKerja::findOrFail($id);
+        $data['perusahaan'] = Perusahaan::first();
         $pdf = Pdf::loadView('kontrak-kerja.file-kontrak', $data)
             ->setPaper('a4', 'potrait');
 
