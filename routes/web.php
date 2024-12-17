@@ -50,12 +50,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/file-kontrak/{id}', [App\Http\Controllers\KontrakKerjaController::class, 'file_kontrak'])->name('kontrak-kerja.file');
 
         Route::resource('/activity', App\Http\Controllers\ActivityController::class);
-        Route::resource('/evaluasi-kinerja', App\Http\Controllers\EvaluasiKinerjaController::class);
-        Route::get('/evaluasi-kinerja/{id}/activities', [App\Http\Controllers\EvaluasiKinerjaController::class, 'getActivities'])->name('evaluasi-kinerja.activities');
+        Route::get('evaluasi-kinerja', [App\Http\Controllers\EvaluasiKinerjaController::class, 'index'])->name('evaluasi-kinerja.index');
+        Route::get('evaluasi-kinerja/{evaluasiKinerja}', [App\Http\Controllers\EvaluasiKinerjaController::class, 'show'])->name('evaluasi-kinerja.show');
     });
     Route::middleware('role:Manager Divisi|HRD')->group(function () {
-        Route::resource('/evaluasi-kinerja', App\Http\Controllers\EvaluasiKinerjaController::class);
-        Route::get('/evaluasi-kinerja/{id}/activities', [App\Http\Controllers\EvaluasiKinerjaController::class, 'getActivities'])->name('evaluasi-kinerja.activities');
+        // Route::resource('/evaluasi-kinerja', App\Http\Controllers\EvaluasiKinerjaController::class);
+        Route::get('evaluasi-kinerja/{evaluasiKinerja}/edit', [App\Http\Controllers\EvaluasiKinerjaController::class, 'edit'])->name('evaluasi-kinerja.edit');
+        Route::put('evaluasi-kinerja/{evaluasiKinerja}', [App\Http\Controllers\EvaluasiKinerjaController::class, 'update'])->name('evaluasi-kinerja.update');
     });
 
     Route::middleware('role:HRD')->group(function () {
