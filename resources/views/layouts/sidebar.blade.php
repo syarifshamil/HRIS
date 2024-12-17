@@ -20,7 +20,7 @@
           <li class="nav-item {{ request()->is('activity') ? 'active' : '' }}">
                <a class="nav-link" href="/activity">
                     <i class="bi bi-tags-fill"></i>
-                    <span>activity</span>
+                    <span>Activity</span>
                </a>
           </li>
           <li class="nav-item {{ request()->is('evaluasi-kinerja') ? 'active' : '' }}">
@@ -106,7 +106,7 @@
           <li class="nav-item {{ request()->is('activity') ? 'active' : '' }}">
                <a class="nav-link" href="/activity">
                     <i class="bi bi-tags-fill"></i>
-                    <span>activity</span>
+                    <span>Activity</span>
                </a>
           </li>
           <li class="nav-item {{ request()->is('evaluasi-kinerja') ? 'active' : '' }}">
@@ -116,7 +116,7 @@
                </a>
           </li>
           <hr class="sidebar-divider mb-0">
-          <li class="nav-item {{ request()->routeIs('kontrak-kerja') ? 'active' : '' }}">
+          <li class="nav-item {{ request()->is('kontrak-kerja') ? 'active' : '' }}">
                <a class="nav-link" href="/kontrak-kerja">
                     <i class="bi bi-receipt"></i>
                     <span>Kontrak Kerja</span>
@@ -127,7 +127,7 @@
           <li class="nav-item {{ request()->is('activity') ? 'active' : '' }}">
                <a class="nav-link" href="/activity">
                     <i class="bi bi-tags-fill"></i>
-                    <span>activity</span>
+                    <span>Activity</span>
                </a>
           </li>
           <li class="nav-item {{ request()->is('evaluasi-kinerja') ? 'active' : '' }}">
@@ -137,7 +137,7 @@
                </a>
           </li>
           <hr class="sidebar-divider mb-0">
-          <li class="nav-item {{ request()->routeIs('kontrak-kerja') ? 'active' : '' }}">
+          <li class="nav-item {{ request()->is('kontrak-kerja') ? 'active' : '' }}">
                <a class="nav-link" href="/kontrak-kerja">
                     <i class="bi bi-receipt"></i>
                     <span>Kontrak Kerja</span>
