@@ -16,9 +16,14 @@ class ActivityController extends Controller
      */
     public function index(Request $request)
     {
-        $activity = Activity::with('user','approvedby');
+        $a = Activity::with('user','approvedby')->orderBy('tanggal', 'desc');
+        if (auth()->user()->role == 'Karyawan') {
+            $a->where('user_id', auth()->user()->id);
+        }
+        $activity = $a->get();
+
         if ($request->ajax()) {
-            return DataTables::of($activity->get())
+            return DataTables::of($activity)
                 ->addColumn('action', function ($row) {
                     $btn = '<a class="btn btn-danger btn-sm" href="/activity/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
                     $btn .= '<a href="/activity/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';

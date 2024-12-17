@@ -1,7 +1,7 @@
 @extends('layouts.app2')
 @section('title','Perusahaan')
 @section('content')
-<div class="col-12 mb-3">
+<div class="col-12 mb-4">
      <div class="card">
           <div class="card-header">
                <h3 class="mb-0">PENGATURAN PERUSAHAAN</h3>

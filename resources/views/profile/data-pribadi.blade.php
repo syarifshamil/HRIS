@@ -78,73 +78,73 @@
                     <div class="row">
                          <div class="col-md-6">
                               <div class="mb-3">
-                                   <label for="scan_ktp" class="form-label">Scan KTP<sup class="text-danger">*</sup>
+                                   <label for="scan_pas_foto" class="form-label">Scan Pas Foto<sup class="text-danger"> img</sup>
+                                        @if(!empty($dataPribadi->scan_pas_foto)) 
+                                             <a href="{{ asset('storage/' . $dataPribadi->scan_pas_foto) }}" target="_blank" class="text-primary">Lihat File</a>
+                                        @endif
+                                   </label>
+                                   <input type="file" class="form-control" id="scan_pas_foto" name="scan_pas_foto" accept="image/*">
+                              </div>
+                              <div class="mb-3">
+                                   <label for="scan_ktp" class="form-label">Scan KTP<sup class="text-danger"> img/pdf</sup>
                                         @if(!empty($dataPribadi->scan_ktp)) 
                                              <a href="{{ asset('storage/' . $dataPribadi->scan_ktp) }}" target="_blank" class="text-primary">Lihat File</a>
                                         @endif
                                    </label>
-                                   <input type="file" class="form-control" id="scan_ktp" name="scan_ktp" 
+                                   <input type="file" class="form-control" id="scan_ktp" name="scan_ktp" accept=".pdf,.jpg,.jpeg,.png"
                                         @if(!empty($dataPribadi->scan_ktp)) 
                                              @else required 
                                         @endif >
                               </div>
                               <div class="mb-3">
-                                   <label for="scan_cv" class="form-label">Scan CV<sup class="text-danger">*</sup>
+                                   <label for="scan_cv" class="form-label">Scan CV<sup class="text-danger"> pdf</sup>
                                         @if(!empty($dataPribadi->scan_cv)) 
                                              <a href="{{ asset('storage/' . $dataPribadi->scan_cv) }}" target="_blank" class="text-primary">Lihat File</a>
                                         @endif
                                    </label>
-                                   <input type="file" class="form-control" id="scan_cv" name="scan_cv">
+                                   <input type="file" class="form-control" id="scan_cv" name="scan_cv" accept=".pdf">
                               </div>
                               <div class="mb-3">
-                                   <label for="scan_pas_foto" class="form-label">Scan Pas Foto<sup class="text-danger">*</sup>
-                                        @if(!empty($dataPribadi->scan_pas_foto)) 
-                                             <a href="{{ asset('storage/' . $dataPribadi->scan_pas_foto) }}" target="_blank" class="text-primary">Lihat File</a>
-                                        @endif
-                                   </label>
-                                   <input type="file" class="form-control" id="scan_pas_foto" name="scan_pas_foto">
-                              </div>
-                              <div class="mb-3">
-                                   <label for="scan_ijazah" class="form-label">Scan Ijazah<sup class="text-danger">*</sup>
+                                   <label for="scan_ijazah" class="form-label">Scan Ijazah<sup class="text-danger"> pdf</sup>
                                         @if(!empty($dataPribadi->scan_ijazah)) 
                                              <a href="{{ asset('storage/' . $dataPribadi->scan_ijazah) }}" target="_blank" class="text-primary">Lihat File</a>
                                         @endif
                                    </label>
-                                   <input type="file" class="form-control" id="scan_ijazah" name="scan_ijazah">
+                                   <input type="file" class="form-control" id="scan_ijazah" name="scan_ijazah" accept=".pdf">
                               </div>
                          </div>
                          <div class="col-md-6">
                               <div class="mb-3">
-                                   <label for="scan_kk" class="form-label">Scan Nomor KK
+                                   <label for="scan_kk" class="form-label">Scan KK<sup class="text-danger"> pdf</sup>
                                         @if(!empty($dataPribadi->scan_kk)) 
                                              <a href="{{ asset('storage/' . $dataPribadi->scan_kk) }}" target="_blank" class="text-primary">Lihat File</a>
                                         @endif
                                    </label>
-                                   <input type="file" class="form-control" id="scan_kk" name="scan_kk">
+                                   <input type="file" class="form-control" id="scan_kk" name="scan_kk" accept=".pdf">
                               </div>
                               <div class="mb-3">
-                                   <label for="scan_sertifikat" class="form-label">Scan Sertifikat
+                                   <label for="scan_sertifikat" class="form-label">Scan Sertifikat<sup class="text-danger"> img/pdf</sup>
                                         @if(!empty($dataPribadi->scan_sertifikat)) 
                                              <a href="{{ asset('storage/' . $dataPribadi->scan_sertifikat) }}" target="_blank" class="text-primary">Lihat File</a>
                                         @endif
                                    </label>
-                                   <input type="file" class="form-control" id="scan_sertifikat" name="scan_sertifikat">
+                                   <input type="file" class="form-control" id="scan_sertifikat" name="scan_sertifikat" accept=".pdf,.jpg,.jpeg,.png"">
                               </div>
                               <div class="mb-3">
-                                   <label for="scan_portofolio" class="form-label">Scan Portofolio
+                                   <label for="scan_portofolio" class="form-label">Scan Portofolio<sup class="text-danger"> pdf/ppt</sup>
                                         @if(!empty($dataPribadi->scan_portofolio)) 
                                              <a href="{{ asset('storage/' . $dataPribadi->scan_portofolio) }}" target="_blank" class="text-primary">Lihat File</a>
                                         @endif
                                    </label>
-                                   <input type="file" class="form-control" id="scan_portofolio" name="scan_portofolio">
+                                   <input type="file" class="form-control" id="scan_portofolio" name="scan_portofolio" accept=".pdf,.ppt,.pptx">
                               </div>
                               <div class="mb-3">
-                                   <label for="lainnya" class="form-label">Dokumen lainnya
+                                   <label for="lainnya" class="form-label">Dokumen lainnya<sup class="text-danger"> pdf</sup>
                                         @if(!empty($dataPribadi->lainnya)) 
                                              <a href="{{ asset('storage/' . $dataPribadi->lainnya) }}" target="_blank" class="text-primary">Lihat File</a>
                                         @endif
                                    </label>
-                                   <input type="file" class="form-control" id="lainnya" name="lainnya">
+                                   <input type="file" class="form-control" id="lainnya" name="lainnya" accept=".pdf">
                               </div>
                          </div>
                     </div>

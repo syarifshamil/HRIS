@@ -20,6 +20,10 @@
                                              <input type="text" name="name" class="form-control" id="name" value="{{ old('name', isset($user) ? $user->name : '') }}" required>
                                         </div>
                                         <div class="mb-3">
+                                             <label for="role" class="form-label">Role</label>
+                                             <input type="text" class="form-control" value="{{ old('role', isset($user) ? $user->role : '') }}" readonly>
+                                        </div>
+                                        <div class="mb-3">
                                              <label for="email" class="form-label">Email</label>
                                              <input type="email" name="email" class="form-control" id="email" value="{{ old('email', isset($user) ? $user->email : '') }}" aria-describedby="emailHelp" readonly required>
                                         </div>

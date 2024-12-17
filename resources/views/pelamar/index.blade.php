@@ -8,7 +8,7 @@
           </div>
           <div class="card-body">
                <div class="d-flex justify-content-between">
-                    <a href="{{ route('pelamar.create') }}" class="btn btn-primary">Tambah</a>
+                    {{-- <a href="{{ route('pelamar.create') }}" class="btn btn-primary">Tambah</a> --}}
                     <div>
                          <a href="/pelamar/export-excel" class="btn btn-success mr-1"><i class="fa fa-file-excel" aria-hidden="true"></i></a>
                     </div>

@@ -174,7 +174,14 @@
             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ auth()->user()->name }}</span>
-                <img class="img-profile rounded-circle" src="{{ asset('sbadmin/img/undraw_profile.svg') }}">
+                @php
+                    $dataPribadi = \App\Models\DataPribadi::where('user_id', auth()->user()->id)->first();
+                @endphp
+                @if(!empty($dataPribadi->scan_pas_foto)) 
+                    <img class="img-profile rounded-circle" src="{{ asset('storage/' . $dataPribadi->scan_pas_foto) }}" alt="foto profil">
+                @else
+                    <i class="bi bi-person-circle"></i>
+                @endif
             </a>
             <!-- Dropdown - User Information -->
             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
@@ -185,15 +192,7 @@
                 <a class="dropdown-item" href="/data-pribadi">
                     <i class="bi bi-folder-fill fa-sm fa-fw mr-2 text-gray-400"></i> Data Pribadi
                 </a>
-                <a class="dropdown-item" href="#">
-                    <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
-                    Settings
-                </a>
                 <div class="dropdown-divider"></div>
-                {{-- <a class="dropdown-item" href="{{ route('logout') }}" data-toggle="modal" data-target="#logoutModal">
-                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-                     Logout
-                </a> --}}
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button class="dropdown-item" type="submit">

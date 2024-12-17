@@ -23,14 +23,11 @@ class DataPribadiController extends Controller
     {
         $request->validate([
             'telepon' => 'required',
-            // 'nik' => 'required',
-            // 'tempat_lahir' => 'required',
-            // 'tanggal_lahir' => 'required',
             'gender' => 'required',
             'alamat' => 'required',
             'scan_ktp' => 'nullable|file|mimes:jpeg,png,jpg,pdf|max:2048',
             'scan_ijazah' => 'nullable|file|mimes:jpeg,png,jpg,pdf|max:2048',
-            'scan_pas_foto' => 'nullable|file|mimes:jpeg,png,jpg,pdf|max:2048',
+            'scan_pas_foto' => 'nullable|image|mimes:jpeg,png,jpg,pdf|max:2048',
             'scan_cv' => 'nullable|file|mimes:pdf|max:2048',
             'scan_kk' => 'nullable|file|mimes:pdf|max:2048',
             'scan_sertifikat' => 'nullable|file|mimes:jpeg,png,jpg,pdf|max:2048',

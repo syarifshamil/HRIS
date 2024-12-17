@@ -3,14 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use App\Models\Lamaran;
 use App\Models\KontrakKerja;
 use App\Models\Perusahaan;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
-use Illuminate\Support\Facades\Storage;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Carbon\Carbon;
 
 class KontrakKerjaController extends Controller
 {
@@ -19,9 +16,14 @@ class KontrakKerjaController extends Controller
      */
     public function index(Request $request)
     {
-        $kk = KontrakKerja::with('pihakpertama','pihakkedua');
+        $kk = KontrakKerja::with('pihakpertama','pihakkedua')->orderBy('created_at', 'desc');
+        if (auth()->user()->role == 'Karyawan') {
+            $kk->where('pihak_kedua', auth()->user()->id);
+        }
+        $kontrak = $kk->get();
+
         if ($request->ajax()) {
-            return DataTables::of($kk->get())
+            return DataTables::of($kontrak)
                 ->addColumn('action', function ($row) {
                     $btn = '<a class="btn btn-danger btn-sm" href="/kontrak-kerja/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
                     $btn .= '<a href="/kontrak-kerja/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';
