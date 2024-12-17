@@ -25,42 +25,42 @@
                                    <tr>
                                         <td>Nama</td>
                                         <td width="2">:</td>
-                                        <td>{{ $kk->pihakkedua->name }}</td>
+                                        <td>{{ $kk->pihakkedua->name ?? 'N/A' }}</td>
                                    </tr>
                                    <tr>
                                         <td>NIK</td>
                                         <td width="2">:</td>
-                                        <td>{{ $kk->pihakkedua->datapribadi->nik }}</td>
+                                        <td>{{ $kk->pihakkedua->datapribadi->nik ?? 'N/A' }}</td>
                                    </tr>
                                    <tr>
                                         <td>Email</td>
                                         <td>:</td>
-                                        <td>{{ $kk->pihakkedua->email }}</td>
+                                        <td>{{ $kk->pihakkedua->email ?? 'N/A' }}</td>
                                    </tr>
                                    <tr>
                                         <td>Telepon</td>
                                         <td>:</td>
-                                        <td>{{ $kk->pihakkedua->datapribadi->telepon }}</td>
+                                        <td>{{ $kk->pihakkedua->datapribadi->telepon ?? 'N/A' }}</td>
                                    </tr>
                                    <tr>
                                         <td>Tempat Lahir</td>
                                         <td>:</td>
-                                        <td>{{ $kk->pihakkedua->datapribadi->tempat_lahir }}</td>
+                                        <td>{{ $kk->pihakkedua->datapribadi->tempat_lahir ?? 'N/A' }}</td>
                                    </tr>
                                    <tr>
                                         <td>Tanggal Lahir</td>
                                         <td>:</td>
-                                        <td>{{ \Carbon\Carbon::parse($kk->pihakkedua->datapribadi->tanggal_lahir)->format('d F Y') }}</td>
+                                        <td>{{ \Carbon\Carbon::parse($kk->pihakkedua->datapribadi->tanggal_lahir)->format('d F Y') ?? 'N/A' }}</td>
                                    </tr>
                                    <tr>
                                         <td>Gender</td>
                                         <td>:</td>
-                                        <td>{{ $kk->pihakkedua->datapribadi->gender }}</td>
+                                        <td>{{ $kk->pihakkedua->datapribadi->gender ?? 'N/A' }}</td>
                                    </tr>
                                    <tr>
                                         <td>Alamat</td>
                                         <td>:</td>
-                                        <td>{{ $kk->pihakkedua->datapribadi->alamat }}</td>
+                                        <td>{{ $kk->pihakkedua->datapribadi->alamat ?? 'N/A' }}</td>
                                    </tr>
                               </table>
                          </div>
@@ -69,29 +69,34 @@
                          <div class="table-responsive">
                               <table class="table">
                                    <tr>
-                                        <td>Posisi</td>
+                                        <td>Level</td>
                                         <td width="2">:</td>
-                                        <td>{{ $kk->level . ' - ' . $kk->posisi}}</td>
+                                        <td>{{ $kk->level ?? 'N/A' }}</td>
+                                   </tr>
+                                   <tr>
+                                        <td>Posisi</td>
+                                        <td>:</td>
+                                        <td>{{ $kk->posisi ?? 'N/A' }}</td>
                                    </tr>
                                    <tr>
                                         <td>Jenis</td>
                                         <td>:</td>
-                                        <td>{{ $kk->jenis }}</td>
+                                        <td>{{ $kk->jenis ?? 'N/A' }}</td>
                                    </tr>
                                    <tr>
                                         <td>Departemen</td>
                                         <td>:</td>
-                                        <td>{{ $kk->departemen }}</td>
+                                        <td>{{ $kk->departemen ?? 'N/A' }}</td>
                                    </tr>
                                    <tr>
                                         <td>Tanggal Mulai Kerja</td>
                                         <td>:</td>
-                                        <td>{{ \Carbon\Carbon::parse($kk->tanggal_mulai_kerja)->format('d F Y') }}</td>
+                                        <td>{{ \Carbon\Carbon::parse($kk->tanggal_mulai_kerja)->format('d F Y') ?? 'N/A' }}</td>
                                    </tr>
                                    <tr>
                                         <td>Tanggal Selesai Kerja</td>
                                         <td>:</td>
-                                        <td>{{ \Carbon\Carbon::parse($kk->tanggal_selesai_kerja)->format('d F Y') }}</td>
+                                        <td>{{ \Carbon\Carbon::parse($kk->tanggal_selesai_kerja)->format('d F Y') ?? 'N/A' }}</td>
                                    </tr>
                                    <tr>
                                         <td>Gaji</td>
@@ -99,14 +104,9 @@
                                         <td>Rp {{ number_format($kk->gaji,0,',','.') ?? 0 }}</td>
                                    </tr>
                                    <tr>
-                                        <td>Tunjangan</td>
-                                        <td>:</td>
-                                        <td>Rp {{ number_format($kk->tunjangan,0,',','.') ?? 0 }}</td>
-                                   </tr>
-                                   <tr>
                                         <td>Status</td>
                                         <td>:</td>
-                                        <td>{{ $kk->status }}</td>
+                                        <td>{{ $kk->status ?? 'N/A' }}</td>
                                    </tr>
                               </table>
                          </div>

@@ -17,10 +17,17 @@
                          </ul>
                     </div>
                @endif
-               <form action="{{ route('kontrak-kerja.store') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    @include('kontrak-kerja.form')
-               </form>
+               @if (auth()->user()->role === "HRD")
+                    <form action="{{ route('kontrak-kerja.store') }}" method="POST" enctype="multipart/form-data">
+                         @csrf
+                         @include('kontrak-kerja.form')
+                    </form>
+               @else
+               <div class="text-danger text-center">
+                    <h3>Ga Sopan akses ranahnya HRD</h3>
+                    <h5>Harap hubungi HRD untuk membuat kontrak kerja.</h5>
+               </div>
+               @endif
           </div>
      </div>
 </div>
