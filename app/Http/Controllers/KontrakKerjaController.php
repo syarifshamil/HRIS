@@ -17,7 +17,7 @@ class KontrakKerjaController extends Controller
     public function index(Request $request)
     {
         $kk = KontrakKerja::with('pihakpertama','pihakkedua')->orderBy('created_at', 'desc');
-        if (auth()->user()->role == 'Karyawan') {
+        if (auth()->user()->role !== 'HRD') {
             $kk->where('pihak_kedua', auth()->user()->id);
         }
         $kontrak = $kk->get();
@@ -25,9 +25,13 @@ class KontrakKerjaController extends Controller
         if ($request->ajax()) {
             return DataTables::of($kontrak)
                 ->addColumn('action', function ($row) {
-                    $btn = '<a class="btn btn-danger btn-sm" href="/kontrak-kerja/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
-                    $btn .= '<a href="/kontrak-kerja/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';
-                    $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
+                    if(auth()->user()->role === "HRD"){
+                        $btn = '<a class="btn btn-danger btn-sm" href="/kontrak-kerja/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
+                        $btn .= '<a href="/kontrak-kerja/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';
+                        $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
+                    } else {
+                        $btn = '<a class="btn btn-danger btn-sm" href="/kontrak-kerja/' . $row->id . '"><i class="bi bi-eye"></i> Detail</a>';
+                    }
                     return $btn;
                 })
                 ->addColumn('posisi', function ($row){

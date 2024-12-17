@@ -28,8 +28,12 @@ class EvaluasiKinerjaController extends Controller
                 return \Carbon\Carbon::createFromFormat('Y-m', $row['bulan'])->format('F Y');
             })
             ->addColumn('action', function ($row) {
-                $btn = '<a href="/evaluasi-kinerja/'.$row->id.'"class="btn btn-info btn-sm" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
-                $btn .= '<a href="/evaluasi-kinerja/' . $row->id . '/edit" class="btn btn-warning btn-sm"><i class="bi bi-pencil"> Review</i></a>';
+                if(auth()->user()->role === "HRD" || auth()->user()->role === "Manager Divisi"){
+                    $btn = '<a href="/evaluasi-kinerja/'.$row->id.'"class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
+                    $btn .= '<a href="/evaluasi-kinerja/' . $row->id . '/edit" class="btn btn-warning btn-sm"><i class="bi bi-pencil"> Review</i></a>';
+                } else {
+                    $btn = '<a href="/evaluasi-kinerja/'.$row->id.'"class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-eye"></i> Evaluasi</a>';
+                }
                 return $btn;
             })
             ->rawColumns(['action'])

@@ -116,7 +116,9 @@
                <hr>
                <div class="d-flex">
                     <a href="/kontrak-kerja" class="btn btn-danger mr-2">Kembali</a>
+                    @if (auth()->user()->role === "HRD")
                     <a href="{{ route('kontrak-kerja.edit', $kk->id) }}" class="btn btn-warning">Edit</a>
+                    @endif
                </div>
           </div>
      </div>

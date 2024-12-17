@@ -7,14 +7,16 @@
                <h3 class="m-0">DATA KONTRAK KERJA</h3>
           </div>
           <div class="card-body">
+               @if (auth()->user()->role === "HRD")
                <div class="d-flex justify-content-between">
                     <a href="{{ route('kontrak-kerja.create') }}" class="btn btn-primary">Tambah</a>
                     <div>
                          <a href="/kontrak-kerja/export-excel" class="btn btn-success mr-1"><i class="fa fa-file-excel" aria-hidden="true"></i></a>
                     </div>
                </div>
-
                <hr>
+               @endif
+
                @include('alert')
                <div class="table-responsive mt-3">
                     <table class="table table-bordered table-hover" id="tabel-kontrak-kerja" width="100%">
