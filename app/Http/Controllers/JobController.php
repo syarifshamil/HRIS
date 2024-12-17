@@ -15,12 +15,22 @@ class JobController extends Controller
      */
     public function index(Request $request)
     {
+        if(auth()->user()->role === "Pelamar" || auth()->user()->role === "Karyawan"){
+            $job = Job::where('status', 1)->get();
+        } else {
+            $job = Job::all();
+        }
+
         if ($request->ajax()) {
-            return DataTables::of(job::all())
+            return DataTables::of($job)
                 ->addColumn('action', function ($row) {
-                    $btn = '<a class="btn btn-danger btn-sm" href="/job/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
-                    $btn .= '<a href="/job/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';
-                    $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
+                    if(auth()->user()->role === "HRD" || auth()->user()->role === "Manager Divisi"){
+                        $btn = '<a class="btn btn-danger btn-sm" href="/job/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
+                        $btn .= '<a href="/job/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';
+                        $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
+                    } else {
+                        $btn = '<a class="btn btn-danger btn-sm" href="/job/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i> Show Job</a>';
+                    }
                     return $btn;
                 })
                 ->rawColumns(['action'])

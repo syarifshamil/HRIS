@@ -15,9 +15,13 @@ class LamaranController extends Controller
      */
     public function index(Request $request)
     {
-        $lamaran = Lamaran::with('user','job');
+        $l = Lamaran::with('user','job')->orderBy('created_at', 'desc');
+        if (auth()->user()->role == 'Karyawan' || auth()->user()->role == 'Pelamar') {
+            $l->where('user_id', auth()->user()->id);
+        }
+        $lamaran = $l->get();
         if ($request->ajax()) {
-            return DataTables::of($lamaran->get())
+            return DataTables::of($lamaran)
                 ->addColumn('action', function ($row) {
                     return '<a class="btn btn-danger btn-sm" href="/lamaran/' . $row->id . '"><i class="bi bi-eye"></i> Detail</a>';
                     // $btn .= '<a href="/lamaran/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';

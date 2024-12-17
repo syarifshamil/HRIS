@@ -116,6 +116,16 @@
                <hr>
 
                <div class="">
+                    @if ($errors->any())
+                         <div class="alert alert-danger">
+                              <strong>Oops!</strong><br>
+                              <ul>
+                                   @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                   @endforeach
+                              </ul>
+                         </div>
+                    @endif
                     <form action="{{ route('lamaran.update', $lamaran->id) }}" method="POST">
                          @csrf
                          @method('PUT')
@@ -127,7 +137,10 @@
                          <div class="mb-3">
                               <label for="status" class="form-label">Status<sup class="text-danger">*</sup></label>
                               <select name="status" id="status" class="form-control"
-                              {{ old('status', isset($lamaran) ? $lamaran->status : '') == 'Approved' ? 'disabled' : 'required' }}>
+                              {{ old('status', isset($lamaran) ? $lamaran->status : '') == 'Approved' ? 'disabled' : 'required' }}
+                              @if(!(auth()->check() && (auth()->user()->role === 'HRD' || auth()->user()->role === 'Manager Divisi')))
+                                   readonly 
+                              @endif >
                                    <option value="" disabled {{ old('status', isset($lamaran) ? $lamaran->status : '') === '' ? 'selected' : '' }}>Pilih status</option>
                                    <option value="Processed" {{ old('status', isset($lamaran) ? $lamaran->status : '') == 'Processed' ? 'selected' : '' }}>Processed</option>
                                    <option value="Rejected" {{ old('status', isset($lamaran) ? $lamaran->status : '') == 'Rejected' ? 'selected' : '' }}>Rejected</option>
@@ -136,11 +149,16 @@
                          </div>
                          <div class="mb-3">
                               <label for="keterangan" class="form-label">Keterangan<sup class="text-danger">*</sup></label>
-                              <textarea name="keterangan" class="form-control" id="keterangan" rows="3" required>{{ old('keterangan', isset($lamaran) ? $lamaran->keterangan : '') }}</textarea>
+                              <textarea name="keterangan" class="form-control" id="keterangan" rows="3" required 
+                                   @if(!(auth()->check() && (auth()->user()->role === 'HRD' || auth()->user()->role === 'Manager Divisi')))
+                                   readonly 
+                                   @endif>{{ old('keterangan', isset($lamaran) ? $lamaran->keterangan : '') }}</textarea>
                          </div>
                          <hr>
                          <div class="d-flex">
+                              @if (auth()->user()->role === "HRD" || auth()->user()->role === "Manager Divisi")
                               <button type="submit" class="btn btn-primary mr-2">Simpan</button>
+                              @endif
                               <a href="/lamaran" class="btn btn-danger">Kembali</a>
                          </div>
                     </form>

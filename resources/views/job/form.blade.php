@@ -15,10 +15,10 @@
      <label for="jenis" class="form-label">Jenis<sup class="text-danger">*</sup></label>
      <select name="jenis" id="jenis" class="form-control" required>
           <option value="" disabled {{ old('jenis', isset($job) ? $job->jenis : '') === '' ? 'selected' : '' }}>Pilih jenis</option>
-          <option value="Internship" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Internship' ? 'selected' : '' }}>Internship</option>
-          <option value="Onsite" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Onsite' ? 'selected' : '' }}>Onsite</option>
-          <option value="Remote" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Remote' ? 'selected' : '' }}>Remote</option>
-          <option value="Fulltime" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Fulltime' ? 'selected' : '' }}>Fulltime</option>
+          <option value="Internship Remote" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Internship Remote' ? 'selected' : '' }}>Internship Remote</option>
+          <option value="Internship Onsite" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Internship Onsite' ? 'selected' : '' }}>Internship Onsite</option>
+          <option value="Fulltime Remote" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Fulltime Remote' ? 'selected' : '' }}>Fulltime Remote</option>
+          <option value="Fulltime Onsite" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Fulltime Onsite' ? 'selected' : '' }}>Fulltime Onsite</option>
           <option value="Parttime" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Parttime' ? 'selected' : '' }}>Parttime</option>
           <option value="Freelance" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Freelance' ? 'selected' : '' }}>Freelance</option>
      </select>
@@ -33,7 +33,7 @@
 </div>
 <div class="mb-3">
      <label for="expired_date" class="form-label">Berlaku sampai</label>
-     <input type="date" name="expired_date" id="expired_date" class="form-control">
+     <input type="date" name="expired_date" id="expired_date" class="form-control" value="{{ old('expired_date', isset($job) ? $job->expired_date : '') }}">
 </div>
 <div class="mb-3">
      <label for="status" class="form-label">Status</label>
