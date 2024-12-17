@@ -8,17 +8,15 @@
 
      <hr class="sidebar-divider my-0">
 
+@if (auth()->user()->role === 'HRD')
      <li class="nav-item {{ request()->is('dashboard') ? 'active' : '' }}">
           <a class="nav-link" href="/dashboard">
                <i class="bi bi-speedometer2"></i>
                <span>Dashboard</span>
           </a>
      </li>
-
      <hr class="sidebar-divider mb-0">
      {{-- <div class="sidebar-heading">HRIS</div> --}}
-
-@if (auth()->user()->role === 'HRD')
      <li class="nav-item {{ request()->is('kontrak-kerja') ? 'active' : '' }}">
           <a class="nav-link" href="/kontrak-kerja">
                <i class="bi bi-receipt"></i>
@@ -112,17 +110,25 @@
                <span>Evaluasi Kinerja</span>
           </a>
      </li>
-     @php
-          $KontrakKerja = \App\Models\KontrakKerja::where('pihak_kedua', auth()->user()->id)->first();
-     @endphp
-     @if ($KontrakKerja)
-          <li class="nav-item {{ request()->routeIs('kontrak-kerja') ? 'active' : '' }}">
-               <a class="nav-link" href="/kontrak-kerja">
-                    <i class="bi bi-receipt"></i>
-                    <span>Kontrak Kerja</span>
-               </a>
-          </li>
-     @endif
+     <li class="nav-item {{ request()->routeIs('kontrak-kerja') ? 'active' : '' }}">
+          <a class="nav-link" href="/kontrak-kerja">
+               <i class="bi bi-receipt"></i>
+               <span>Kontrak Kerja</span>
+          </a>
+     </li>
+@elseif (auth()->user()->role === 'Pelamar')
+<li class="nav-item {{ request()->routeIs('job') ? 'active' : '' }}">
+     <a class="nav-link" href="/job">
+          <i class="bi bi-receipt"></i>
+          <span>Job</span>
+     </a>
+</li>
+<li class="nav-item {{ request()->routeIs('lamaran') ? 'active' : '' }}">
+     <a class="nav-link" href="/lamaran">
+          <i class="bi bi-receipt"></i>
+          <span>Lamaran</span>
+     </a>
+</li>
 @endif
 
 </ul>

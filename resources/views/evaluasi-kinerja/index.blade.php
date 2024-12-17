@@ -16,7 +16,7 @@
                <hr>
                @include('alert')
                <div class="table-responsive mt-3">
-                    <table class="table table-bordered" id="tabel-evaluasi-kinerja" width="100%">
+                    <table class="table table-bordered table-hover" id="tabel-evaluasi-kinerja" width="100%">
                          <thead>
                               <tr>
                                    <th width="10">No</th>
