@@ -39,6 +39,13 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+    Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [App\Http\Controllers\ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/data-pribadi', [App\Http\Controllers\DataPribadiController::class, 'index'])->name('data-pribadi.index');
+    Route::put('/data-pribadi/{data_pribadi}', [App\Http\Controllers\DataPribadiController::class, 'update'])->name('data-pribadi.update');
+
     Route::get('verify-email', EmailVerificationPromptController::class)
                 ->name('verification.notice');
 
