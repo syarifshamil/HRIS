@@ -7,13 +7,15 @@
                <h3 class="m-0">DATA JOB</h3>
           </div>
           <div class="card-body">
-               <div class="d-flex justify-content-between">
-                    <a href="{{ route('job.create') }}" class="btn btn-primary">Tambah</a>
-                    <div>
-                         <a href="/job/export-excel" class="btn btn-success mr-1"><i class="fa fa-file-excel" aria-hidden="true"></i></a>
+               @if (auth()->user()->role === "HRD")
+                    <div class="d-flex justify-content-between">
+                         <a href="{{ route('job.create') }}" class="btn btn-primary">Tambah</a>
+                         <div>
+                              <a href="/job/export-excel" class="btn btn-success mr-1"><i class="fa fa-file-excel" aria-hidden="true"></i></a>
+                         </div>
                     </div>
-               </div>
-               <hr>
+                    <hr>
+               @endif
                @include('alert')
                <div class="table-responsive mt-3">
                     <table class="table table-bordered table-hover" id="tabel-job" width="100%">

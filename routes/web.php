@@ -47,7 +47,6 @@ Route::middleware('auth')->group(function () {
         Route::post('/job', [App\Http\Controllers\JobController::class, 'store'])->name('job.store');
         Route::get('/job/{job}', [App\Http\Controllers\JobController::class, 'show'])->name('job.show');
 
-        // Route::resource('/job', App\Http\Controllers\JobController::class);
         Route::resource('/lamaran', App\Http\Controllers\LamaranController::class);
     });
 
