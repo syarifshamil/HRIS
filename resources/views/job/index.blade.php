@@ -3,7 +3,7 @@
 @section('content')
 <div class="card">
      <div class="card-header">
-          <h3 class="m-0">DATA JOB</h3>
+          <h3 class="m-0 pt-2">DATA JOB</h3>
      </div>
      <div class="card-body">
           @if (auth()->user()->role === "HRD")
@@ -13,7 +13,7 @@
                          <a href="" class="btn btn-danger mr-1" title="Export PDF">
                               <i class="fe fe-printer" aria-hidden="true"></i>
                          </a>
-                         <a href="/job/export-excel" class="btn btn-success mr-1" title="Export Excel">
+                         <a href="{{ route('job.excel') }}" class="btn btn-success mr-1" title="Export Excel">
                               <i class="fe fe-file-text" aria-hidden="true"></i>
                          </a>
                     </div>

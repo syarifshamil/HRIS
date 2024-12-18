@@ -80,6 +80,8 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:Manager Divisi|HRD')->group(function () {
+        Route::get('/job/export/excel', [App\Http\Controllers\JobController::class, 'export_excel'])->name('job.excel');
+
         Route::get('evaluasi-kinerja/{evaluasiKinerja}/edit', [App\Http\Controllers\EvaluasiKinerjaController::class, 'edit'])->name('evaluasi-kinerja.edit');
         Route::put('evaluasi-kinerja/{evaluasiKinerja}', [App\Http\Controllers\EvaluasiKinerjaController::class, 'update'])->name('evaluasi-kinerja.update');
     });

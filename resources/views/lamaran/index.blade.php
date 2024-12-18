@@ -1,37 +1,35 @@
-@extends('layouts.app2')
+@extends('layouts.app3')
 @section('title', 'Lamaran')
 @section('content')
-<div class="col-12 mb-4">
-     <div class="card">
-          <div class="card-header">
-               <h3 class="m-0">DATA LAMARAN</h3>
+<div class="card">
+     <div class="card-header">
+          <h3 class="m-0">DATA LAMARAN</h3>
+     </div>
+     <div class="card-body">
+          <div class="d-flex justify-content-between">
+               <a href="{{ route('lamaran.create') }}" class="btn btn-primary">Tambah</a>
+               <div>
+                    <a href="/lamaran/export-excel" class="btn btn-success mr-1"><i class="fa fa-file-excel" aria-hidden="true"></i></a>
+               </div>
           </div>
-          <div class="card-body">
-               <div class="d-flex justify-content-between">
-                    <a href="{{ route('lamaran.create') }}" class="btn btn-primary">Tambah</a>
-                    <div>
-                         <a href="/lamaran/export-excel" class="btn btn-success mr-1"><i class="fa fa-file-excel" aria-hidden="true"></i></a>
-                    </div>
-               </div>
 
-               <hr>
-               @include('alert')
-               <div class="table-responsive mt-3">
-                    <table class="table table-bordered table-hover" id="tabel-lamaran" width="100%">
-                         <thead>
-                              <tr>
-                                   <th width="10">No</th>
-                                   <th>Tanggal</th>
-                                   <th>Nama Pelamar</th>
-                                   <th>Level</th>
-                                   <th>Posisi</th>
-                                   <th>Jenis</th>
-                                   <th width="75">Status</th>
-                                   <th width="75">#</th>
-                              </tr>
-                         </thead>
-                    </table>
-               </div>
+          <hr>
+          @include('alert')
+          <div class="table-responsive mt-3">
+               <table class="table table-bordered table-hover" id="tabel-lamaran" width="100%">
+                    <thead>
+                         <tr>
+                              <th width="10">No</th>
+                              <th>Tanggal</th>
+                              <th>Nama Pelamar</th>
+                              <th>Level</th>
+                              <th>Posisi</th>
+                              <th>Jenis</th>
+                              <th width="75">Status</th>
+                              <th width="75">#</th>
+                         </tr>
+                    </thead>
+               </table>
           </div>
      </div>
 </div>

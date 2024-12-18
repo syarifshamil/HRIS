@@ -23,10 +23,7 @@ class LamaranController extends Controller
         if ($request->ajax()) {
             return DataTables::of($lamaran)
                 ->addColumn('action', function ($row) {
-                    return '<a class="btn btn-danger btn-sm" href="/lamaran/' . $row->id . '"><i class="bi bi-eye"></i> Detail</a>';
-                    // $btn .= '<a href="/lamaran/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';
-                    // $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
-                    // return $btn;
+                    return '<a class="btn btn-danger btn-sm" href="/lamaran/' . $row->id . '"><i class="fe fe-eye"></i> Detail</a>';
                 })
                 ->addColumn('tanggal', function ($row) {
                     return $row->created_at->format('d M Y') ?? "N/A";
