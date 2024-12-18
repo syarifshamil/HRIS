@@ -13,7 +13,6 @@
                          <a href="/job/export-excel" class="btn btn-success mr-1"><i class="fa fa-file-excel" aria-hidden="true"></i></a>
                     </div>
                </div>
-
                <hr>
                @include('alert')
                <div class="table-responsive mt-3">

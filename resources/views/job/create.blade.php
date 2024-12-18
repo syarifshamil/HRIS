@@ -17,10 +17,17 @@
                          </ul>
                     </div>
                @endif
-               <form action="{{ route('job.store') }}" method="POST">
-                    @csrf
-                    @include('job.form')
-               </form>
+               @if (auth()->user()->role === "HRD")
+                    <form action="{{ route('job.store') }}" method="POST">
+                         @csrf
+                         @include('job.form')
+                    </form>
+               @else
+                    <div class="text-danger text-center">
+                         <h3>Ga Sopan akses ranahnya HRD</h3>
+                         <h5>Harap hubungi HRD untuk membuat job baru.</h5>
+                    </div>
+               @endif
           </div>
      </div>
 </div>

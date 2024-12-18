@@ -42,7 +42,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
 
     Route::middleware('role:Pelamar|HRD|Karyawan|Manager Divisi')->group(function () {
-        Route::resource('/job', App\Http\Controllers\JobController::class);
+        Route::get('/job', [App\Http\Controllers\JobController::class, 'index'])->name('job.index');
+        Route::get('/job/create', [App\Http\Controllers\JobController::class, 'create'])->name('job.create');
+        Route::post('/job', [App\Http\Controllers\JobController::class, 'store'])->name('job.store');
+        Route::get('/job/{job}', [App\Http\Controllers\JobController::class, 'show'])->name('job.show');
+
+        // Route::resource('/job', App\Http\Controllers\JobController::class);
         Route::resource('/lamaran', App\Http\Controllers\LamaranController::class);
     });
 
@@ -62,6 +67,10 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:HRD')->group(function () {
+        Route::get('/job/{job}/edit', [App\Http\Controllers\JobController::class, 'edit'])->name('job.edit');
+        Route::put('/job/{job}', [App\Http\Controllers\JobController::class, 'update'])->name('job.update');
+        Route::delete('/job/{job}', [App\Http\Controllers\JobController::class, 'destroy'])->name('job.destroy');
+        
         Route::post('/kontrak-kerja', [App\Http\Controllers\KontrakKerjaController::class, 'store'])->name('kontrak-kerja.store');
         Route::get('/kontrak-kerja/{kontrakKerja}/edit', [App\Http\Controllers\KontrakKerjaController::class, 'edit'])->name('kontrak-kerja.edit');
         Route::put('/kontrak-kerja/{kontrakKerja}', [App\Http\Controllers\KontrakKerjaController::class, 'update'])->name('kontrak-kerja.update');
