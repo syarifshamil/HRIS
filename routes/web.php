@@ -47,10 +47,16 @@ Route::middleware('auth')->group(function () {
         Route::post('/job', [App\Http\Controllers\JobController::class, 'store'])->name('job.store');
         Route::get('/job/{job}', [App\Http\Controllers\JobController::class, 'show'])->name('job.show');
 
-        Route::resource('/lamaran', App\Http\Controllers\LamaranController::class);
+        // Route::resource('/lamaran', App\Http\Controllers\LamaranController::class);
+        Route::get('/lamaran', [App\Http\Controllers\LamaranController::class, 'index'])->name('lamaran.index');
+        Route::get('/lamaran/create', [App\Http\Controllers\LamaranController::class, 'create'])->name('lamaran.create');
+        Route::post('/lamaran', [App\Http\Controllers\LamaranController::class, 'store'])->name('lamaran.store');
+        Route::get('/lamaran/{lamaran}', [App\Http\Controllers\LamaranController::class, 'show'])->name('lamaran.show');
     });
 
     Route::middleware('role:Manager Divisi|Karyawan|HRD')->group(function () {
+        Route::put('/lamaran/{lamaran}', [App\Http\Controllers\LamaranController::class, 'update'])->name('lamaran.update');
+
         Route::get('/kontrak-kerja', [App\Http\Controllers\KontrakKerjaController::class, 'index'])->name('kontrak-kerja.index');
         Route::get('/kontrak-kerja/create-kontrak', [App\Http\Controllers\KontrakKerjaController::class, 'create'])->name('kontrak-kerja.create');
         Route::get('/kontrak-kerja/{kontrakKerja}', [App\Http\Controllers\KontrakKerjaController::class, 'show'])->name('kontrak-kerja.show');
@@ -69,6 +75,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/job/{job}/edit', [App\Http\Controllers\JobController::class, 'edit'])->name('job.edit');
         Route::put('/job/{job}', [App\Http\Controllers\JobController::class, 'update'])->name('job.update');
         Route::delete('/job/{job}', [App\Http\Controllers\JobController::class, 'destroy'])->name('job.destroy');
+
+        // Route::get('/lamaran/{lamaran}/edit', [App\Http\Controllers\LamaranController::class, 'edit'])->name('lamaran.edit');
+        Route::delete('/lamaran/{lamaran}', [App\Http\Controllers\LamaranController::class, 'destroy'])->name('lamaran.destroy');
         
         Route::post('/kontrak-kerja', [App\Http\Controllers\KontrakKerjaController::class, 'store'])->name('kontrak-kerja.store');
         Route::get('/kontrak-kerja/{kontrakKerja}/edit', [App\Http\Controllers\KontrakKerjaController::class, 'edit'])->name('kontrak-kerja.edit');
