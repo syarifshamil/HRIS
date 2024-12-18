@@ -1,20 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-     <meta charset="UTF-8">
-     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-     <title>Cek</title>
-
-     <style>
-          body{
-               padding: 100px;
-          }
-     </style>
-</head>
-<body>
-     <div style="background-color:lightblue">
-          <h1>Jabatan anda saat ini: {{ Auth::user()->getRoleNames()->implode(',') }}</h1>
+@extends('layouts.app3')
+@section('title','CEK')
+@section('content')
+<div class="card">
+     <div class="card-header">
+          <h3 class="m-0 pt-2">CEK</h3>
      </div>
-</body>
-</html>
+     <div class="card-body">
+          <p>ini body cekk</p>
+     </div>
+</div>
+@endsection

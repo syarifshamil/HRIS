@@ -16,6 +16,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+Route::get('/cek', function () {
+    return view('cek');
+});
+Route::get('/dash', function () {
+    return view('dash');
+});
 Route::get('/r', function () {
     return view('auth.r');
 });
