@@ -16,8 +16,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
-Route::get('/cek', function () {
-    return view('cek');
+Route::get('/r', function () {
+    return view('auth.r');
+});
+Route::get('/l', function () {
+    return view('auth.l');
 });
 Route::get('/login2', function () {
     return view('auth.login2');
@@ -54,7 +57,6 @@ Route::middleware('auth')->group(function () {
         Route::get('evaluasi-kinerja/{evaluasiKinerja}', [App\Http\Controllers\EvaluasiKinerjaController::class, 'show'])->name('evaluasi-kinerja.show');
     });
     Route::middleware('role:Manager Divisi|HRD')->group(function () {
-        // Route::resource('/evaluasi-kinerja', App\Http\Controllers\EvaluasiKinerjaController::class);
         Route::get('evaluasi-kinerja/{evaluasiKinerja}/edit', [App\Http\Controllers\EvaluasiKinerjaController::class, 'edit'])->name('evaluasi-kinerja.edit');
         Route::put('evaluasi-kinerja/{evaluasiKinerja}', [App\Http\Controllers\EvaluasiKinerjaController::class, 'update'])->name('evaluasi-kinerja.update');
     });
