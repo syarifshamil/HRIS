@@ -39,6 +39,13 @@ Route::get('/login2', function () {
 // });
 
 Route::middleware('auth')->group(function () {
+    Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [App\Http\Controllers\ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/data-pribadi', [App\Http\Controllers\DataPribadiController::class, 'index'])->name('data-pribadi.index');
+    Route::put('/data-pribadi/{data_pribadi}', [App\Http\Controllers\DataPribadiController::class, 'update'])->name('data-pribadi.update');
+
     Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
 
     Route::middleware('role:Pelamar|HRD|Karyawan|Manager Divisi')->group(function () {
@@ -47,7 +54,6 @@ Route::middleware('auth')->group(function () {
         Route::post('/job', [App\Http\Controllers\JobController::class, 'store'])->name('job.store');
         Route::get('/job/{job}', [App\Http\Controllers\JobController::class, 'show'])->name('job.show');
 
-        // Route::resource('/lamaran', App\Http\Controllers\LamaranController::class);
         Route::get('/lamaran', [App\Http\Controllers\LamaranController::class, 'index'])->name('lamaran.index');
         Route::get('/lamaran/create', [App\Http\Controllers\LamaranController::class, 'create'])->name('lamaran.create');
         Route::post('/lamaran', [App\Http\Controllers\LamaranController::class, 'store'])->name('lamaran.store');
@@ -66,6 +72,7 @@ Route::middleware('auth')->group(function () {
         Route::get('evaluasi-kinerja', [App\Http\Controllers\EvaluasiKinerjaController::class, 'index'])->name('evaluasi-kinerja.index');
         Route::get('evaluasi-kinerja/{evaluasiKinerja}', [App\Http\Controllers\EvaluasiKinerjaController::class, 'show'])->name('evaluasi-kinerja.show');
     });
+
     Route::middleware('role:Manager Divisi|HRD')->group(function () {
         Route::get('evaluasi-kinerja/{evaluasiKinerja}/edit', [App\Http\Controllers\EvaluasiKinerjaController::class, 'edit'])->name('evaluasi-kinerja.edit');
         Route::put('evaluasi-kinerja/{evaluasiKinerja}', [App\Http\Controllers\EvaluasiKinerjaController::class, 'update'])->name('evaluasi-kinerja.update');
@@ -75,8 +82,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/job/{job}/edit', [App\Http\Controllers\JobController::class, 'edit'])->name('job.edit');
         Route::put('/job/{job}', [App\Http\Controllers\JobController::class, 'update'])->name('job.update');
         Route::delete('/job/{job}', [App\Http\Controllers\JobController::class, 'destroy'])->name('job.destroy');
-
-        // Route::get('/lamaran/{lamaran}/edit', [App\Http\Controllers\LamaranController::class, 'edit'])->name('lamaran.edit');
+        
         Route::delete('/lamaran/{lamaran}', [App\Http\Controllers\LamaranController::class, 'destroy'])->name('lamaran.destroy');
         
         Route::post('/kontrak-kerja', [App\Http\Controllers\KontrakKerjaController::class, 'store'])->name('kontrak-kerja.store');
