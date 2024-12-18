@@ -41,7 +41,7 @@ Route::get('/login2', function () {
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
 
-    Route::middleware(['auth', 'role:Pelamar|HRD|Karyawan|Manager Divisi'])->group(function () {
+    Route::middleware('role:Pelamar|HRD|Karyawan|Manager Divisi')->group(function () {
         Route::resource('/job', App\Http\Controllers\JobController::class);
         Route::resource('/lamaran', App\Http\Controllers\LamaranController::class);
     });

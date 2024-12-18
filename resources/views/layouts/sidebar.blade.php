@@ -1,22 +1,29 @@
 <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
      <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
-          <div class="sidebar-brand-icon rotate-n-15">
-               <i class="bi bi-person-arms-up"></i>
+          <div class="sidebar-brand-icon">
+               @php
+                    $perusahaan = \App\Models\Perusahaan::first();
+               @endphp
+               @if($perusahaan && $perusahaan->logo)
+                    <img src="{{ asset('storage/' . $perusahaan->logo) }}" style="width:40px; height:40px; object-fit:cover; border-radius:50%;" alt="Logo Perusahaan">
+               @else
+                    <i class="bi bi-person-arms-up"></i>
+               @endif
           </div>
           <div class="sidebar-brand-text mx-3">HRIS <sup>T3</sup></div>
      </a>
 
      <hr class="sidebar-divider my-0">
+     <li class="nav-item {{ request()->is('dashboard') ? 'active' : '' }}">
+          <a class="nav-link" href="/dashboard">
+               <i class="bi bi-speedometer2"></i>
+               <span>Dashboard</span>
+          </a>
+     </li>
+     <hr class="sidebar-divider">
+     <div class="sidebar-heading">HRIS</div>
 
      @if (auth()->user()->role === 'HRD')
-          <li class="nav-item {{ request()->is('dashboard') ? 'active' : '' }}">
-               <a class="nav-link" href="/dashboard">
-                    <i class="bi bi-speedometer2"></i>
-                    <span>Dashboard</span>
-               </a>
-          </li>
-          <hr class="sidebar-divider mb-0">
-          {{-- <div class="sidebar-heading">HRIS</div> --}}
           <li class="nav-item {{ request()->is('activity') ? 'active' : '' }}">
                <a class="nav-link" href="/activity">
                     <i class="bi bi-tags-fill"></i>
