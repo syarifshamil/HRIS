@@ -9,16 +9,13 @@
             </div>
             <div class="card-body">
                 <div class="row">
-            
-                    <!-- Total Employees Card -->
                     <div class="col-xl-3 col-md-6 mb-4">
                         <div class="card border-left-primary shadow h-100 py-2">
                             <div class="card-body">
                                 <div class="row no-gutters align-items-center">
                                     <div class="col mr-2">
-                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                            Total Employees</div>
-                                        <div class="h5 mb-0 font-weight-bold text-gray-800">350</div>
+                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Karyawan</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $karyawan ?? 0 }}</div>
                                     </div>
                                     <div class="col-auto">
                                         <i class="fas fa-users fa-2x text-gray-300"></i>
@@ -27,16 +24,14 @@
                             </div>
                         </div>
                     </div>
-            
-                    <!-- New Hires Card -->
+
                     <div class="col-xl-3 col-md-6 mb-4">
                         <div class="card border-left-success shadow h-100 py-2">
                             <div class="card-body">
                                 <div class="row no-gutters align-items-center">
                                     <div class="col mr-2">
-                                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
-                                            New Hires</div>
-                                        <div class="h5 mb-0 font-weight-bold text-gray-800">15</div>
+                                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Calon Karyawan</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $calon_karyawan ?? 0 }}</div>
                                     </div>
                                     <div class="col-auto">
                                         <i class="fas fa-user-plus fa-2x text-gray-300"></i>
@@ -52,9 +47,8 @@
                             <div class="card-body">
                                 <div class="row no-gutters align-items-center">
                                     <div class="col mr-2">
-                                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Performance Reviews
-                                        </div>
-                                        <div class="h5 mb-0 font-weight-bold text-gray-800">80%</div>
+                                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Pelamar</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $pelamar ?? 0 }}</div>
                                     </div>
                                     <div class="col-auto">
                                         <i class="fas fa-chart-line fa-2x text-gray-300"></i>
@@ -70,9 +64,8 @@
                             <div class="card-body">
                                 <div class="row no-gutters align-items-center">
                                     <div class="col mr-2">
-                                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
-                                            Pending Requests</div>
-                                        <div class="h5 mb-0 font-weight-bold text-gray-800">10</div>
+                                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Lamaran Masuk</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $lamaran ?? 0 }}</div>
                                     </div>
                                     <div class="col-auto">
                                         <i class="fas fa-envelope fa-2x text-gray-300"></i>
