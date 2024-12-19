@@ -10,22 +10,22 @@
                     </div>
                     <div class="col-6 col-lg-2 text-center py-4">
                          <p class="mb-1 small text-muted">Job Publish</p>
-                         <span class="h3">$2600</span><br />
+                         <span class="h3">{{ $job ?? 0 }}</span><br />
                          <span class="fe fe-award text-success fe-12"></span>
                     </div>
                     <div class="col-6 col-lg-2 text-center py-4">
                          <p class="mb-1 small text-muted">Pelamar</p>
-                         <span class="h3">$260</span><br />
+                         <span class="h3">{{ $pelamar ?? 0 }}</span><br />
                          <span class="fe fe-user-plus text-success fe-12"></span>
                     </div>
                     <div class="col-6 col-lg-2 text-center py-4">
                          <p class="mb-1 small text-muted">Calon Karyawan</p>
-                         <span class="h3">26</span><br />
+                         <span class="h3">{{ $calon_karyawan ?? 0 }}</span><br />
                          <span class="fe fe-user-check text-success fe-12"></span>
                     </div>
                     <div class="col-6 col-lg-2 text-center py-4">
                          <p class="mb-1 small text-muted">Karyawan</p>
-                         <span class="h3">26</span><br />
+                         <span class="h3">{{ $karyawan ?? 0 }}</span><br />
                          <span class="fe fe-users text-success fe-12"></span>
                     </div>
                </div>
