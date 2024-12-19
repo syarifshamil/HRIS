@@ -27,7 +27,7 @@
                          <a class="dropdown-item" href="login">Login</a>
                     @endguest
                     @auth
-                         <a class="dropdown-item" href="/profil">Profile</a>
+                         <a class="dropdown-item" href="/profile">Profile</a>
                          <a class="dropdown-item" href="/data-pribadi">Data Pribadi</a>
                          <form action="{{ route('logout') }}" method="POST">
                               @csrf
