@@ -26,11 +26,11 @@ class KontrakKerjaController extends Controller
             return DataTables::of($kontrak)
                 ->addColumn('action', function ($row) {
                     if(auth()->user()->role === "HRD"){
-                        $btn = '<a class="btn btn-danger btn-sm" href="/kontrak-kerja/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
-                        $btn .= '<a href="/kontrak-kerja/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';
-                        $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
+                        $btn = '<a class="btn btn-danger btn-sm" href="/kontrak-kerja/' . $row->id . '" style="margin-right:5px;"><i class="fe fe-eye"></i></a>';
+                        $btn .= '<a href="/kontrak-kerja/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="fe fe-edit"></i></a>';
+                        $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="fe fe-trash-2"></i></button>';
                     } else {
-                        $btn = '<a class="btn btn-danger btn-sm" href="/kontrak-kerja/' . $row->id . '"><i class="bi bi-eye"></i> Detail</a>';
+                        $btn = '<a class="btn btn-danger btn-sm" href="/kontrak-kerja/' . $row->id . '"><i class="fe fe-eye"></i> Detail</a>';
                     }
                     return $btn;
                 })

@@ -9,7 +9,7 @@
           <div class="row">
                <div class="col-md-6">
                     <p>File Kontrak Kerja : 
-                         <a href="{{ url('/file-kontrak/' . $kk->id) }}" target="_blank" rel="noopener noreferrer">Lihat file</a>
+                         <a href="{{ url('/file-kontrak/' . $kk->id) }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-danger">Lihat file <i class="fe fe-printer"></i></a>
                     </p>
                </div>
                <div class="col-md-6">

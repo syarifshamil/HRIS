@@ -25,6 +25,24 @@
           <!-- App CSS -->
           <link rel="stylesheet" href="{{ asset('dark/css/app-light.css') }}" id="lightTheme" disabled>
           <link rel="stylesheet" href="{{ asset('dark/css/app-dark.css') }}" id="darkTheme">
+
+          <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+          <style>
+               .select2-container {
+                    width: 100% !important;
+               }
+               .select2-container .select2-selection--single {
+                    height: 38px !important;
+                    padding-top: 4px;
+                    border-radius: 0.375rem;
+               }
+               .select2-container--default .select2-selection--single .select2-selection__rendered {
+                    line-height: 28px;
+               }
+               .select2-container--default .select2-selection--single .select2-selection__arrow {
+                    height: 36px;
+               }
+          </style>
      </head>
      <body class="vertical  dark  ">
           <div class="wrapper">
