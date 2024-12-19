@@ -83,14 +83,14 @@
 
           <p class="text-muted nav-heading mt-3 mb-1"><span>Settings</span></p>
           <ul class="navbar-nav flex-fill w-100 mb-2">
-               <li class="nav-item w-100 {{ request()->is('perusahaan') ? 'active' : '' }}">
-                    <a class="nav-link" href="/perusahaan">
+               <li class="nav-item w-100 {{ request()->is('setting/perusahaan') ? 'active' : '' }}">
+                    <a class="nav-link" href="/setting/perusahaan">
                          <i class="fe fe-globe fe-16"></i>
                          <span class="ml-3 item-text">Perusahaan</span>
                     </a>
                </li>
-               <li class="nav-item w-100 {{ request()->is('hak-akses') ? 'active' : '' }}">
-                    <a class="nav-link" href="/hak-akses">
+               <li class="nav-item w-100 {{ request()->is('setting/hak-akses') ? 'active' : '' }}">
+                    <a class="nav-link" href="/setting/hak-akses">
                          <i class="fe fe-zap fe-16"></i>
                          <span class="ml-3 item-text">Hak Akses</span>
                     </a>

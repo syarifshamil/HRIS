@@ -43,6 +43,7 @@
                     height: 36px;
                }
           </style>
+          @stack('css')
      </head>
      <body class="vertical  dark  ">
           <div class="wrapper">

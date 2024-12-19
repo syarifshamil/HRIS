@@ -1,34 +1,35 @@
-@extends('layouts.app2')
+@extends('layouts.app3')
 @section('title', 'Set Hak Akses')
 @section('content')
-<div class="col-12 mb-4">
-     <div class="card">
-          <div class="card-header">
-               <h3 class="m-0">PENGATURAN HAK AKSES</h3>
+<div class="card">
+     <div class="card-header">
+          <h3 class="m-0 pt-2">PENGATURAN HAK AKSES</h3>
+     </div>
+     <div class="card-body">
+          <div class="d-flex justify-content-between">
+               <div class="d-flex">
+                    <a href="" class="btn btn-danger mr-1" title="Export PDF">
+                         <i class="fe fe-printer" aria-hidden="true"></i>
+                    </a>
+                    <a href="/hak-akses/export-excel" class="btn btn-success" title="Export Excel">
+                         <i class="fe fe-file-text" aria-hidden="true"></i>
+                    </a>
+               </div>
           </div>
-          <div class="card-body">
-               {{-- <div class="d-flex justify-content-between">
-                    <a href="{{ route('setting.create') }}" class="btn btn-primary">Tambah</a>
-                    <div>
-                         <a href="/setting/export-excel" class="btn btn-success mr-1"><i class="fa fa-file-excel" aria-hidden="true"></i></a>
-                    </div>
-               </div>
-
-               <hr> --}}
-               @include('alert')
-               <div class="table-responsive mt-3">
-                    <table class="table table-bordered table-hover" id="tabel-setting" width="100%">
-                         <thead>
-                              <tr>
-                                   <th width="10">No</th>
-                                   <th>Nama Karyawan</th>
-                                   <th>Email</th>
-                                   <th>Akses Role</th>
-                                   <th width="75">#</th>
-                              </tr>
-                         </thead>
-                    </table>
-               </div>
+          <hr>
+          @include('alert')
+          <div class="table-responsive mt-3">
+               <table class="table table-bordered table-hover" id="tabel-setting" width="100%">
+                    <thead>
+                         <tr>
+                              <th width="10">No</th>
+                              <th>Nama Karyawan</th>
+                              <th>Email</th>
+                              <th>Akses Role</th>
+                              <th width="75">#</th>
+                         </tr>
+                    </thead>
+               </table>
           </div>
      </div>
 </div>

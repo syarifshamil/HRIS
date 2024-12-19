@@ -15,8 +15,8 @@ class SettingController extends Controller
         if ($request->ajax()) {
             return DataTables::of($ha)
                 ->addColumn('action', function ($row) {
-                    $btn = '<a class="btn btn-danger btn-sm" href="/setting/hak-akses/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
-                    $btn .= '<a href="/setting/hak-akses/' . $row->id . '/edit" class="btn btn-danger btn-sm"><i class="bi bi-pencil"></i></a>';
+                    $btn = '<a class="btn btn-danger btn-sm" href="/setting/hak-akses/' . $row->id . '" style="margin-right:5px;"><i class="fe fe-eye"></i></a>';
+                    $btn .= '<a href="/setting/hak-akses/' . $row->id . '/edit" class="btn btn-danger btn-sm"><i class="fe fe-edit"></i></a>';
                     return $btn;
                 })
                 ->rawColumns(['action'])
