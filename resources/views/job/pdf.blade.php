@@ -4,7 +4,7 @@
      <meta charset="UTF-8">
      <meta name="viewport" content="width=device-width, initial-scale=1.0">
      <meta http-equiv="X-UA-Compatible" content="ie=edge">
-     <title>Data Job | {{ \Carbon\Carbon::parse($startDate)->format('d F Y') ?? 'N/A' }} - {{ \Carbon\Carbon::parse($endDate)->format('d F Y') ?? 'N/A' }}</title>
+     <title>Data Job | {{ $startDate || $endDate ? (\Carbon\Carbon::parse($startDate)->format('d F Y') ?? 'N/A') . ' - ' . (\Carbon\Carbon::parse($endDate)->format('d F Y') ?? 'N/A') : 'ALL' }}</title>
 
      <style>
           *{
@@ -38,7 +38,8 @@
      </table>
      <hr style="border: 1px solid black;">
      <h3 style="text-align: center; margin-top:20px;">
-          DATA JOB<br>{{ \Carbon\Carbon::parse($startDate)->format('d F Y') ?? 'N/A' }} - {{ \Carbon\Carbon::parse($endDate)->format('d F Y') ?? 'N/A' }}
+          DATA JOB<br>
+          {{ $startDate || $endDate ? (\Carbon\Carbon::parse($startDate)->format('d F Y') ?? 'N/A') . ' - ' . (\Carbon\Carbon::parse($endDate)->format('d F Y') ?? 'N/A') : 'ALL' }}
      </h3>
      <br>
 
