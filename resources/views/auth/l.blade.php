@@ -50,6 +50,11 @@
 
                h2 {
                font-size: 2rem;
+               color: #fff;
+               }
+
+               h5 {
+               font-size: 1.7rem;
                margin-bottom: 20px;
                color: #fff;
                }
@@ -148,7 +153,8 @@
           <div class="wrapper">
                <form action="{{ route('login') }}" method="POST">
                     @csrf
-                    <h2>Login</h2>
+                    <a href="/"><h2>HRIS</h2></a>
+                    <h5>Login</h5>
                     <div class="input-field">
                          <input type="email" name="email" required aria-describedby="emailHelp">
                          <label>Enter your email</label>
@@ -171,7 +177,7 @@
                     </div>
                     <button type="submit">Log In</button>
                     <div class="register">
-                         <p>Don't have an account? <a href="/r">Register</a></p>
+                         <p>Don't have an account? <a href="/register">Register</a></p>
                     </div>
                </form>
           </div>

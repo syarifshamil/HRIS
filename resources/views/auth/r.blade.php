@@ -50,6 +50,11 @@
 
                h2 {
                font-size: 2rem;
+               color: #fff;
+               }
+
+               h5 {
+               font-size: 1.7rem;
                margin-bottom: 20px;
                color: #fff;
                }
@@ -148,7 +153,8 @@
           <div class="wrapper">
                <form action="{{ route('register') }}" method="POST">
                     @csrf
-                    <h2>Register</h2>
+                    <a href="/"><h2>HRIS</h2></a>
+                    <h5>Register</h5>
                     <div class="input-field">
                          <input type="text" name="name" required>
                          <label>Full Name</label>
@@ -177,9 +183,9 @@
                          </label>
                          <a href="#">Forgot password?</a>
                     </div>
-                    <button type="submit">Log In</button>
+                    <button type="submit">Register</button>
                     <div class="register">
-                         <p>Already registered? <a href="/l">Login</a></p>
+                         <p>Already registered? <a href="/login">Login</a></p>
                     </div>
                </form>
           </div>

@@ -22,12 +22,13 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        return view('auth.register');
+        // return view('auth.register');
+        return view('auth.r');
     }
     public function reg(): View
     {
         $data['roles'] = Role::all();
-        return view('reg', $data);
+        return view('auth.reg', $data);
     }
 
     /**
