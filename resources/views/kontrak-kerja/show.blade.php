@@ -22,42 +22,42 @@
                     <div class="table-responsive">
                          <table class="table">
                               <tr>
-                                   <td width="30%">Nama</td>
+                                   <th width="30%">Nama</th>
                                    <td width="1%">:</td>
                                    <td width="69%">{{ $kk->pihakkedua->name ?? 'N/A' }}</td>
                               </tr>
                               <tr>
-                                   <td>NIK</td>
+                                   <th>NIK</th>
                                    <td width="2">:</td>
                                    <td>{{ $kk->pihakkedua->datapribadi->nik ?? 'N/A' }}</td>
                               </tr>
                               <tr>
-                                   <td>Email</td>
+                                   <th>Email</th>
                                    <td>:</td>
                                    <td>{{ $kk->pihakkedua->email ?? 'N/A' }}</td>
                               </tr>
                               <tr>
-                                   <td>Telepon</td>
+                                   <th>Telepon</th>
                                    <td>:</td>
                                    <td>{{ $kk->pihakkedua->datapribadi->telepon ?? 'N/A' }}</td>
                               </tr>
                               <tr>
-                                   <td>Tempat Lahir</td>
+                                   <th>Tempat Lahir</th>
                                    <td>:</td>
                                    <td>{{ $kk->pihakkedua->datapribadi->tempat_lahir ?? 'N/A' }}</td>
                               </tr>
                               <tr>
-                                   <td>Tanggal Lahir</td>
+                                   <th>Tanggal Lahir</th>
                                    <td>:</td>
                                    <td>{{ \Carbon\Carbon::parse($kk->pihakkedua->datapribadi->tanggal_lahir)->format('d F Y') ?? 'N/A' }}</td>
                               </tr>
                               <tr>
-                                   <td>Gender</td>
+                                   <th>Gender</th>
                                    <td>:</td>
                                    <td>{{ $kk->pihakkedua->datapribadi->gender ?? 'N/A' }}</td>
                               </tr>
                               <tr>
-                                   <td>Alamat</td>
+                                   <th>Alamat</th>
                                    <td>:</td>
                                    <td>{{ $kk->pihakkedua->datapribadi->alamat ?? 'N/A' }}</td>
                               </tr>
@@ -68,42 +68,42 @@
                     <div class="table-responsive">
                          <table class="table">
                               <tr>
-                                   <td width="30%">Level</td>
+                                   <th width="30%">Level</th>
                                    <td width="1%">:</td>
                                    <td width="69%">{{ $kk->level ?? 'N/A' }}</td>
                               </tr>
                               <tr>
-                                   <td>Posisi</td>
+                                   <th>Posisi</th>
                                    <td>:</td>
                                    <td>{{ $kk->posisi ?? 'N/A' }}</td>
                               </tr>
                               <tr>
-                                   <td>Jenis</td>
+                                   <th>Jenis</th>
                                    <td>:</td>
                                    <td>{{ $kk->jenis ?? 'N/A' }}</td>
                               </tr>
                               <tr>
-                                   <td>Departemen</td>
+                                   <th>Departemen</th>
                                    <td>:</td>
                                    <td>{{ $kk->departemen ?? 'N/A' }}</td>
                               </tr>
                               <tr>
-                                   <td>Tanggal Mulai Kerja</td>
+                                   <th>Tanggal Mulai Kerja</th>
                                    <td>:</td>
                                    <td>{{ \Carbon\Carbon::parse($kk->tanggal_mulai_kerja)->format('d F Y') ?? 'N/A' }}</td>
                               </tr>
                               <tr>
-                                   <td>Tanggal Selesai Kerja</td>
+                                   <th>Tanggal Selesai Kerja</th>
                                    <td>:</td>
                                    <td>{{ \Carbon\Carbon::parse($kk->tanggal_selesai_kerja)->format('d F Y') ?? 'N/A' }}</td>
                               </tr>
                               <tr>
-                                   <td>Gaji</td>
+                                   <th>Gaji</th>
                                    <td>:</td>
                                    <td>Rp {{ number_format($kk->gaji,0,',','.') ?? 0 }}</td>
                               </tr>
                               <tr>
-                                   <td>Status</td>
+                                   <th>Status</th>
                                    <td>:</td>
                                    <td>{{ $kk->status ?? 'N/A' }}</td>
                               </tr>
