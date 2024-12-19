@@ -6,9 +6,6 @@
      <label for="role" class="form-label">Role<sup class="text-danger">*</sup></label>
      <select name="role" id="role" class="form-control" required>
           <option value="" disabled selected>Pilih role</option>
-          {{-- <option value="HRD" {{ old('role', isset($pelamar) ? $pelamar->role : '') == 'HRD' ? 'selected' : '' }}>HRD</option>
-          <option value="Manager Divisi" {{ old('role', isset($pelamar) ? $pelamar->role : '') == 'Manager Divisi' ? 'selected' : '' }}>Manager Divisi</option>
-          <option value="Karyawan" {{ old('role', isset($pelamar) ? $pelamar->role : '') == 'Karyawan' ? 'selected' : '' }}>Karyawan</option> --}}
           <option value="Pelamar" {{ old('role', isset($pelamar) ? $pelamar->role : '') == 'Pelamar' ? 'selected' : '' }}>Pelamar</option>
      </select>
 </div>
