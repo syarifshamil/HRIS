@@ -1,5 +1,5 @@
 <tr>
-     <th colspan="5" class="text-center">DATA JOB {{ $startDate ?? 'N/A' }} - {{ $endDate ?? 'N/A' }}</th>
+     <th colspan="5" class="text-center">DATA JOB {{ $startDate || $endDate ? (\Carbon\Carbon::parse($startDate)->format('d F Y') ?? 'N/A') . ' - ' . (\Carbon\Carbon::parse($endDate)->format('d F Y') ?? 'N/A') : 'ALL' }}</th>
 </tr>
 <br>
 <table>

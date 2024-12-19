@@ -157,10 +157,8 @@ class JobController extends Controller
         }
         $job = $jobQuery->get();
     
-        return Excel::download(
-            new JobExport($job, $startDate, $endDate), 
-            'Job ' . ($startDate ? $startDate->format('d-F-Y') : 'NA') . ' - ' . ($endDate ? $endDate->format('d-F-Y') : 'NA') . '.xlsx'
-        );
+        $filename = ($startDate || $endDate) ? 'Job ' . ($startDate ? $startDate->format('d-F-Y') : 'NA') . ' - ' . ($endDate ? $endDate->format('d-F-Y') : 'NA') . '.xlsx' : 'Job all.xlsx';
+        return Excel::download(new JobExport($job, $startDate, $endDate), $filename);
     }
 
     public function export_pdf(Request $request){
@@ -182,8 +180,7 @@ class JobController extends Controller
         $pdf = Pdf::loadView('job.pdf', $data)
             ->setPaper('a4', 'potrait');
 
-        $filename = 'Job ' . ($startDate ? $startDate->format('d-F-Y') : 'NA') . ' - ' . ($endDate ? $endDate->format('d-F-Y') : 'NA') . '.pdf';
-
+        $filename = ($startDate || $endDate) ? 'Job ' . ($startDate ? $startDate->format('d-F-Y') : 'NA') . ' - ' . ($endDate ? $endDate->format('d-F-Y') : 'NA') . '.pdf' : 'Job all.pdf';
         return $pdf->stream($filename);
     }
 }
