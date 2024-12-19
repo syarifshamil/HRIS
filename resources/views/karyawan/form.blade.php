@@ -9,7 +9,6 @@
           <option value="HRD" {{ old('role', isset($karyawan) ? $karyawan->role : '') == 'HRD' ? 'selected' : '' }}>HRD</option>
           <option value="Manager Divisi" {{ old('role', isset($karyawan) ? $karyawan->role : '') == 'Manager Divisi' ? 'selected' : '' }}>Manager Divisi</option>
           <option value="Karyawan" {{ old('role', isset($karyawan) ? $karyawan->role : '') == 'Karyawan' ? 'selected' : '' }}>Karyawan</option>
-          <option value="Pelamar" {{ old('role', isset($karyawan) ? $karyawan->role : '') == 'Pelamar' ? 'selected' : '' }}>Pelamar</option>
      </select>
 </div>
 <div class="mb-3">

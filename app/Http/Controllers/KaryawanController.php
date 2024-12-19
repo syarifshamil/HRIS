@@ -19,9 +19,9 @@ class KaryawanController extends Controller
         if ($request->ajax()) {
             return DataTables::of($karyawan->get())
                 ->addColumn('action', function ($row) {
-                    $btn = '<a class="btn btn-danger btn-sm" href="/karyawan/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
-                    $btn .= '<a href="/karyawan/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';
-                    $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
+                    $btn = '<a class="btn btn-danger btn-sm" href="/karyawan/' . $row->id . '" style="margin-right:5px;"><i class="fe fe-eye"></i></a>';
+                    $btn .= '<a href="/karyawan/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="fe fe-edit"></i></a>';
+                    $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="fe fe-trash-2"></i></button>';
                     return $btn;
                 })
                 ->rawColumns(['action'])
