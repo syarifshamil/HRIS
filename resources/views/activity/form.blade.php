@@ -1,8 +1,17 @@
 <div class="mb-3">
      <label for="user_id" class="form-label">Nama Karyawan<sup class="text-danger">*</sup></label>
      @if (Route::currentRouteName() == 'activity.create')
-          <input type="hidden" name="user_id" id="user_id" value="{{ auth()->user()->id }}">
-          <div class="form-control">{{ auth()->user()->name }}</div>
+          @if(auth()->user()->role === "HRD" || auth()->user()->role === "Manager Divisi")
+               <select name="user_id" id="user_id" class="form-control select2" required>
+                    <option value="" selected disabled>Pilih Karyawan</option>
+                    @foreach ($user as $u)
+                         <option value="{{ $u->id }}">{{ $u->name }} - {{ $u->email }}</option>
+                    @endforeach
+               </select>
+          @else
+               <input type="hidden" name="user_id" id="user_id" value="{{ auth()->user()->id }}">
+               <div class="form-control">{{ auth()->user()->name }}</div>
+          @endif
      @elseif (Route::currentRouteName() == 'activity.edit')
           <div class="form-control">{{ $activity->user->name }}</div>
      @endif

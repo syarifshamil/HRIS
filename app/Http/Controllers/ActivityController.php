@@ -25,9 +25,9 @@ class ActivityController extends Controller
         if ($request->ajax()) {
             return DataTables::of($activity)
                 ->addColumn('action', function ($row) {
-                    $btn = '<a class="btn btn-danger btn-sm" href="/activity/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
-                    $btn .= '<a href="/activity/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-pencil"></i></a>';
-                    $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>';
+                    $btn = '<a class="btn btn-danger btn-sm" href="/activity/' . $row->id . '" style="margin-right:5px;"><i class="fe fe-eye"></i></a>';
+                    $btn .= '<a href="/activity/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="fe fe-edit"></i></a>';
+                    $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="fe fe-trash-2"></i></button>';
                     return $btn;
                 })
                 ->rawColumns(['action'])
@@ -62,7 +62,11 @@ class ActivityController extends Controller
         ]);
 
         $bulan = date('Y-m', strtotime($request->tanggal));
-        $userId = auth()->user()->id;
+        if(auth()->user()->role === "HRD" || auth()->user()->role === "Manager Divisi"){
+            $userId = $request->user_id ?? auth()->user()->id;
+        } else {
+            $userId = auth()->user()->id;
+        }
         $evaluasiKinerja = EvaluasiKinerja::where('user_id', $userId)->where('bulan', $bulan)->first();
 
         if (!$evaluasiKinerja) {
