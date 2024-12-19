@@ -1,36 +1,38 @@
-@extends('layouts.app2')
+@extends('layouts.app3')
 @section('title', 'Pelamar')
 @section('content')
-<div class="col-12 mb-4">
-     <div class="card">
-          <div class="card-header">
-               <h3 class="m-0">DATA PELAMAR</h3>
+<div class="card">
+     <div class="card-header">
+          <h3 class="m-0 pt-2">DATA PELAMAR</h3>
+     </div>
+     <div class="card-body">
+          <div class="d-flex justify-content-between">
+               <div class="d-flex">
+                    <a href="" class="btn btn-danger mr-1" title="Export PDF">
+                         <i class="fe fe-printer" aria-hidden="true"></i>
+                    </a>
+                    <a href="/pelamar/export-excel" class="btn btn-success" title="Export Excel">
+                         <i class="fe fe-file-text" aria-hidden="true"></i>
+                    </a>
+               </div>
           </div>
-          <div class="card-body">
-               <div class="d-flex justify-content-between">
-                    {{-- <a href="{{ route('pelamar.create') }}" class="btn btn-primary">Tambah</a> --}}
-                    <div>
-                         <a href="/pelamar/export-excel" class="btn btn-success mr-1"><i class="fa fa-file-excel" aria-hidden="true"></i></a>
-                    </div>
-               </div>
 
-               <hr>
-               @include('alert')
-               <div class="table-responsive mt-3">
-                    <table class="table table-bordered table-hover" id="tabel-pelamar" width="100%">
-                         <thead>
-                              <tr>
-                                   <th width="10">No</th>
-                                   <th>Nama</th>
-                                   <th>NIK</th>
-                                   <th>Telepon</th>
-                                   <th>Email</th>
-                                   <th>Role</th>
-                                   <th width="110">#</th>
-                              </tr>
-                         </thead>
-                    </table>
-               </div>
+          <hr>
+          @include('alert')
+          <div class="table-responsive mt-3">
+               <table class="table table-bordered table-hover" id="tabel-pelamar" width="100%">
+                    <thead>
+                         <tr>
+                              <th width="10">No</th>
+                              <th>Nama</th>
+                              <th>NIK</th>
+                              <th>Telepon</th>
+                              <th>Email</th>
+                              <th>Role</th>
+                              <th width="110">#</th>
+                         </tr>
+                    </thead>
+               </table>
           </div>
      </div>
 </div>
