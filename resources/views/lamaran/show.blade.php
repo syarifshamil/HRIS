@@ -140,7 +140,7 @@
                          <select name="status" id="status" class="form-control"
                          {{ old('status', isset($lamaran) ? $lamaran->status : '') == 'Approved' ? 'disabled' : 'required' }}
                          @if(!(auth()->check() && (auth()->user()->role === 'HRD' || auth()->user()->role === 'Manager Divisi')))
-                              readonly 
+                              disabled 
                          @endif >
                               <option value="" {{ old('status', isset($lamaran) ? $lamaran->status : '') === 'Applied' ? 'selected' : '' }}>Applied</option>
                               <option value="Processed" {{ old('status', isset($lamaran) ? $lamaran->status : '') == 'Processed' ? 'selected' : '' }}>Processed</option>
