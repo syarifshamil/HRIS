@@ -92,6 +92,8 @@ Route::middleware('auth')->group(function () {
         Route::put('/job/{job}', [App\Http\Controllers\JobController::class, 'update'])->name('job.update');
         Route::delete('/job/{job}', [App\Http\Controllers\JobController::class, 'destroy'])->name('job.destroy');
         
+        Route::get('/lamaran/export/pdf', [App\Http\Controllers\LamaranController::class, 'export_pdf'])->name('lamaran.pdf');
+        Route::get('/lamaran/export/excel', [App\Http\Controllers\LamaranController::class, 'export_excel'])->name('lamaran.excel');
         Route::get('/lamaran/{lamaran}/edit', [App\Http\Controllers\LamaranController::class, 'edit'])->name('lamaran.edit');
         Route::delete('/lamaran/{lamaran}', [App\Http\Controllers\LamaranController::class, 'destroy'])->name('lamaran.destroy');
         

@@ -2,11 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\LamaranExport;
 use App\Models\Job;
+use App\Models\Perusahaan;
 use App\Models\User;
 use App\Models\Lamaran;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
+use Maatwebsite\Excel\Facades\Excel;
 
 class LamaranController extends Controller
 {
@@ -15,13 +20,26 @@ class LamaranController extends Controller
      */
     public function index(Request $request)
     {
-        $l = Lamaran::with('user','job')->orderBy('created_at', 'desc');
+        $lamaran = Lamaran::with('user','job');
         if (auth()->user()->role == 'Karyawan' || auth()->user()->role == 'Pelamar') {
-            $l->where('user_id', auth()->user()->id);
+            $lamaran->where('user_id', auth()->user()->id);
         }
-        $lamaran = $l->get();
+    
+        if ($request->filled('start_date') || $request->filled('end_date')) {
+            $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+            $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        
+            if ($startDate && $endDate) {
+                $lamaran->whereBetween('created_at', [$startDate, $endDate]);
+            } elseif ($startDate) {
+                $lamaran->where('created_at', '>=', $startDate);
+            } elseif ($endDate) {
+                $lamaran->where('created_at', '<=', $endDate);
+            }
+        }
+
         if ($request->ajax()) {
-            return DataTables::of($lamaran)
+            return DataTables::of($lamaran->orderBy('created_at', 'desc'))
                 ->addColumn('action', function ($row) {
                     if(auth()->user()->role === "HRD"){
                         $btn = '<a class="btn btn-danger btn-sm" href="/lamaran/' . $row->id . '" style="margin-right:5px;"><i class="fe fe-eye"></i></a>';
@@ -140,5 +158,46 @@ class LamaranController extends Controller
     {
         $lamaran = Lamaran::findOrFail($id);
         return $lamaran->delete();
+    }
+
+    public function export_excel(Request $request){
+        $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+        $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        $l = Lamaran::with('user','job');
+        if ($startDate && $endDate) {
+            $l->whereBetween('created_at', [$startDate, $endDate]);
+        } elseif ($startDate) {
+            $l->where('created_at', '>=', $startDate);
+        } elseif ($endDate) {
+            $l->where('created_at', '<=', $endDate);
+        }
+        $lamaran = $l->orderBy('created_at', 'desc')->get();
+    
+        $filename = ($startDate || $endDate) ? 'Lamaran ' . ($startDate ? $startDate->format('d-F-Y') : 'NA') . ' - ' . ($endDate ? $endDate->format('d-F-Y') : 'NA') . '.xlsx' : 'Lamaran all.xlsx';
+        return Excel::download(new LamaranExport($lamaran, $startDate, $endDate), $filename);
+    }
+
+    public function export_pdf(Request $request){
+        $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+        $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        $l = lamaran::with('user','job');
+        if ($startDate && $endDate) {
+            $l->whereBetween('created_at', [$startDate, $endDate]);
+        } elseif ($startDate) {
+            $l->where('created_at', '>=', $startDate);
+        } elseif ($endDate) {
+            $l->where('created_at', '<=', $endDate);
+        }
+
+        $data['startDate'] = $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+        $data['endDate'] = $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        $data['lamaran'] = $l->orderBy('created_at', 'desc')->get();
+        $data['perusahaan'] = Perusahaan::first();
+
+        $pdf = Pdf::loadView('lamaran.pdf', $data)
+            ->setPaper('a4', 'potrait');
+
+        $filename = ($startDate || $endDate) ? 'Lamaran ' . ($startDate ? $startDate->format('d-F-Y') : 'NA') . ' - ' . ($endDate ? $endDate->format('d-F-Y') : 'NA') . '.pdf' : 'Lamaran all.pdf';
+        return $pdf->stream($filename);
     }
 }
