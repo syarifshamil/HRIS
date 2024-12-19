@@ -80,17 +80,18 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:Manager Divisi|HRD')->group(function () {
-        Route::get('/job/export/excel', [App\Http\Controllers\JobController::class, 'export_excel'])->name('job.excel');
-
+        
         Route::get('evaluasi-kinerja/{evaluasiKinerja}/edit', [App\Http\Controllers\EvaluasiKinerjaController::class, 'edit'])->name('evaluasi-kinerja.edit');
         Route::put('evaluasi-kinerja/{evaluasiKinerja}', [App\Http\Controllers\EvaluasiKinerjaController::class, 'update'])->name('evaluasi-kinerja.update');
     });
-
+    
     Route::middleware('role:HRD')->group(function () {
+        Route::get('/job/export/excel', [App\Http\Controllers\JobController::class, 'export_excel'])->name('job.excel');
         Route::get('/job/{job}/edit', [App\Http\Controllers\JobController::class, 'edit'])->name('job.edit');
         Route::put('/job/{job}', [App\Http\Controllers\JobController::class, 'update'])->name('job.update');
         Route::delete('/job/{job}', [App\Http\Controllers\JobController::class, 'destroy'])->name('job.destroy');
         
+        Route::get('/lamaran/{lamaran}/edit', [App\Http\Controllers\LamaranController::class, 'edit'])->name('lamaran.edit');
         Route::delete('/lamaran/{lamaran}', [App\Http\Controllers\LamaranController::class, 'destroy'])->name('lamaran.destroy');
         
         Route::post('/kontrak-kerja', [App\Http\Controllers\KontrakKerjaController::class, 'store'])->name('kontrak-kerja.store');

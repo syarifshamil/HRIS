@@ -29,7 +29,7 @@ class JobController extends Controller
                         $btn .= '<a href="/job/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="fe fe-edit"></i></a>';
                         $btn .= '<button type="button" onclick="alert_delete(\'' . $row->id . '\')" class="btn btn-danger btn-sm"><i class="fe fe-trash-2"></i></button>';
                     } else {
-                        $btn = '<a class="btn btn-danger btn-sm" href="/job/' . $row->id . '" style="margin-right:5px;"><i class="bi bi-eye"></i> Show Job</a>';
+                        $btn = '<a class="btn btn-danger btn-sm" href="/job/' . $row->id . '" style="margin-right:5px;"><i class="fe fe-eye"></i> Show Job</a>';
                     }
                     return $btn;
                 })

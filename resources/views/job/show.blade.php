@@ -20,7 +20,7 @@
           <hr>
           <div class="d-flex">
                <a href="/job" class="btn btn-danger mr-2">Kembali</a>
-               @if (auth()->user()->role === "HRD" || auth()->user()->role === "Manager Divisi")
+               @if (auth()->user()->role === "HRD")
                <a href="{{ route('job.edit', $job->id) }}" class="btn btn-warning">Edit</a>
                @else
                     @php

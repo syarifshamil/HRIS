@@ -1,4 +1,4 @@
-<div class="mb-3">
+<div class="form-group mb-3">
      <label for="user_id" class="form-label">Pelamar<sup class="text-danger">*</sup></label>
      @if (isset($lamaran))
           <input type="hidden" name="user_id" value="{{ old('user_id', isset($lamaran) ? $lamaran->user_id : '') }}" class="form-control">
@@ -12,7 +12,7 @@
           </select>
      @endif
 </div>
-<div class="mb-3">
+<div class="form-group mb-3">
      <label for="job_id" class="form-label">Job<sup class="text-danger">*</sup></label>
      @if (isset($lamaran))
           <input type="hidden" name="job_id" value="{{ old('job_id', isset($lamaran) ? $lamaran->job_id : '') }}" class="form-control">
@@ -26,9 +26,9 @@
      </select>
      @endif
 </div>
-<div class="mb-3">
-     <label for="status" class="form-label">Status<sup class="text-danger">*</sup></label>
+<div class="form-group mb-3">
      @if (isset($lamaran))
+          <label for="status" class="form-label">Status<sup class="text-danger">*</sup></label>
           <select name="status" id="status" class="form-control" required>
                <option value="Applied" disabled {{ old('status', $lamaran->status ?? '') === 'Applied' ? 'selected' : '' }}>Applied</option>
                <option value="Processed" {{ old('status', $lamaran->status ?? '') == 'Processed' ? 'selected' : '' }}>Processed</option>
@@ -36,11 +36,11 @@
                <option value="Approved" {{ old('status', $lamaran->status ?? '') == 'Approved' ? 'selected' : '' }}>Approved</option>
           </select>
      @else
-          <input type="text" name="status" id="status" class="form-control" value="Applied" readonly>
+          <input type="hidden" name="status" id="status" class="form-control" value="Applied" readonly>
      @endif
 </div>
 @if (isset($lamaran))
-     <div class="mb-3">
+     <div class="form-group mb-3">
           <label for="keterangan" class="form-label">keterangan<sup class="text-danger">*</sup></label>
           <textarea name="keterangan" class="form-control" id="keterangan" rows="3" required>{{ old('keterangan', isset($lamaran) ? $lamaran->keterangan : '') }}</textarea>
      </div>
