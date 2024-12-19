@@ -1,34 +1,39 @@
-@extends('layouts.app2')
+@extends('layouts.app3')
 @section('title', 'Evaluasi Kinerja')
 @section('content')
-<div class="col-12 mb-4">
-     <div class="card">
-          <div class="card-header">
-               <h3 class="m-0">DATA EVALUASI KINERJA</h3>
-          </div>
-          <div class="card-body">
+<div class="card">
+     <div class="card-header">
+          <h3 class="m-0 pt-2">DATA EVALUASI KINERJA</h3>
+     </div>
+     <div class="card-body">
+          @if (auth()->user()->role === "HRD" || auth()->user()->role === "Manager Divisi")
                <div class="d-flex justify-content-between">
-                    <div>
-                         <a href="/evaluasi-kinerja/export-excel" class="btn btn-success mr-1"><i class="fa fa-file-excel" aria-hidden="true"></i></a>
+                    <div class="d-flex">
+                         <a href="" class="btn btn-danger mr-1" title="Export PDF">
+                              <i class="fe fe-printer" aria-hidden="true"></i>
+                         </a>
+                         <a href="/lamaran/export-excel" class="btn btn-success" title="Export Excel">
+                              <i class="fe fe-file-text" aria-hidden="true"></i>
+                         </a>
                     </div>
                </div>
-
                <hr>
-               @include('alert')
-               <div class="table-responsive mt-3">
-                    <table class="table table-bordered table-hover" id="tabel-evaluasi-kinerja" width="100%">
-                         <thead>
-                              <tr>
-                                   <th width="10">No</th>
-                                   <th>Nama Karyawan</th>
-                                   <th>bulan</th>
-                                   <th>Review</th>
-                                   <th>Nilai</th>
-                                   <th width="120">#</th>
-                              </tr>
-                         </thead>
-                    </table>
-               </div>
+          @endif
+
+          @include('alert')
+          <div class="table-responsive mt-3">
+               <table class="table table-bordered table-hover" id="tabel-evaluasi-kinerja" width="100%">
+                    <thead>
+                         <tr>
+                              <th width="10">No</th>
+                              <th>Nama Karyawan</th>
+                              <th>bulan</th>
+                              <th>Review</th>
+                              <th>Nilai</th>
+                              <th width="120">#</th>
+                         </tr>
+                    </thead>
+               </table>
           </div>
      </div>
 </div>

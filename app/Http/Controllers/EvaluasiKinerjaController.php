@@ -29,10 +29,10 @@ class EvaluasiKinerjaController extends Controller
             })
             ->addColumn('action', function ($row) {
                 if(auth()->user()->role === "HRD" || auth()->user()->role === "Manager Divisi"){
-                    $btn = '<a href="/evaluasi-kinerja/'.$row->id.'"class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-eye"></i></a>';
-                    $btn .= '<a href="/evaluasi-kinerja/' . $row->id . '/edit" class="btn btn-warning btn-sm"><i class="bi bi-pencil"> Review</i></a>';
+                    $btn = '<a href="/evaluasi-kinerja/'.$row->id.'"class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="fe fe-eye"></i></a>';
+                    $btn .= '<a href="/evaluasi-kinerja/' . $row->id . '/edit" class="btn btn-warning btn-sm"><i class="fe fe-edit"> Review</i></a>';
                 } else {
-                    $btn = '<a href="/evaluasi-kinerja/'.$row->id.'"class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="bi bi-eye"></i> Evaluasi</a>';
+                    $btn = '<a href="/evaluasi-kinerja/'.$row->id.'"class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="fe fe-eye"></i> Evaluasi</a>';
                 }
                 return $btn;
             })
