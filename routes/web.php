@@ -102,6 +102,7 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/job/export-excel', [App\Http\Controllers\JobController::class, 'export_excel'])->name('job.export_excel');
         Route::resource('/karyawan', App\Http\Controllers\KaryawanController::class);
+        Route::resource('/calon-karyawan', App\Http\Controllers\CalonKaryawanController::class);
         Route::resource('/pelamar', App\Http\Controllers\PelamarController::class);
         
         Route::get('/setting/hak-akses', [App\Http\Controllers\SettingController::class, 'hak_akses'])->name('akses.index');

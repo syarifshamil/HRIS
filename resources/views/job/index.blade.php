@@ -22,7 +22,7 @@
                     <div class="col-md-10">
                          <form action="" class="d-flex justify-content-end">
                               <div class="d-flex">
-                                   <input type="date" name="start_date" id="start_date" class="form-control mr-4" placeholder="Start Date" style="max-width: 140px;" value="{{ request('start_date') }}" title="Tanggal Awal">
+                                   <input type="date" name="start_date" id="start_date" class="form-control mr-4" placeholder="Start Date" style="max-width: 140px;" value="{{ request('start_date') }}" title="Tanggal Awal" required>
                                    <input type="date" name="end_date" id="end_date" class="form-control" placeholder="End Date" style="max-width: 140px;" value="{{ request('end_date') }}" title="Tanggal Akhir">
                               </div>
                               <div class="d-flex">

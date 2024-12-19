@@ -19,7 +19,7 @@
           <option value="Internship Onsite" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Internship Onsite' ? 'selected' : '' }}>Internship Onsite</option>
           <option value="Fulltime Remote" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Fulltime Remote' ? 'selected' : '' }}>Fulltime Remote</option>
           <option value="Fulltime Onsite" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Fulltime Onsite' ? 'selected' : '' }}>Fulltime Onsite</option>
-          <option value="Parttime" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Parttime' ? 'selected' : '' }}>Parttime</option>
+          <option value="Parttime" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Parttime' ? 'selected' : '' }}>Part Time</option>
           <option value="Freelance" {{ old('jenis', isset($job) ? $job->jenis : '') == 'Freelance' ? 'selected' : '' }}>Freelance</option>
      </select>
 </div>
