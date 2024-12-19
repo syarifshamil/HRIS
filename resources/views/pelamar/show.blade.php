@@ -36,11 +36,6 @@
                                    <td>:</td>
                                    <td>{{ $pelamar->datapribadi->nik }}</td>
                               </tr>
-                              <tr>
-                                   <th>No KK</th>
-                                   <td>:</td>
-                                   <td>{{ $pelamar->datapribadi->no_kk }}</td>
-                              </tr>
                          </table>
                     </div>
                </div>
