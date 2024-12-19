@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Job;
 use App\Exports\JobExport;
+use App\Models\Perusahaan;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Maatwebsite\Excel\Facades\Excel;
@@ -15,12 +18,24 @@ class JobController extends Controller
      */
     public function index(Request $request)
     {
-        if(auth()->user()->role === "Pelamar" || auth()->user()->role === "Karyawan"){
-            $job = Job::where('status', 1)->get();
-        } else {
-            $job = Job::all();
+        $job = Job::query();
+        if (auth()->user()->role !== "HRD") {
+            $job->where('status', 1);
         }
-
+    
+        if ($request->filled('start_date') || $request->filled('end_date')) {
+            $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+            $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        
+            if ($startDate && $endDate) {
+                $job->whereBetween('created_at', [$startDate, $endDate]);
+            } elseif ($startDate) {
+                $job->where('created_at', '>=', $startDate);
+            } elseif ($endDate) {
+                $job->where('created_at', '<=', $endDate);
+            }
+        }
+    
         if ($request->ajax()) {
             return DataTables::of($job)
                 ->addColumn('action', function ($row) {
@@ -37,7 +52,7 @@ class JobController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
-        
+    
         return view('job.index');
     }
 
@@ -129,7 +144,46 @@ class JobController extends Controller
         return $job->delete();
     }
 
-    public function export_excel(){
-        return Excel::download(new JobExport(), 'Job '. date("Y-m-d H:i:s") .'.xlsx');
+    public function export_excel(Request $request){
+        $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+        $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        $jobQuery = Job::query();
+        if ($startDate && $endDate) {
+            $jobQuery->whereBetween('created_at', [$startDate, $endDate]);
+        } elseif ($startDate) {
+            $jobQuery->where('created_at', '>=', $startDate);
+        } elseif ($endDate) {
+            $jobQuery->where('created_at', '<=', $endDate);
+        }
+        $job = $jobQuery->get();
+    
+        return Excel::download(
+            new JobExport($job, $startDate, $endDate), 
+            'Job ' . ($startDate ? $startDate->format('d-F-Y') : 'NA') . ' - ' . ($endDate ? $endDate->format('d-F-Y') : 'NA') . '.xlsx'
+        );
+    }
+
+    public function export_pdf(Request $request){
+        $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+        $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        $jobQuery = Job::query();
+        if ($startDate && $endDate) {
+            $jobQuery->whereBetween('created_at', [$startDate, $endDate]);
+        } elseif ($startDate) {
+            $jobQuery->where('created_at', '>=', $startDate);
+        } elseif ($endDate) {
+            $jobQuery->where('created_at', '<=', $endDate);
+        }
+        $data['startDate'] = $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+        $data['endDate'] = $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        $data['job'] = $jobQuery->get();
+        $data['perusahaan'] = Perusahaan::first();
+
+        $pdf = Pdf::loadView('job.pdf', $data)
+            ->setPaper('a4', 'potrait');
+
+        $filename = 'Job ' . ($startDate ? $startDate->format('d-F-Y') : 'NA') . ' - ' . ($endDate ? $endDate->format('d-F-Y') : 'NA') . '.pdf';
+
+        return $pdf->stream($filename);
     }
 }

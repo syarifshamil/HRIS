@@ -1,5 +1,5 @@
 <tr>
-     <th colspan="5" class="text-center">DATA JOB</th>
+     <th colspan="5" class="text-center">DATA JOB {{ $startDate ?? 'N/A' }} - {{ $endDate ?? 'N/A' }}</th>
 </tr>
 <br>
 <table>
@@ -10,7 +10,10 @@
           <th>Jenis</th>
           <th>Salary Range</th>
           <th>Keterangan</th>
+          <th>Expired Date</th>
           <th>Status</th>
+          <th>created_at</th>
+          <th>updated_at</th>
      </tr>
      @foreach($job as $j)
           <tr>
@@ -20,7 +23,10 @@
                <td>{{ $j->jenis }}</td>
                <td>{{ $j->salary_range }}</td>
                <td>{{ $j->keterangan }}</td>
+               <td>{{ $j->expired_date }}</td>
                <td>{{ $j->status }}</td>
+               <td>{{ $j->created_at }}</td>
+               <td>{{ $j->updated_at }}</td>
           </tr>
      @endforeach
 </table>

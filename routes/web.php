@@ -86,6 +86,7 @@ Route::middleware('auth')->group(function () {
     });
     
     Route::middleware('role:HRD')->group(function () {
+        Route::get('/job/export/pdf', [App\Http\Controllers\JobController::class, 'export_pdf'])->name('job.pdf');
         Route::get('/job/export/excel', [App\Http\Controllers\JobController::class, 'export_excel'])->name('job.excel');
         Route::get('/job/{job}/edit', [App\Http\Controllers\JobController::class, 'edit'])->name('job.edit');
         Route::put('/job/{job}', [App\Http\Controllers\JobController::class, 'update'])->name('job.update');
