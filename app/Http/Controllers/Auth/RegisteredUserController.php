@@ -22,13 +22,7 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        // return view('auth.register');
         return view('auth.r');
-    }
-    public function reg(): View
-    {
-        $data['roles'] = Role::all();
-        return view('auth.reg', $data);
     }
 
     /**
@@ -42,18 +36,54 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            // 'role' => 'required'
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            // 'role' => $request->role,
             'role' => 'Pelamar',
         ]);
 
         $user->assignRole('Pelamar');
+
+        DataPribadi::create([
+            'user_id' => $user->id,
+        ]);
+
+        event(new Registered($user));
+
+        Auth::login($user);
+
+        return redirect(RouteServiceProvider::HOME);
+    }
+
+    public function reg(): View
+    {
+        $data['roles'] = Role::all();
+        return view('auth.reg', $data);
+    }
+    public function hrd_store(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+        ]);
+
+        if (User::where('role', 'HRD')->exists()) {
+            return redirect()->back()->withErrors(['error' => 'HRD sudah ada!']);
+        }
+
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'role' => 'HRD',
+            'keterangan' => 'Tetap',
+        ]);
+
+        $user->assignRole('HRD');
 
         DataPribadi::create([
             'user_id' => $user->id,
