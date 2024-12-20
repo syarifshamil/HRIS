@@ -47,7 +47,7 @@
      </h3>
      <br>
 
-     <table border="1" cellspacing="0">
+     <table border="1" cellspacing="0" class="tabeldata">
           <thead>
                <tr>
                     <th width="10">No</th>
