@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use App\Models\User;
-use App\Models\KontrakKerja;
 use App\Models\Perusahaan;
+use App\Models\KontrakKerja;
 use Illuminate\Http\Request;
-use Yajra\DataTables\DataTables;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Yajra\DataTables\DataTables;
+use App\Exports\KontrakKerjaExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class KontrakKerjaController extends Controller
 {
@@ -16,14 +19,26 @@ class KontrakKerjaController extends Controller
      */
     public function index(Request $request)
     {
-        $kk = KontrakKerja::with('pihakpertama','pihakkedua')->orderBy('created_at', 'desc');
+        $kontrak = KontrakKerja::with('pihakpertama','pihakkedua');
         if (auth()->user()->role !== 'HRD') {
-            $kk->where('pihak_kedua', auth()->user()->id);
+            $kontrak->where('pihak_kedua', auth()->user()->id);
         }
-        $kontrak = $kk->get();
+    
+        if ($request->filled('start_date') || $request->filled('end_date')) {
+            $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+            $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        
+            if ($startDate && $endDate) {
+                $kontrak->whereBetween('created_at', [$startDate, $endDate]);
+            } elseif ($startDate) {
+                $kontrak->where('created_at', '>=', $startDate);
+            } elseif ($endDate) {
+                $kontrak->where('created_at', '<=', $endDate);
+            }
+        }
 
         if ($request->ajax()) {
-            return DataTables::of($kontrak)
+            return DataTables::of($kontrak->orderBy('created_at', 'desc')->get())
                 ->addColumn('action', function ($row) {
                     if(auth()->user()->role === "HRD"){
                         $btn = '<a class="btn btn-danger btn-sm" href="/kontrak-kerja/' . $row->id . '" style="margin-right:5px;"><i class="fe fe-eye"></i></a>';
@@ -142,5 +157,46 @@ class KontrakKerjaController extends Controller
             ->setPaper('a4', 'potrait');
 
         return $pdf->stream('Kontrak_Kerja ' . $data['kk']->pihakkedua->name . ' - ' . $data['kk']->level . '_' . $data['kk']->posisi . '_' . $data['kk']->jenis . '.pdf');
+    }
+
+    public function export_excel(Request $request){
+        $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+        $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        $k = KontrakKerja::with('pihakpertama','pihakkedua');
+        if ($startDate && $endDate) {
+            $k->whereBetween('created_at', [$startDate, $endDate]);
+        } elseif ($startDate) {
+            $k->where('created_at', '>=', $startDate);
+        } elseif ($endDate) {
+            $k->where('created_at', '<=', $endDate);
+        }
+        $kk = $k->orderBy('created_at', 'desc')->get();
+    
+        $filename = ($startDate || $endDate) ? 'Kontrak Kerja ' . ($startDate ? $startDate->format('d-F-Y') : 'NA') . ' - ' . ($endDate ? $endDate->format('d-F-Y') : 'NA') . '.xlsx' : 'Kontrak Kerja all.xlsx';
+        return Excel::download(new KontrakKerjaExport($kk, $startDate, $endDate), $filename);
+    }
+
+    public function export_pdf(Request $request){
+        $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+        $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        $k = KontrakKerja::with('pihakpertama','pihakkedua');
+        if ($startDate && $endDate) {
+            $k->whereBetween('created_at', [$startDate, $endDate]);
+        } elseif ($startDate) {
+            $k->where('created_at', '>=', $startDate);
+        } elseif ($endDate) {
+            $k->where('created_at', '<=', $endDate);
+        }
+
+        $data['startDate'] = $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+        $data['endDate'] = $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        $data['kk'] = $k->orderBy('created_at', 'desc')->get();
+        $data['perusahaan'] = Perusahaan::first();
+
+        $pdf = Pdf::loadView('kontrak-kerja.pdf', $data)
+            ->setPaper('a4', 'potrait');
+
+        $filename = ($startDate || $endDate) ? 'Kontrak Kerja ' . ($startDate ? $startDate->format('d-F-Y') : 'NA') . ' - ' . ($endDate ? $endDate->format('d-F-Y') : 'NA') . '.pdf' : 'Kontrak Kerja all.pdf';
+        return $pdf->stream($filename);
     }
 }

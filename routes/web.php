@@ -97,6 +97,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/lamaran/{lamaran}/edit', [App\Http\Controllers\LamaranController::class, 'edit'])->name('lamaran.edit');
         Route::delete('/lamaran/{lamaran}', [App\Http\Controllers\LamaranController::class, 'destroy'])->name('lamaran.destroy');
         
+        Route::get('/kontrak-kerja/export/pdf', [App\Http\Controllers\KontrakKerjaController::class, 'export_pdf'])->name('kontrak-kerja.pdf');
+        Route::get('/kontrak-kerja/export/excel', [App\Http\Controllers\KontrakKerjaController::class, 'export_excel'])->name('kontrak-kerja.excel');
         Route::post('/kontrak-kerja', [App\Http\Controllers\KontrakKerjaController::class, 'store'])->name('kontrak-kerja.store');
         Route::get('/kontrak-kerja/{kontrakKerja}/edit', [App\Http\Controllers\KontrakKerjaController::class, 'edit'])->name('kontrak-kerja.edit');
         Route::put('/kontrak-kerja/{kontrakKerja}', [App\Http\Controllers\KontrakKerjaController::class, 'update'])->name('kontrak-kerja.update');
