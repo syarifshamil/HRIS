@@ -109,6 +109,7 @@ class KaryawanController extends Controller
             'tanggal_lahir' => 'required',
             'gender' => 'required',
             'alamat' => 'required',
+            'keterangan' => 'required',
         ]);
 
         $dataUser = [

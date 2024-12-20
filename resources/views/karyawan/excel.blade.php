@@ -6,8 +6,8 @@
      <tr>
           <th>No</th>
           <th>Nama</th>
-          <th>Email</th>
           <th>Telepon</th>
+          <th>Email</th>
           <th>Role</th>
           <th>Keterangan</th>
           <th>NIK</th>
