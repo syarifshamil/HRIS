@@ -2,11 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Activity;
+use App\Models\Perusahaan;
 use Illuminate\Http\Request;
+use App\Exports\EvaluasiExport;
 use App\Models\EvaluasiKinerja;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Yajra\DataTables\DataTables;
+use Maatwebsite\Excel\Facades\Excel;
 
 class EvaluasiKinerjaController extends Controller
 {
@@ -15,17 +20,21 @@ class EvaluasiKinerjaController extends Controller
      */
     public function index(Request $request)
     {
-        $ek = EvaluasiKinerja::with(['user', 'reviewedby'])->orderBy('bulan', 'desc');
+        $ek = EvaluasiKinerja::with(['user', 'reviewedby']);
         if (auth()->user()->role == 'Karyawan') {
             $ek->where('user_id', auth()->user()->id);
         }
-        $evaluasi = $ek->get();
+
+        if ($request->filled('filter_bulan')) {
+            $filterBulan = $request->input('filter_bulan');
+            $ek->where('bulan', $filterBulan);
+        }
 
         if ($request->ajax()) {
-            return DataTables::of($evaluasi)
+            return DataTables::of($ek->orderBy('bulan', 'desc')->get())
             ->addIndexColumn()
             ->editColumn('bulan', function ($row) {
-                return \Carbon\Carbon::createFromFormat('Y-m', $row['bulan'])->format('F Y');
+                return Carbon::createFromFormat('Y-m', $row->bulan)->translatedFormat('F Y');
             })
             ->addColumn('action', function ($row) {
                 if(auth()->user()->role === "HRD" || auth()->user()->role === "Manager Divisi"){
@@ -79,6 +88,52 @@ class EvaluasiKinerjaController extends Controller
         $evaluasi->update($request->all());
 
         return redirect(route('evaluasi-kinerja.index'))->with('message','Berhasil review kinerja.');
+    }
+
+    public function export_excel(Request $request){
+        $filterBulan = $request->filled('filter_bulan') ? $request->input('filter_bulan') : null;
+        $ek = EvaluasiKinerja::with(['user', 'reviewedby']);
+        if (auth()->user()->role == 'Karyawan') {
+            $ek->where('user_id', auth()->user()->id);
+        }
+
+        if ($request->filled('filter_bulan')) {
+            $filterBulan = $request->input('filter_bulan');
+            $ek->where('bulan', $filterBulan);
+        }
+
+        $evaluasi = $ek->orderBy('bulan', 'desc')->get();
+    
+        $filename = ($filterBulan) ? 'Evaluasi Kinerja ' . Carbon::createFromFormat('Y-m', $filterBulan)->format('F-Y') . '.xlsx' : 'Evaluasi Kinerja all.xlsx';
+        return Excel::download(new EvaluasiExport($evaluasi, $filterBulan), $filename);
+    }
+
+    public function export_pdf(Request $request){
+        $filterBulan = $request->filled('filter_bulan') ? $request->input('filter_bulan') : null;
+        $ek = EvaluasiKinerja::with(['user', 'reviewedby']);
+        if (auth()->user()->role == 'Karyawan') {
+            $ek->where('user_id', auth()->user()->id);
+        }
+
+        if ($request->filled('filter_bulan')) {
+            $ek->where('bulan', $filterBulan);
+        }
+
+        $data['filterBulan'] = $filterBulan;
+        $data['evaluasi'] = $ek->orderBy('bulan', 'desc')->get();
+        $data['perusahaan'] = Perusahaan::first();
+
+        $pdf = Pdf::loadView('evaluasi-kinerja.pdf', $data)
+            ->setPaper('a4', 'potrait');
+
+        if ($filterBulan) {
+            $filterBulanFormatted = Carbon::createFromFormat('Y-m', $filterBulan)->format('F Y');
+            $filename = 'Evaluasi Kinerja ' . $filterBulanFormatted . '.pdf';
+        } else {
+            $filename = 'Evaluasi Kinerja all.pdf';
+        }
+        
+            return $pdf->stream($filename);
     }
 
 }

@@ -82,7 +82,8 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:Manager Divisi|HRD')->group(function () {
-        
+        Route::get('/evaluasi-kinerja/export/pdf', [App\Http\Controllers\EvaluasiKinerjaController::class, 'export_pdf'])->name('evaluasi-kinerja.pdf');
+        Route::get('/evaluasi-kinerja/export/excel', [App\Http\Controllers\EvaluasiKinerjaController::class, 'export_excel'])->name('evaluasi-kinerja.excel');
         Route::get('evaluasi-kinerja/{evaluasiKinerja}/edit', [App\Http\Controllers\EvaluasiKinerjaController::class, 'edit'])->name('evaluasi-kinerja.edit');
         Route::put('evaluasi-kinerja/{evaluasiKinerja}', [App\Http\Controllers\EvaluasiKinerjaController::class, 'update'])->name('evaluasi-kinerja.update');
     });
