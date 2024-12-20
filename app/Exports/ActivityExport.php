@@ -37,14 +37,14 @@ class ActivityExport implements FromView, ShouldAutoSize, WithEvents
         $jmlData = $this->activity->count() + 3;
         return [
             AfterSheet::class    => function (AfterSheet $event) use ($jmlData) {
-                $cellRange = 'A3:M3';
+                $cellRange = 'A3:K3';
                 $event->sheet->getDelegate()->getStyle($cellRange)->getFont()->setSize(10)->setBold(true);
 
                 $event->sheet->getDelegate()->getStyle($cellRange)->getFill()
                     ->setFillType(Fill::FILL_SOLID)
                     ->setStartColor(new \PhpOffice\PhpSpreadsheet\Style\Color('ADFF2F'));
 
-                $event->sheet->getStyle('A3:M' . $jmlData)->applyFromArray([
+                $event->sheet->getStyle('A3:K' . $jmlData)->applyFromArray([
                     'borders' => [
                         'allBorders' => [
                             'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
