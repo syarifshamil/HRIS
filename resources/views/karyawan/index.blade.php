@@ -7,11 +7,9 @@
      </div>
      <div class="card-body">
           <div class="d-flex justify-content-between">
+               <a href="{{ route('karyawan.create') }}" class="btn btn-primary mr-3">Tambah</a>
                <div class="d-flex">
-                    <a href="" class="btn btn-danger mr-1" title="Export PDF">
-                         <i class="fe fe-printer" aria-hidden="true"></i>
-                    </a>
-                    <a href="/karyawan/export-excel" class="btn btn-success" title="Export Excel">
+                    <a href="{{ route('karyawan.excel') }}" class="btn btn-success" title="Export Excel">
                          <i class="fe fe-file-text" aria-hidden="true"></i>
                     </a>
                </div>

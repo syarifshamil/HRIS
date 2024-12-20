@@ -12,13 +12,23 @@
      </select>
 </div>
 <div class="mb-3">
+     <label for="keterangan" class="form-label">Keterangan<sup class="text-danger">*</sup></label>
+     <select name="keterangan" id="keterangan" class="form-control" required>
+          <option value="" disabled selected>Pilih keterangan</option>
+          <option value="Kontrak" {{ old('keterangan', isset($karyawan) ? $karyawan->keterangan : '') == 'Kontrak' ? 'selected' : '' }}>Kontrak</option>
+          <option value="Tetap" {{ old('keterangan', isset($karyawan) ? $karyawan->keterangan : '') == 'Tetap' ? 'selected' : '' }}>Tetap</option>
+     </select>
+</div>
+<div class="mb-3">
      <label for="email" class="form-label">Email<sup class="text-danger">*</sup></label>
      <input type="email" name="email" class="form-control" id="email" value="{{ old('email', isset($karyawan) ? $karyawan->email : '') }}" aria-describedby="emailHelp" required>
 </div>
+@if(Request::is('*/create'))
 <div class="mb-3">
      <label for="password" class="form-label">Password<sup class="text-danger">*</sup></label>
-     <input type="password" name="password" class="form-control" id="password">
+     <input type="password" name="password" class="form-control" id="password" required>
 </div>
+@endif
 <div class="mb-3">
      <label for="telepon" class="form-label">Telepon<sup class="text-danger">*</sup></label>
      <input type="number" name="telepon" class="form-control" id="telepon" value="{{ old('telepon', isset($karyawan) ? $karyawan->dataPribadi->telepon : '') }}" required>

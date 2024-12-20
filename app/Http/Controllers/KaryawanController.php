@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\KaryawanExport;
 use App\Models\User;
 use App\Models\DataPribadi;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Hash;
+use Maatwebsite\Excel\Facades\Excel;
 
 class KaryawanController extends Controller
 {
@@ -15,7 +17,10 @@ class KaryawanController extends Controller
      */
     public function index(Request $request)
     {
-        $karyawan = User::with('datapribadi')->whereNot('role', 'Pelamar')->whereIn('keterangan', ['Kontrak', 'Tetap']);
+        $karyawan = User::with('datapribadi')
+            ->where('status', 1)
+            ->whereNot('role', 'Pelamar')
+            ->whereIn('keterangan', ['Kontrak', 'Tetap']);
         if ($request->ajax()) {
             return DataTables::of($karyawan->get())
                 ->addColumn('action', function ($row) {
@@ -47,6 +52,8 @@ class KaryawanController extends Controller
     {
         $request->validate([
             'name' => 'required',
+            'role' => 'required',
+            'keterangan' => 'required',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:8',
             'telepon' => 'required',
@@ -131,5 +138,15 @@ class KaryawanController extends Controller
     {
         $karyawan = User::findOrFind($id);
         return $karyawan->delete();
+    }
+
+    public function export_excel(){
+        $karyawan = User::with('datapribadi')
+            ->where('status', 1)
+            ->whereNot('role', 'Pelamar')
+            ->whereIn('keterangan', ['Kontrak', 'Tetap'])
+            ->orderBy('role','asc')->get();
+        $filename = 'Karyawan.xlsx';
+        return Excel::download(new KaryawanExport($karyawan), $filename);
     }
 }

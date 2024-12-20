@@ -107,7 +107,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/kontrak-kerja/{kontrakKerja}', [App\Http\Controllers\KontrakKerjaController::class, 'update'])->name('kontrak-kerja.update');
         Route::delete('/kontrak-kerja/{kontrakKerja}', [App\Http\Controllers\KontrakKerjaController::class, 'destroy'])->name('kontrak-kerja.destroy');
 
-        Route::get('/job/export-excel', [App\Http\Controllers\JobController::class, 'export_excel'])->name('job.export_excel');
+        Route::get('/karyawan/export/excel', [App\Http\Controllers\KaryawanController::class, 'export_excel'])->name('karyawan.excel');
         Route::resource('/karyawan', App\Http\Controllers\KaryawanController::class);
         Route::resource('/calon-karyawan', App\Http\Controllers\CalonKaryawanController::class);
         Route::resource('/pelamar', App\Http\Controllers\PelamarController::class);
