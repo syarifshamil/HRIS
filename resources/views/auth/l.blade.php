@@ -165,7 +165,7 @@
                     </div>
                     @if ($errors->any())
                          <div style="color:red;">
-                              <span>Credential anda tidak valid!</span>
+                              <span>Credential tidak valid!</span>
                          </div>
                     @endif
                     <div class="forget">
