@@ -74,6 +74,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/kontrak-kerja/{kontrakKerja}', [App\Http\Controllers\KontrakKerjaController::class, 'show'])->name('kontrak-kerja.show');
         Route::get('/file-kontrak/{id}', [App\Http\Controllers\KontrakKerjaController::class, 'file_kontrak'])->name('kontrak-kerja.file');
 
+        Route::get('/activity/export/pdf', [App\Http\Controllers\ActivityController::class, 'export_pdf'])->name('activity.pdf');
+        Route::get('/activity/export/excel', [App\Http\Controllers\ActivityController::class, 'export_excel'])->name('activity.excel');
         Route::resource('/activity', App\Http\Controllers\ActivityController::class);
         Route::get('evaluasi-kinerja', [App\Http\Controllers\EvaluasiKinerjaController::class, 'index'])->name('evaluasi-kinerja.index');
         Route::get('evaluasi-kinerja/{evaluasiKinerja}', [App\Http\Controllers\EvaluasiKinerjaController::class, 'show'])->name('evaluasi-kinerja.show');

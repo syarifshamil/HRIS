@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\ActivityExport;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Activity;
 use Illuminate\Http\Request;
 use App\Models\EvaluasiKinerja;
+use App\Models\Perusahaan;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Maatwebsite\Excel\Facades\Excel;
 use Yajra\DataTables\DataTables;
 
 class ActivityController extends Controller
@@ -16,14 +20,26 @@ class ActivityController extends Controller
      */
     public function index(Request $request)
     {
-        $a = Activity::with('user','approvedby')->orderBy('tanggal', 'desc');
+        $activity = Activity::with('user','approvedby');
         if (auth()->user()->role == 'Karyawan') {
-            $a->where('user_id', auth()->user()->id);
+            $activity->where('user_id', auth()->user()->id);
         }
-        $activity = $a->get();
+    
+        if ($request->filled('start_date') || $request->filled('end_date')) {
+            $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+            $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        
+            if ($startDate && $endDate) {
+                $activity->whereBetween('tanggal', [$startDate, $endDate]);
+            } elseif ($startDate) {
+                $activity->where('tanggal', '>=', $startDate);
+            } elseif ($endDate) {
+                $activity->where('tanggal', '<=', $endDate);
+            }
+        }
 
         if ($request->ajax()) {
-            return DataTables::of($activity)
+            return DataTables::of($activity->orderBy('tanggal', 'desc'))
                 ->addColumn('action', function ($row) {
                     $btn = '<a class="btn btn-danger btn-sm" href="/activity/' . $row->id . '" style="margin-right:5px;"><i class="fe fe-eye"></i></a>';
                     $btn .= '<a href="/activity/' . $row->id . '/edit" class="btn btn-danger btn-sm" style="margin-right:5px;"><i class="fe fe-edit"></i></a>';
@@ -142,5 +158,53 @@ class ActivityController extends Controller
     {
         $activity = Activity::findOrFail($id);
         return $activity->delete();
+    }
+
+    public function export_excel(Request $request){
+        $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+        $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        $a = Activity::with('user','approvedby');
+        if (auth()->user()->role == 'Karyawan') {
+            $a->where('user_id', auth()->user()->id);
+        }
+        
+        if ($startDate && $endDate) {
+            $a->whereBetween('tanggal', [$startDate, $endDate]);
+        } elseif ($startDate) {
+            $a->where('tanggal', '>=', $startDate);
+        } elseif ($endDate) {
+            $a->where('tanggal', '<=', $endDate);
+        }
+        $activity = $a->orderBy('tanggal', 'desc')->get();
+    
+        $filename = ($startDate || $endDate) ? 'Activity ' . ($startDate ? $startDate->format('d-F-Y') : 'NA') . ' - ' . ($endDate ? $endDate->format('d-F-Y') : 'NA') . '.xlsx' : 'Activity all.xlsx';
+        return Excel::download(new ActivityExport($activity, $startDate, $endDate), $filename);
+    }
+
+    public function export_pdf(Request $request){
+        $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+        $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        $a = Activity::with('user','approvedby');
+        if (auth()->user()->role == 'Karyawan') {
+            $a->where('user_id', auth()->user()->id);
+        }
+        if ($startDate && $endDate) {
+            $a->whereBetween('tanggal', [$startDate, $endDate]);
+        } elseif ($startDate) {
+            $a->where('tanggal', '>=', $startDate);
+        } elseif ($endDate) {
+            $a->where('tanggal', '<=', $endDate);
+        }
+
+        $data['startDate'] = $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
+        $data['endDate'] = $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
+        $data['activity'] = $a->orderBy('tanggal', 'desc')->get();
+        $data['perusahaan'] = Perusahaan::first();
+
+        $pdf = Pdf::loadView('activity.pdf', $data)
+            ->setPaper('a4', 'potrait');
+
+        $filename = ($startDate || $endDate) ? 'Activity ' . ($startDate ? $startDate->format('d-F-Y') : 'NA') . ' - ' . ($endDate ? $endDate->format('d-F-Y') : 'NA') . '.pdf' : 'Activity all.pdf';
+        return $pdf->stream($filename);
     }
 }
