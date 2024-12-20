@@ -112,6 +112,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('/calon-karyawan', App\Http\Controllers\CalonKaryawanController::class);
         Route::resource('/pelamar', App\Http\Controllers\PelamarController::class);
         
+        Route::get('/hak-akses/export/pdf', [App\Http\Controllers\SettingController::class, 'export_pdf'])->name('hak-akses.pdf');
+        Route::get('/hak-akses/export/excel', [App\Http\Controllers\SettingController::class, 'akses_excel'])->name('hak-akses.excel');
         Route::get('/setting/hak-akses', [App\Http\Controllers\SettingController::class, 'hak_akses'])->name('akses.index');
         Route::get('/setting/hak-akses/{id}/edit', [App\Http\Controllers\SettingController::class, 'edit_akses'])->name('akses.edit');
         Route::put('/setting/hak-akses/{id}', [App\Http\Controllers\SettingController::class, 'update_akses'])->name('akses.update');

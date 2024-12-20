@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\HakAksesExport;
 use App\Models\User;
 use App\Models\Perusahaan;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Storage;
+use Maatwebsite\Excel\Facades\Excel;
 
 class SettingController extends Controller
 {
@@ -47,6 +51,21 @@ class SettingController extends Controller
     public function show_akses($id){
         $data['user'] = User::findOrFail($id);
         return view('set.show-akses', $data);
+    }
+
+    public function akses_excel(){
+        $akses = User::orderBy('role','asc')->get();
+        $filename = 'Hak Akses.xlsx';
+        return Excel::download(new HakAksesExport($akses), $filename);
+    }
+
+    public function export_pdf(Request $request){
+        $data['akses'] = User::orderBy('role','asc')->get();;
+        $data['perusahaan'] = Perusahaan::first();
+
+        $pdf = Pdf::loadView('set.akses-pdf', $data)
+            ->setPaper('a4', 'potrait');
+        return $pdf->stream('Hak Akses.pdf');
     }
 
     public function perusahaan(){

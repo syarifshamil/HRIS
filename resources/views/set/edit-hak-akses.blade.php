@@ -37,6 +37,14 @@
                          <option value="Pelamar" {{ old('role', isset($user) ? $user->role : '') == 'Pelamar' ? 'selected' : '' }}>Pelamar</option>
                     </select>
                </div>
+               <div class="mb-3">
+                    <label for="status" class="form-label">Status<sup class="text-danger">*</sup></label>
+                    <select name="status" id="status" class="form-control" required>
+                         <option value="" disabled selected>Pilih status</option>
+                         <option value="1" {{ old('status', isset($user) ? $user->status : '') == '1' ? 'selected' : '' }}>Aktif</option>
+                         <option value="0" {{ old('status', isset($user) ? $user->status : '') == '0' ? 'selected' : '' }}>Non Aktif</option>
+                    </select>
+               </div>
 
                <hr>
                <div class="d-flex">

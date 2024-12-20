@@ -8,10 +8,10 @@
      <div class="card-body">
           <div class="d-flex justify-content-between">
                <div class="d-flex">
-                    <a href="" class="btn btn-danger mr-1" title="Export PDF">
+                    <a href="{{ route('hak-akses.pdf') }}" class="btn btn-danger mr-1" target="_blank" title="Export PDF">
                          <i class="fe fe-printer" aria-hidden="true"></i>
                     </a>
-                    <a href="/hak-akses/export-excel" class="btn btn-success" title="Export Excel">
+                    <a href="{{ route('hak-akses.excel') }}" class="btn btn-success" title="Export Excel">
                          <i class="fe fe-file-text" aria-hidden="true"></i>
                     </a>
                </div>
@@ -26,6 +26,7 @@
                               <th>Nama Karyawan</th>
                               <th>Email</th>
                               <th>Akses Role</th>
+                              <th width="40">Status</th>
                               <th width="75">#</th>
                          </tr>
                     </thead>
@@ -47,6 +48,15 @@
                     { data: 'name', name: 'name' },
                     { data: 'email', name: 'email' },
                     { data: 'role', name: 'role' },
+                    {
+                         data: 'status',
+                         name: 'status',
+                         render: function(data, type, row) {
+                              return data == 1 ? 
+                                   '<span class="badge badge-success" style="display: block; text-align: center;">Aktif</span>' : 
+                                   '<span class="badge badge-danger" style="display: block; text-align: center;">Non Aktif</span>';
+                         }
+                    },
                     { data: 'action', name: 'action', orderable: false, searchable: false }
                ]
           });
