@@ -51,15 +51,18 @@
                @include('layouts.navbar3')
                {{-- sidebar --}}
                @include('layouts.sidebar3')
+               {{-- content --}}
                <main role="main" class="main-content">
                     <div class="container-fluid">
                          <div class="row justify-content-center">
-                              <div class="col-12 mt-3 mb-4">
+                              <div class="col-12 mt-3 mb-3">
                                    @yield('content')
                               </div>
                          </div>
                     </div>
                </main>
+               {{-- footer --}}
+               @include('layouts.footer3')
           </div>
 
           <script src="{{ asset('/dark/js/jquery.min.js') }}"></script>
