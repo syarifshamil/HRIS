@@ -27,7 +27,7 @@
                               </div>
                               <div class="d-flex">
                                    <button type="submit" id="filter" class="btn btn-primary mr-1 ml-2" title="Filter"><i class="fe fe-search"></i></button>
-                                   <a href="/lamaran" type="button" class="btn btn-secondary" id="reset" title="Reset"><i class="fe fe-refresh-ccw"></i></a>
+                                   <a href="/kontrak-kerja" type="button" class="btn btn-secondary" id="reset" title="Reset"><i class="fe fe-refresh-ccw"></i></a>
                               </div>
                          </form>
                     </div>
