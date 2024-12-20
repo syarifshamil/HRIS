@@ -180,7 +180,7 @@ class LamaranController extends Controller
     public function export_pdf(Request $request){
         $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : null;
         $endDate = $request->filled('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : null;
-        $l = lamaran::with('user','job');
+        $l = Lamaran::with('user','job');
         if ($startDate && $endDate) {
             $l->whereBetween('created_at', [$startDate, $endDate]);
         } elseif ($startDate) {
