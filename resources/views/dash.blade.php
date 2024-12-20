@@ -71,7 +71,7 @@
                     curve: 'smooth'
                },
                title: {
-                    text: 'Data Lamaran per tanggal',
+                    text: 'Chart Lamaran per tanggal',
                     align: 'left',
                     style: {
                          fontSize: '12px',
