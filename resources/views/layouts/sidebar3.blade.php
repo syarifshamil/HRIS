@@ -11,8 +11,8 @@
           <ul class="navbar-nav flex-fill w-100 mb-2">
                <li class="nav-item w-100 {{ request()->is('dashboard') ? 'active' : '' }}">
                     <a class="nav-link" href="/dashboard">
-                         <i class="fe fe-globe fe-16"></i>
-                         <span class="ml-3 item-home">Dashboard</span>
+                         <i class="fe fe-home fe-16"></i>
+                         <span class="ml-3 item-text">Dashboard</span>
                     </a>
                </li>
           </ul>

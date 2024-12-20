@@ -14,20 +14,30 @@
                          <span class="fe fe-award text-success fe-12"></span>
                     </div>
                     <div class="col-6 col-lg-2 text-center py-4">
-                         <p class="mb-1 small text-muted">Pelamar</p>
-                         <span class="h3">{{ $pelamar ?? 0 }}</span><br />
-                         <span class="fe fe-user-plus text-success fe-12"></span>
+                         <p class="mb-1 small text-muted">Lamaran</p>
+                         <span class="h3">{{ $total_lamaran ?? 0 }}</span><br />
+                         <span class="fe fe-mail text-success fe-12"></span>
                     </div>
-                    <div class="col-6 col-lg-2 text-center py-4">
-                         <p class="mb-1 small text-muted">Calon Karyawan</p>
-                         <span class="h3">{{ $calon_karyawan ?? 0 }}</span><br />
-                         <span class="fe fe-user-check text-success fe-12"></span>
-                    </div>
-                    <div class="col-6 col-lg-2 text-center py-4">
-                         <p class="mb-1 small text-muted">Karyawan</p>
-                         <span class="h3">{{ $karyawan ?? 0 }}</span><br />
-                         <span class="fe fe-users text-success fe-12"></span>
-                    </div>
+                    @if (auth()->user()->role !== "Pelamar")
+                         <div class="col-6 col-lg-2 text-center py-4">
+                              <p class="mb-1 small text-muted">Evaluasi Kinerja</p>
+                              <span class="h3">{{ number_format($kinerja, 1, ',', '') }} <sub>/100</sub></span><br />
+                              <span class="fe fe-settings text-success fe-12"></span>
+                         </div>
+                         @if (auth()->user()->role === "HRD")
+                              <div class="col-6 col-lg-2 text-center py-4">
+                                   <p class="mb-1 small text-muted">Karyawan</p>
+                                   <span class="h3">{{ $karyawan ?? 0 }}</span><br />
+                                   <span class="fe fe-users text-success fe-12"></span>
+                              </div>
+                              @else
+                              <div class="col-6 col-lg-2 text-center py-4">
+                                   <p class="mb-1 small text-muted">Done Activity</p>
+                                   <span class="h3">{{ $done_activity ?? 0 }}</span><br />
+                                   <span class="fe fe-users text-success fe-12"></span>
+                              </div>
+                         @endif
+                    @endif
                </div>
                <div class="chartbox mr-4">
                     <div id="lamaranChart"></div>
@@ -123,7 +133,7 @@
           chart.render();
      });
 </script>
-
+@if (auth()->user()->role !== "Pelamar")
 <div class="row">
      <div class="col-md-12 col-lg-4 mb-4">
           <div class="card shadow mb-4">
@@ -204,5 +214,5 @@
           chart.render();
      });
 </script>
-
+@endif
 @endsection
