@@ -6,17 +6,6 @@
           <h3 class="m-0 pt-2">DATA ACTIVITY</h3>
      </div>
      <div class="card-body">
-          {{-- <div class="d-flex justify-content-between">
-               <a href="{{ route('activity.create') }}" class="btn btn-primary">Tambah</a>
-               <div class="d-flex">
-                    <a href="" class="btn btn-danger mr-1" title="Export PDF">
-                         <i class="fe fe-printer" aria-hidden="true"></i>
-                    </a>
-                    <a href="" class="btn btn-success mr-1" title="Export Excel">
-                         <i class="fe fe-file-text" aria-hidden="true"></i>
-                    </a>
-               </div>
-          </div> --}}
           <div class="row align-items-center mb-3">
                <div class="col-md-2 mb-2 mb-md-0 d-flex justify-content-between">
                     <a href="{{ route('activity.create') }}" class="btn btn-primary mr-3">Tambah</a>
