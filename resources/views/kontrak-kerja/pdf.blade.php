@@ -16,6 +16,10 @@
           }
           table {
                width: 100%;
+               font-size: 0.8rem;
+          }
+          .tabeldata {
+               width: 100%;
                font-size: 0.6rem;
           }
           table tbody tr td {
