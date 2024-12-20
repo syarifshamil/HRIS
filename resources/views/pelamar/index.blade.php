@@ -8,10 +8,7 @@
      <div class="card-body">
           <div class="d-flex justify-content-between">
                <div class="d-flex">
-                    <a href="" class="btn btn-danger mr-1" title="Export PDF">
-                         <i class="fe fe-printer" aria-hidden="true"></i>
-                    </a>
-                    <a href="/pelamar/export-excel" class="btn btn-success" title="Export Excel">
+                    <a href="{{ route('pelamar.excel') }}" class="btn btn-success" title="Export Excel">
                          <i class="fe fe-file-text" aria-hidden="true"></i>
                     </a>
                </div>

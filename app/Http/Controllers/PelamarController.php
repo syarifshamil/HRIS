@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\PelamarExport;
 use App\Models\User;
 use App\Models\DataPribadi;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Hash;
+use Maatwebsite\Excel\Facades\Excel;
 
 class PelamarController extends Controller
 {
@@ -15,7 +17,7 @@ class PelamarController extends Controller
      */
     public function index(Request $request)
     {
-        $karyawan = User::with('datapribadi')->where('role', 'Pelamar');
+        $karyawan = User::with('datapribadi')->where('role', 'Pelamar')->where('status', 1);
         if ($request->ajax()) {
             return DataTables::of($karyawan->get())
                 ->addColumn('action', function ($row) {
@@ -131,5 +133,12 @@ class PelamarController extends Controller
     {
         $pelamar = User::findOrFind($id);
         return $pelamar->delete();
+    }
+
+    public function export_excel(){
+        $pelamar = User::with('datapribadi')->where('role', 'Pelamar')->where('status', 1)
+            ->orderBy('created_at','asc')->get();
+        $filename = 'Pelamar.xlsx';
+        return Excel::download(new PelamarExport($pelamar), $filename);
     }
 }
