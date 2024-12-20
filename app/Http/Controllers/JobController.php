@@ -37,7 +37,7 @@ class JobController extends Controller
         }
     
         if ($request->ajax()) {
-            return DataTables::of($job)
+            return DataTables::of($job->orderBy('created_at','desc')->get())
                 ->addColumn('action', function ($row) {
                     if(auth()->user()->role === "HRD"){
                         $btn = '<a class="btn btn-danger btn-sm" href="/job/' . $row->id . '" style="margin-right:5px;"><i class="fe fe-eye"></i></a>';
@@ -52,8 +52,22 @@ class JobController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
+
+        if ($request->filled('jenis')) {
+            $job->where('jenis', $request->jenis);
+        }
+        
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $job->where(function ($q) use ($search) {
+                $q->where('level', 'like', '%' . $search . '%')
+                    ->orWhere('posisi', 'like', '%' . $search . '%')
+                    ->orWhere('jenis', 'like', '%' . $search . '%');
+            });
+        }
+        $data['job'] = $job->orderBy('created_at','desc')->get();
     
-        return view('job.index');
+        return view('job.index', $data);
     }
 
     /**

@@ -1,12 +1,12 @@
 @extends('layouts.app3')
 @section('title', 'Job')
 @section('content')
-<div class="card">
-     <div class="card-header">
-          <h3 class="m-0 pt-2">DATA JOB</h3>
-     </div>
-     <div class="card-body">
-          @if (auth()->user()->role === "HRD")
+@if (auth()->user()->role === "HRD")
+     <div class="card">
+          <div class="card-header">
+               <h3 class="m-0 pt-2">DATA JOB</h3>
+          </div>
+          <div class="card-body">
                <div class="row align-items-center mb-3">
                     <div class="col-md-2 mb-2 mb-md-0 d-flex justify-content-between">
                          <a href="{{ route('job.create') }}" class="btn btn-primary mr-3">Tambah</a>
@@ -33,24 +33,99 @@
                     </div>
                </div>
                <hr>
-          @endif
-          @include('alert')
-          <div class="table-responsive mt-3">
-               <table class="table datatables table-hover" id="tabel-job" width="100%">
-                    <thead>
-                         <tr>
-                              <th width="10">No</th>
-                              <th>Level</th>
-                              <th>Posisi</th>
-                              <th>Jenis</th>
-                              <th width="50">Status</th>
-                              <th width="100">#</th>
-                         </tr>
-                    </thead>
-               </table>
+               @include('alert')
+               <div class="table-responsive mt-3">
+                    <table class="table datatables table-hover" id="tabel-job" width="100%">
+                         <thead>
+                              <tr>
+                                   <th width="10">No</th>
+                                   <th>Level</th>
+                                   <th>Posisi</th>
+                                   <th>Jenis</th>
+                                   <th width="50">Status</th>
+                                   <th width="100">#</th>
+                              </tr>
+                         </thead>
+                    </table>
+               </div>
+          </div>
+     </div>
+@else
+<div class="card">
+     <div class="card-body">
+          <form action="{{ route('job.index') }}" method="GET" class="row">
+               <div class="col-md-4">
+                    <div class="form-group">
+                         <select name="jenis" id="jenis" class="form-control">
+                              <option value="">All job</option>
+                              <option value="Internship Remote" {{ request('jenis') == 'Internship Remote' ? 'selected' : '' }}>Internship Remote</option>
+                              <option value="Internship Onsite" {{ request('jenis') == 'Internship Onsite' ? 'selected' : '' }}>Internship Onsite</option>
+                              <option value="Fulltime Remote" {{ request('jenis') == 'Fulltime Remote' ? 'selected' : '' }}>Fulltime Remote</option>
+                              <option value="Fulltime Onsite" {{ request('jenis') == 'Fulltime Onsite' ? 'selected' : '' }}>Fulltime Onsite</option>
+                              <option value="Parttime" {{ request('jenis') == 'Parttime' ? 'selected' : '' }}>Part Time</option>
+                              <option value="Freelance" {{ request('jenis') == 'Freelance' ? 'selected' : '' }}>Freelance</option>
+                         </select>
+                    </div>
+               </div>
+               <div class="col-md-8">
+                    <div class="input-group">
+                         <input type="text" name="search" class="form-control" placeholder="Search job" value="{{ request('search') }}">
+                         <div class="input-group-append">
+                              <button class="btn btn-outline-primary" type="submit" id="button-addon2"><i class="fe fe-search"></i></button>
+                         </div>
+                         <div class="input-group-append">
+                              <a href="{{ route('job.index') }}" class="btn btn-outline-secondary"><i class="fe fe-refresh-cw"></i></a>
+                         </div>
+                    </div>
+               </div>
+          </form>
+          <hr style="border: 1px solid blue;">
+          <div class="row">
+               @forelse ($job as $j)
+               <div class="col-lg-4 mb-3">
+                    <div class="card h-100 border-primary">
+                         <div class="card-body">
+                              <h5>{{ $j->level .' '.$j->posisi}}</h5>
+                              <hr>
+                              <p>Jenis : {{ $j->jenis }}</p>
+                              <p>Salary range : {{ $j->salary_range ?? 'N/A' }}</p>
+                              <p>Berlaku sampai : {{ $j->expired_date ?? 'N/A' }}</p>
+                              <p>Status:
+                                   @if ($j->status = 1)
+                                        <span class="badge badge-success">Aktif</span>
+                                        @else
+                                        <span class="badge badge-danger">Non Aktif</span>
+                                   @endif
+                              </p>
+                         </div>
+                         <div class="d-flex card-footer justify-content-between">
+                              <a href="{{ route('job.show', $j->id) }}" class="btn btn-outline-primary"><i class="fe fe-alert-octagon"></i> Detail</a>
+                              @php
+                                   $existingApplication = \App\Models\Lamaran::where('user_id', auth()->user()->id)->where('job_id', $j->id)->whereIn('status',['Applied','Processed'])->first();
+                              @endphp
+                              @if($existingApplication)
+                                   <button type="button" class="btn btn-secondary" disabled>Applied</button>
+                              @else
+                                   <form action="{{ route('lamaran.store') }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="user_id" value="{{ auth()->user()->id }}">
+                                        <input type="hidden" name="job_id" value="{{ $j->id }}">
+                                        <input type="hidden" name="status" value="Applied">
+                                        <button type="submit" class="btn btn-success">Apply Job</button>
+                                   </form>
+                              @endif
+                         </div>
+                    </div>
+               </div>
+               @empty
+               <div class="col-md-12 text-center">
+                    <h4 class="text-muted">Job tidak ditemukan.</h4>
+               </div>
+               @endforelse
           </div>
      </div>
 </div>
+@endif
 @endsection
 
 @push('scripts')
