@@ -109,6 +109,7 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/karyawan/export/excel', [App\Http\Controllers\KaryawanController::class, 'export_excel'])->name('karyawan.excel');
         Route::resource('/karyawan', App\Http\Controllers\KaryawanController::class);
+        Route::get('/calon-karyawan/export/excel', [App\Http\Controllers\CalonKaryawanController::class, 'export_excel'])->name('calon-karyawan.excel');
         Route::resource('/calon-karyawan', App\Http\Controllers\CalonKaryawanController::class);
         Route::resource('/pelamar', App\Http\Controllers\PelamarController::class);
         

@@ -1,9 +1,9 @@
 @extends('layouts.app3')
-@section('title', 'Create Karyawan')
+@section('title', 'Create Calon Karyawan')
 @section('content')
 <div class="card">
      <div class="card-header">
-          <h3 class="mb-0">CREATE KARYAWAN</h3>
+          <h3 class="mb-0">CREATE CALON KARYAWAN</h3>
      </div>
      <div class="card-body">
           @if ($errors->any())
@@ -16,9 +16,9 @@
                     </ul>
                </div>
           @endif
-          <form action="{{ route('karyawan.store') }}" method="POST">
+          <form action="{{ route('calon-karyawan.store') }}" method="POST">
                @csrf
-               @include('karyawan.form')
+               @include('calon-karyawan.form')
           </form>
      </div>
 </div>

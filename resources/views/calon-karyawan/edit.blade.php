@@ -1,9 +1,9 @@
 @extends('layouts.app3')
-@section('title', 'Edit Karyawan')
+@section('title', 'Edit Calon Karyawan')
 @section('content')
 <div class="card">
      <div class="card-header">
-          <h3 class="mb-0 pt-2">EDIT KARYAWAN</h3>
+          <h3 class="mb-0 pt-2">EDIT CALON KARYAWAN</h3>
      </div>
      <div class="card-body">
           @if ($errors->any())
@@ -16,10 +16,10 @@
                     </ul>
                </div>
           @endif
-          <form action="{{ route('karyawan.update', $karyawan->id) }}" method="POST">
+          <form action="{{ route('calon-karyawan.update', $karyawan->id) }}" method="POST">
                @csrf
                @method('PUT')
-               @include('karyawan.form')
+               @include('calon-karyawan.form')
           </form>
      </div>
 </div>

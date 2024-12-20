@@ -1,9 +1,9 @@
 @extends('layouts.app3')
-@section('title', 'Show Karyawan')
+@section('title', 'Show Calon Karyawan')
 @section('content')
 <div class="card">
      <div class="card-header">
-          <h3 class="m-0 pt-2">DETAIL KARYAWAN</h3>
+          <h3 class="m-0 pt-2">DETAIL CALON KARYAWAN</h3>
      </div>
      <div class="card-body">
           <h5 class="text-center mt-2"><b>BIODATA</b></h5>
@@ -180,8 +180,8 @@
 
           <hr>
           <div class="d-flex">
-               <a href="/karyawan" class="btn btn-danger mr-2">Kembali</a>
-               <a href="{{ route('karyawan.edit', $karyawan->id) }}" class="btn btn-warning">Edit</a>
+               <a href="/calon-karyawan" class="btn btn-danger mr-2">Kembali</a>
+               <a href="{{ route('calon-karyawan.edit', $karyawan->id) }}" class="btn btn-warning">Edit</a>
           </div>
      </div>
 </div>

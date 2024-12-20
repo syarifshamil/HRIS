@@ -6,19 +6,27 @@
      <label for="role" class="form-label">Role<sup class="text-danger">*</sup></label>
      <select name="role" id="role" class="form-control" required>
           <option value="" disabled selected>Pilih role</option>
-          <option value="HRD" {{ old('role', isset($karyawan) ? $karyawan->role : '') == 'HRD' ? 'selected' : '' }}>HRD</option>
-          <option value="Manager Divisi" {{ old('role', isset($karyawan) ? $karyawan->role : '') == 'Manager Divisi' ? 'selected' : '' }}>Manager Divisi</option>
           <option value="Karyawan" {{ old('role', isset($karyawan) ? $karyawan->role : '') == 'Karyawan' ? 'selected' : '' }}>Karyawan</option>
+     </select>
+</div>
+<div class="mb-3">
+     <label for="keterangan" class="form-label">Keterangan<sup class="text-danger">*</sup></label>
+     <select name="keterangan" id="keterangan" class="form-control" required>
+          <option value="" disabled selected>Pilih keterangan</option>
+          <option value="Approved" {{ old('keterangan', isset($karyawan) ? $karyawan->keterangan : '') == 'Approved' ? 'selected' : '' }}>Approved</option>
+          <option value="Training" {{ old('keterangan', isset($karyawan) ? $karyawan->keterangan : '') == 'Training' ? 'selected' : '' }}>Training</option>
      </select>
 </div>
 <div class="mb-3">
      <label for="email" class="form-label">Email<sup class="text-danger">*</sup></label>
      <input type="email" name="email" class="form-control" id="email" value="{{ old('email', isset($karyawan) ? $karyawan->email : '') }}" aria-describedby="emailHelp" required>
 </div>
+@if(Request::is('*/create'))
 <div class="mb-3">
      <label for="password" class="form-label">Password<sup class="text-danger">*</sup></label>
-     <input type="password" name="password" class="form-control" id="password">
+     <input type="password" name="password" class="form-control" id="password" required>
 </div>
+@endif
 <div class="mb-3">
      <label for="telepon" class="form-label">Telepon<sup class="text-danger">*</sup></label>
      <input type="number" name="telepon" class="form-control" id="telepon" value="{{ old('telepon', isset($karyawan) ? $karyawan->dataPribadi->telepon : '') }}" required>
@@ -59,5 +67,5 @@
 <hr>
 <div class="d-flex">
      <button type="submit" class="btn btn-primary mr-2">Simpan</button>
-     <a href="/karyawan" class="btn btn-danger">Kembali</a>
+     <a href="/calon-karyawan" class="btn btn-danger">Kembali</a>
 </div>

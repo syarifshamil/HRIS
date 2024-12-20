@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\CalonKaryawanExport;
+use App\Models\DataPribadi;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Maatwebsite\Excel\Facades\Excel;
 use Yajra\DataTables\DataTables;
 
 class CalonKaryawanController extends Controller
@@ -13,7 +17,10 @@ class CalonKaryawanController extends Controller
      */
     public function index(Request $request)
     {
-        $karyawan = User::with('datapribadi')->where('role', 'Karyawan')->whereIn('keterangan', ['Approved', 'Training']);
+        $karyawan = User::with('datapribadi')
+            ->where('status', 1)
+            ->where('role', 'Karyawan')
+            ->whereIn('keterangan', ['Approved', 'Training']);
         if ($request->ajax()) {
             return DataTables::of($karyawan->get())
                 ->addColumn('action', function ($row) {
@@ -35,7 +42,7 @@ class CalonKaryawanController extends Controller
      */
     public function create()
     {
-        //
+        return view('calon-karyawan.create');
     }
 
     /**
@@ -43,7 +50,28 @@ class CalonKaryawanController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => 'required',
+            'role' => 'required',
+            'keterangan' => 'required',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:8',
+            'telepon' => 'required',
+            'nik' => 'required|unique:data_pribadi,nik',
+            'tempat_lahir' => 'required',
+            'tanggal_lahir' => 'required',
+            'gender' => 'required',
+            'alamat' => 'required',
+        ]);
+
+        $request['password'] = Hash::make($request->password);
+        $user = User::create($request->all());
+        $user->assignRole($request->role);
+
+        $request['user_id'] = $user->id;
+        DataPribadi::create($request->all());
+
+        return redirect(route('calon-karyawan.index'))->with('message', 'Data Calon karyawan berhasil ditambahkan.');
     }
 
     /**
@@ -51,7 +79,8 @@ class CalonKaryawanController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $data['karyawan'] = User::findOrFail($id);
+        return view('calon-karyawan.show', $data);
     }
 
     /**
@@ -59,15 +88,48 @@ class CalonKaryawanController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $data['karyawan'] = User::findOrFail($id);
+        return view('calon-karyawan.edit', $data);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id)
     {
-        //
+        $user = User::findOrFail($id);
+        $dataPribadi = DataPribadi::where('user_id', $user->id)->firstOrFail();
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:users,email,' . $id,
+            'password' => 'nullable|min:8',
+            'telepon' => 'required',
+            'nik' => 'required|unique:data_pribadi,nik,' . $dataPribadi->id,
+            'tempat_lahir' => 'required',
+            'tanggal_lahir' => 'required',
+            'gender' => 'required',
+            'alamat' => 'required',
+            'keterangan' => 'required',
+        ]);
+
+        $dataUser = [
+            'name' => $request->name,
+            'email' => $request->email,
+            'role' => $request->role,
+        ];
+
+        if ($request->filled('password')) {
+            $dataUser['password'] = Hash::make($request->password);
+        }
+
+        $user->update($dataUser);
+        if (method_exists($user, 'syncRoles')) {
+            $user->syncRoles([$request->role]);
+        }
+
+        $dataPribadi->update($request->all());
+
+        return redirect(route('calon-karyawan.index'))->with('message', 'Data Calon karyawan berhasil diperbarui.');
     }
 
     /**
@@ -75,6 +137,16 @@ class CalonKaryawanController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $karyawan = User::findOrFail($id);
+        return $karyawan->delete();
+    }
+
+    public function export_excel(){
+        $karyawan = User::with('datapribadi')
+            ->where('status', 1)->where('role','Karyawan')
+            ->whereIn('keterangan', ['Approved', 'Training'])
+            ->orderBy('role','asc')->get();
+        $filename = 'Calon Karyawan.xlsx';
+        return Excel::download(new CalonKaryawanExport($karyawan), $filename);
     }
 }
