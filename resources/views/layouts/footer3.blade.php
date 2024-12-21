@@ -1,5 +1,5 @@
 <footer class="topnav navbar navbar-light bg-white">
-     <small class="nav-link text-muted mr-auto">Copyright &copy; Team<sup>3</sup> SIB CGS Batch 6 2024</small>
+     <small class="nav-link text-muted mr-auto">Copyright &copy; Team<sup>3</sup> SIB CGS Batch 7 2024</small>
      
      <div class="text-muted">
           <small id="clock"></small> WIB
