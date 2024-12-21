@@ -27,7 +27,7 @@
      <table>
           <tr>
                <td>
-                    <img src="{{ public_path('storage/' . $perusahaan->logo) }}" alt="logo CGS" height="90">
+                    <img src="{{ storage_path('app/public/'.$perusahaan->logo) }}" alt="logo CGS" height="90">
                </td>
                <td  style="padding-left: 10px">
                     <h1>{{ strtoupper($perusahaan->nama) }}</h1>

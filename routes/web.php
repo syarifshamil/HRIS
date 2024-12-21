@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Artisan;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,33 +17,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
-Route::get('/cek', function () {
-    return view('cek');
-});
-Route::get('/dash', function () {
-    return view('dash');
-});
-Route::get('/r', function () {
-    return view('auth.r');
-});
-Route::get('/l', function () {
-    return view('auth.l');
-});
-Route::get('/login2', function () {
-    return view('auth.login2');
-});
-
-// Route::get('/dashboard', function () {
-//     return view('dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
-
-// Route::middleware(['auth', 'role:Karyawan|Manager Divisi|HRD'])->group(function () {
-//     Route::get('/file-kontrak/{id}', [App\Http\Controllers\KontrakKerjaController::class, 'file_kontrak']);
-//     Route::resource('/kontrak-kerja', App\Http\Controllers\KontrakKerjaController::class);
-//     Route::resource('/activity', App\Http\Controllers\ActivityController::class);
-//     Route::resource('/evaluasi-kinerja', App\Http\Controllers\EvaluasiKinerjaController::class);
-//     Route::get('/evaluasi-kinerja/{id}/activities', [App\Http\Controllers\EvaluasiKinerjaController::class, 'getActivities'])->name('evaluasi-kinerja.activities');
-// });
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
