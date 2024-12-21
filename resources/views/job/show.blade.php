@@ -16,7 +16,9 @@
           <h6>{{ $job->salary_range }}</h6>
           <p>Berlaku sampai: {{ $job->expired_date ?? 'N/A'}}</p>
           <hr>
-          <p>{{ $job->keterangan }}</p>
+          <h5 class="text-center">Keterangan</h5>
+          <hr>
+          {!! $job->keterangan !!}
           <hr>
           <div class="d-flex">
                <a href="/job" class="btn btn-danger mr-2">Kembali</a>

@@ -25,7 +25,12 @@
 </div>
 <div class="mb-3">
      <label for="keterangan" class="form-label">Keterangan<sup class="text-danger">*</sup></label>
-     <textarea name="keterangan" class="form-control" id="keterangan" rows="10" required>{{ old('keterangan', isset($job) ? $job->keterangan : '') }}</textarea>
+     <div id="editorKeterangan" class="form-control" style="height: 200px;">
+          {!! old('keterangan', isset($job) ? $job->keterangan : '') !!}
+     </div>
+     <textarea name="keterangan" class="form-control" id="keterangan" hidden>
+          {{ old('keterangan', isset($job) ? $job->keterangan : '') }}
+     </textarea>
 </div>
 <div class="mb-3">
      <label for="salary_range" class="form-label">Salary Range</label>
@@ -48,3 +53,49 @@
      <button type="submit" class="btn btn-primary mr-2">Simpan</button>
      <a href="/job" class="btn btn-danger">Kembali</a>
 </div>
+
+
+<script>
+     document.addEventListener('DOMContentLoaded', function () {
+          var editor = document.getElementById('editorKeterangan');
+          var hiddenField = document.getElementById('keterangan');
+
+          if (editor && !editor.hasAttribute('data-quill-initialized')) {
+               editor.setAttribute('data-quill-initialized', 'true');
+     
+               var toolbarOptions = [
+                    [{ 'font': [] }],
+                    [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    ['blockquote', 'code-block'],
+                    [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+                    [{ 'script': 'sub' }, { 'script': 'super' }],
+                    [{ 'indent': '-1' }, { 'indent': '+1' }],
+                    [{ 'direction': 'rtl' }],
+                    [{ 'color': [] }, { 'background': [] }],
+                    [{ 'align': [] }],
+                    ['clean']
+               ];
+               
+               var quill = new Quill(editor, {
+                    modules: {
+                         toolbar: toolbarOptions
+                    },
+                    theme: 'snow'
+               });
+               
+               quill.on('text-change', function () {
+                    hiddenField.value = quill.root.innerHTML;
+               });
+               
+               quill.root.innerHTML = hiddenField.value;
+
+               var form = editor.closest('form');
+               if (form) {
+                    form.addEventListener('submit', function () {
+                         hiddenField.value = quill.root.innerHTML;
+                    });
+               }
+          }
+     });
+</script>
