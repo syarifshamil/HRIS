@@ -50,7 +50,6 @@
                <th>Posisi</th>
                <th>Jenis</th>
                <th>SalaryRange</th>
-               <th>Keterangan</th>
                <th width="55">ExpiredDate</th>
                <th width="30">Status</th>
           </thead>
@@ -62,7 +61,6 @@
                          <td>{{ $j->posisi ?? 'N/A'}}</td>
                          <td>{{ $j->jenis ?? 'N/A' }}</td>
                          <td>{{ $j->salary_range ?? 'N/A' }}</td>
-                         <td>{{ $j->keterangan ?? 'N/A' }}</td>
                          <td style="text-align: center;">{{ $j->expired_date ?? 'N/A' }}</td>
                          <td style="text-align: center;">{{ $j->status ?? 'N/A' }}</td>
                     </tr>
