@@ -43,9 +43,34 @@
                     height: 36px;
                }
           </style>
+
+          <style>
+               #scrollTopBtn {
+                    position: fixed;
+                    bottom: 65px;
+                    right: 20px;
+                    height: 30px;
+                    width: 30px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 18px;
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+                    z-index: 1000;
+                    opacity: 0;
+                    visibility: hidden;
+                    transition: opacity 0.3s ease, visibility 0.3s ease;
+               }
+
+               #scrollTopBtn.show {
+                    opacity: 1;
+                    visibility: visible;
+               }
+          </style>
           @stack('css')
      </head>
-     <body class="vertical  dark  ">
+     <body class="vertical dark">
           <div class="wrapper">
                {{-- navbar --}}
                @include('layouts.navbar3')
@@ -64,6 +89,27 @@
                {{-- footer --}}
                @include('layouts.footer3')
           </div>
+
+          <button id="scrollTopBtn" title="Go to top" class="btn btn-sm btn-outline-primary">
+               <i class="fe fe-arrow-up"></i>
+               <script>
+                    const scrollTopBtn = document.getElementById('scrollTopBtn');
+                    
+                    window.addEventListener('scroll', () => {
+                         if (window.scrollY > 200) {
+                              scrollTopBtn.classList.add('show');
+                         } else {
+                              scrollTopBtn.classList.remove('show');
+                         }
+                    });
+                    scrollTopBtn.addEventListener('click', () => {
+                         window.scrollTo({
+                              top: 0,
+                              behavior: 'smooth'
+                         });
+                    });
+               </script>
+          </button>
 
           <script src="{{ asset('/dark/js/jquery.min.js') }}"></script>
           <script src="{{ asset('/dark/js/popper.min.js') }}"></script>
