@@ -24,6 +24,7 @@
          <link href="https://cdnjs.cloudflare.com/ajax/libs/SimpleLightbox/2.1.0/simpleLightbox.min.css" rel="stylesheet" />
          <!-- Core theme CSS (includes Bootstrap)-->
          <link href="{{ asset('sbadmin/css/styles.css') }}" rel="stylesheet" />
+         <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
     </head>
     <body class="antialiased">
             <nav class="navbar navbar-expand-lg navbar-light fixed-top py-3 navbar-custom" id="mainNav">
@@ -139,114 +140,130 @@
                 </div>
               </section>
               <!-- Portfolio-->
-              <div id="portfolio">
-                <div class="container-fluid p-0">
-                  <div class="row g-0">
-                    <div class="col-lg-4 col-sm-6">
-                      <a
-                        class="portfolio-box"
-                        href="{{asset('sbadmin/img/portfolio/fullsize//1.jpg')}}"
-                        title="Project Name"
-                      >
-                        <img
-                          class="img-fluid"
-                          src="{{asset('/sbadmin/img/portfolio/thumbnails/1.jpg') }}"
-                          alt="..."
-                        />
-                        <div class="portfolio-box-caption">
-                          <div class="project-category text-white-50">Category</div>
-                          <div class="project-name">Project Name</div>
+              <div class="container mt-5 pt-4">
+                <div class="row align-items-end mb-4 pb-2">
+                    <div class="col-md-8">
+                        <div class="section-title text-center text-md-start">
+                            <h4 class="title mb-4">Find the perfect jobs</h4>
+                            <p class="text-muted mb-0 para-desc">Start work with Leaping. Build responsive, mobile-first projects on the web with the world's most popular front-end component library.</p>
                         </div>
-                      </a>
-                    </div>
-                    <div class="col-lg-4 col-sm-6">
-                      <a
-                        class="portfolio-box"
-                        href="{{asset('sbadmin/img/portfolio/fullsize//2.jpg')}}"
-                        title="Project Name"
-                      >
-                        <img
-                          class="img-fluid"
-                          src="{{asset('/sbadmin/img/portfolio/thumbnails/2.jpg') }}"
-                          alt="..."
-                        />
-                        <div class="portfolio-box-caption">
-                          <div class="project-category text-white-50">Category</div>
-                          <div class="project-name">Project Name</div>
+                    </div><!--end col-->
+            
+                    <div class="col-md-4 mt-4 mt-sm-0 d-none d-md-block">
+                        <div class="text-center text-md-end">
+                            <a href="#" class="text-primary">View more Jobs <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right fea icon-sm"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                         </div>
-                      </a>
-                    </div>
-                    <div class="col-lg-4 col-sm-6">
-                      <a
-                        class="portfolio-box"
-                        href="{{asset('sbadmin/img/portfolio/fullsize//3.jpg')}}"
-                        title="Project Name"
-                      >
-                        <img
-                          class="img-fluid"
-                          src="{{asset('/sbadmin/img/portfolio/thumbnails/3.jpg') }}"
-                          alt="..."
-                        />
-                        <div class="portfolio-box-caption">
-                          <div class="project-category text-white-50">Category</div>
-                          <div class="project-name">Project Name</div>
+                    </div><!--end col-->
+                </div><!--end row-->
+            
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 col-12 mt-4 pt-2">
+                        <div class="card border-0 bg-light rounded shadow">
+                            <div class="card-body p-4">
+                                <span class="badge rounded-pill bg-primary float-md-end mb-3 mb-sm-0">Full time</span>
+                                <h5>Web Designer</h5>
+                                <div class="mt-3">
+                                    <span class="text-muted d-block"><i class="fa fa-home" aria-hidden="true"></i> <a href="#" target="_blank" class="text-muted">Bootdey.com LLC.</a></span>
+                                    <span class="text-muted d-block"><i class="fa fa-map-marker" aria-hidden="true"></i> USA</span>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                </div>
+                            </div>
                         </div>
-                      </a>
-                    </div>
-                    <div class="col-lg-4 col-sm-6">
-                      <a
-                        class="portfolio-box"
-                        href="{{asset('sbadmin/img/portfolio/fullsize//4.jpg')}}"
-                        title="Project Name"
-                      >
-                        <img
-                          class="img-fluid"
-                          src="{{asset('/sbadmin/img/portfolio/thumbnails/4.jpg') }}"
-                          alt="..."
-                        />
-                        <div class="portfolio-box-caption">
-                          <div class="project-category text-white-50">Category</div>
-                          <div class="project-name">Project Name</div>
+                    </div><!--end col-->
+                    
+                    <div class="col-lg-4 col-md-6 col-12 mt-4 pt-2">
+                        <div class="card border-0 bg-light rounded shadow">
+                            <div class="card-body p-4">
+                                <span class="badge rounded-pill bg-primary float-md-end mb-3 mb-sm-0">Remote</span>
+                                <h5>Front-end Developer</h5>
+                                <div class="mt-3">
+                                    <span class="text-muted d-block"><i class="fa fa-home" aria-hidden="true"></i> <a href="#" target="_blank" class="text-muted">Bootdey.com LLC.</a></span>
+                                    <span class="text-muted d-block"><i class="fa fa-map-marker" aria-hidden="true"></i> USA</span>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                </div>
+                            </div>
                         </div>
-                      </a>
-                    </div>
-                    <div class="col-lg-4 col-sm-6">
-                      <a
-                        class="portfolio-box"
-                        href="{{asset('sbadmin/img/portfolio/fullsize//5.jpg')}}"
-                        title="Project Name"
-                      >
-                        <img
-                          class="img-fluid"
-                          src="{{asset('/sbadmin/img/portfolio/thumbnails/5.jpg') }}"
-                          alt="..."
-                        />
-                        <div class="portfolio-box-caption">
-                          <div class="project-category text-white-50">Category</div>
-                          <div class="project-name">Project Name</div>
+                    </div><!--end col-->
+                    
+                    <div class="col-lg-4 col-md-6 col-12 mt-4 pt-2">
+                        <div class="card border-0 bg-light rounded shadow">
+                            <div class="card-body p-4">
+                                <span class="badge rounded-pill bg-primary float-md-end mb-3 mb-sm-0">Contract</span>
+                                <h5>Web Developer</h5>
+                                <div class="mt-3">
+                                    <span class="text-muted d-block"><i class="fa fa-home" aria-hidden="true"></i> <a href="#" target="_blank" class="text-muted">Bootdey.com LLC.</a></span>
+                                    <span class="text-muted d-block"><i class="fa fa-map-marker" aria-hidden="true"></i> USA</span>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                </div>
+                            </div>
                         </div>
-                      </a>
-                    </div>
-                    <div class="col-lg-4 col-sm-6">
-                      <a
-                        class="portfolio-box"
-                        href="{{asset('sbadmin/img/portfolio/fullsize//6.jpg')}}"
-                        title="Project Name"
-                      >
-                        <img
-                          class="img-fluid"
-                          src="{{asset('/sbadmin/img/portfolio/thumbnails/6.jpg') }}"
-                          alt="..."
-                        />
-                        <div class="portfolio-box-caption p-3">
-                          <div class="project-category text-white-50">Category</div>
-                          <div class="project-name">Project Name</div>
+                    </div><!--end col-->
+                    
+                    <div class="col-lg-4 col-md-6 col-12 mt-4 pt-2">
+                        <div class="card border-0 bg-light rounded shadow">
+                            <div class="card-body p-4">
+                                <span class="badge rounded-pill bg-primary float-md-end mb-3 mb-sm-0">WFH</span>
+                                <h5>Back-end Developer</h5>
+                                <div class="mt-3">
+                                    <span class="text-muted d-block"><i class="fa fa-home" aria-hidden="true"></i> <a href="#" target="_blank" class="text-muted">Bootdey.com LLC.</a></span>
+                                    <span class="text-muted d-block"><i class="fa fa-map-marker" aria-hidden="true"></i> USA</span>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                </div>
+                            </div>
                         </div>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                    </div><!--end col-->
+                    
+                    <div class="col-lg-4 col-md-6 col-12 mt-4 pt-2">
+                        <div class="card border-0 bg-light rounded shadow">
+                            <div class="card-body p-4">
+                                <span class="badge rounded-pill bg-primary float-md-end mb-3 mb-sm-0">Full time</span>
+                                <h5>UX / UI Designer</h5>
+                                <div class="mt-3">
+                                    <span class="text-muted d-block"><i class="fa fa-home" aria-hidden="true"></i> <a href="#" target="_blank" class="text-muted">Bootdey.com LLC.</a></span>
+                                    <span class="text-muted d-block"><i class="fa fa-map-marker" aria-hidden="true"></i> USA</span>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!--end col-->
+                    
+                    <div class="col-lg-4 col-md-6 col-12 mt-4 pt-2">
+                        <div class="card border-0 bg-light rounded shadow">
+                            <div class="card-body p-4">
+                                <span class="badge rounded-pill bg-primary float-md-end mb-3 mb-sm-0">Remote</span>
+                                <h5>Tester</h5>
+                                <div class="mt-3">
+                                    <span class="text-muted d-block"><i class="fa fa-home" aria-hidden="true"></i> <a href="#" target="_blank" class="text-muted">Bootdey.com LLC.</a></span>
+                                    <span class="text-muted d-block"><i class="fa fa-map-marker" aria-hidden="true"></i> USA</span>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!--end col-->
+            
+                    <div class="col-12 mt-4 pt-2 d-block d-md-none text-center">
+                        <a href="#" class="btn btn-primary">View more Jobs <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right fea icon-sm"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                    </div><!--end col-->
+                </div><!--end row-->
+            </div>
               <section class="page-section" id="contact">
                 <div class="container px-4 px-lg-5">
                   <div class="row gx-4 gx-lg-5 justify-content-center">
